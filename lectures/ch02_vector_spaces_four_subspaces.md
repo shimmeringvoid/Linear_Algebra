@@ -30,3 +30,11 @@ Every $`m \times n`$ matrix $`A`$ of rank $`r`$ defines four subspaces—two in 
 * **Rank-Nullity Theorem:** $`\dim(\text{Col}(A)) + \dim(\text{Null}(A)) = r + (n - r) = n`$.
 
 * **Complete Solution to $`A\mathbf{x} = \mathbf{b}`$:** $`\mathbf{x} = \mathbf{x}_p + \mathbf{x}_n`$, where $`\mathbf{x}_p`$ is one particular solution and $`\mathbf{x}_n \in \text{Null}(A)`$. *(Verify all four subspaces in **Lab 2**.)*
+
+![Two panels. On the left, in R n, the row space and null space of A as perpendicular lines; on the right, in R m, the column space and left null space as perpendicular lines. Arrows show A carrying the row space to the column space and the null space to zero.](../figures/la-four-subspaces.svg)
+
+*Figure. The four subspaces in one schematic, each drawn as a line. In ℝⁿ the row space and the null space meet at right angles; in ℝᵐ so do the column space and the left null space. A carries the row space onto the column space and sends the null space to zero.*
+
+![Two parallel lines: the null space through the origin and the solution set through the particular solution x p. A vector x n from the null space, added to x p, gives another solution.](../figures/la-complete-solution.svg)
+
+*Figure. The complete solution, here for the single equation x + 2y = 4. The null space is the line through the origin; the solutions form the parallel line through one particular solution. Every solution is that particular solution plus something from the null space.*
