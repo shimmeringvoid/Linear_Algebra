@@ -8,8 +8,8 @@ An open-source Linear Algebra curriculum modeled on Gilbert Strang's classic *In
 
 It is published in two forms that are kept in step:
 
-- **As a web site**, one page per chapter, in the same design as the [Intro to Category Theory](https://github.com/shimmeringvoid/Category_Theory_Course) and [Calculus](https://github.com/shimmeringvoid/Calculus) courses: boxed definitions and theorems, figures, a worked exam example, exercises with hidden solutions, and collapsible Python labs showing real output. Start at [`index.html`](index.html); once GitHub Pages is switched on (see below) the site is at <https://shimmeringvoid.github.io/Linear_Algebra/>.
-- **As plain files**: the notes, exercises and solutions as GitHub-flavoured Markdown (every formula renders on github.com), and the labs as Jupyter notebooks in a student version and a solution version.
+- **As a web site**, one page per chapter, in the same design as the [Intro to Category Theory](https://github.com/shimmeringvoid/Category_Theory_Course) and [Calculus](https://github.com/shimmeringvoid/Calculus) courses: the lectures, with boxed definitions and theorems, worked examples and figures; an exam-style problem worked step by step; exercises with hidden solutions; and collapsible Python labs showing real output. Start at [`index.html`](index.html); once GitHub Pages is switched on (see below) the site is at <https://shimmeringvoid.github.io/Linear_Algebra/>.
+- **As plain files**: the lectures, exercises and solutions as GitHub-flavoured Markdown (every formula renders on github.com), and the labs as Jupyter notebooks in a student version and a solution version.
 
 **No programming is required.** Every chapter reads from start to finish without code. Python is an optional track.
 
@@ -50,7 +50,7 @@ assets/graphs.js                 the live-graph versions of some figures
 assets/katex/                    KaTeX, which typesets the formulas on the pages
 assets/labs/                     what each lab's code printed and plotted
 figures/*.svg                    the figures
-lectures/*.md                    the notes
+lectures/*.md                    the lectures
 exercises/*.md                   problems and worked solutions
 worked_examples/*.md             exam-style problems, worked step by step
 labs/*.ipynb                     the labs (student and solution notebooks)

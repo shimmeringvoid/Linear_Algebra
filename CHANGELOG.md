@@ -1,5 +1,26 @@
 # Changelog
 
+## The lectures, written out
+
+The six lecture files were outlines, about a page for each chapter: the definitions and theorems, with little in between. They are now full lectures.
+
+| | Before | Now |
+|---|---|---|
+| Length of the six lecture files | about 15 KB (some 1,700 words) | about 118 KB (some 13,000 words) |
+| Worked examples inside the lectures | none | 31 |
+| Formulas in the Markdown files | 351 | 1,641 |
+| Figures | 15 | 18 |
+
+Every section now introduces its ideas, states them, and works them through on examples: elimination step by step on one running matrix, the four subspaces of one matrix found by hand, projections and least-squares fits, determinants by pivots and by cofactors, diagonalization and a Markov chain, the tests for positive definiteness, and a singular value decomposition computed from scratch. The examples are new, so the exercises and the worked exam examples remain problems to be solved, not repetitions.
+
+The statements of the original outline are still there, most of them word for word. They are now the boxed definitions and theorems of each chapter, and the section headings are unchanged.
+
+Every number in the worked examples was recomputed with a computer algebra system.
+
+Three figures were added: a singular system as parallel lines, projection onto a line, and why a row operation does not change a determinant.
+
+On the web pages, a lecture's sub-headings and examples are set as they are in the Calculus course, and the boxes take their labels from the lectures themselves.
+
 ## The web edition
 
 The course is now published as a web site as well as plain files, in the design of the Intro to Category Theory course and the Calculus course.

@@ -155,8 +155,11 @@ def polish(soup: BeautifulSoup, figures: bool = True) -> None:
         first = bq.find('p')
         lead = first.find('strong') if first else None
         if lead and significant(first) and significant(first)[0] is lead:
-            label = lead.get_text().strip().rstrip(':').strip()
+            label = lead.get_text().strip().rstrip(':.').strip()
             kind = box_kind(label)
+            named = re.match(r'^([^()]+?)\s*\((.+)\)$', label)        # "Theorem (Rank–Nullity)" -> "Theorem · Rank–Nullity"
+            if named:
+                label = f'{named.group(1)} · {named.group(2)}'
             lead.extract()
             if first.contents and isinstance(first.contents[0], NavigableString):
                 first.contents[0].replace_with(first.contents[0].lstrip(' :'))
@@ -1040,7 +1043,7 @@ def index_page(seq: list[dict], examples: list[dict]) -> str:
     body = f'''<header class="hero measure">
   <div class="eyebrow">{wchap.capitalize()} chapters <span class="dot">·</span> {wlab} Python labs · open source</div>
   <h1>Open-Source <span class="q">Linear Algebra</span></h1>
-  <p class="lede">From the column picture and <span class="tex">A = LU</span> to the singular value decomposition, in the order of Gilbert Strang’s course: concise notes with figures that draw themselves, an exam-style example worked in full for every chapter, exercises with solutions, and optional Python labs.</p>
+  <p class="lede">From the column picture and <span class="tex">A = LU</span> to the singular value decomposition, in the order of Gilbert Strang’s course: full lectures with worked examples and figures that draw themselves, an exam-style problem worked in full for every chapter, exercises with solutions, and optional Python labs.</p>
   {hero_mark()}
 </header>
 
@@ -1048,7 +1051,7 @@ def index_page(seq: list[dict], examples: list[dict]) -> str:
 <section class="section">
   <div class="measure">
     <div class="sec-no">The course</div>
-    <p class="intro">This is the open-source linear algebra course ({esc(SD.CODE)}) of {esc(SD.AUTHOR)}, professor emeritus at Bakersfield College, modeled on the sequence of Gilbert Strang’s <em>Introduction to Linear Algebra</em>. Each chapter is one page. The notes are brief: every section states its definitions and results, and a figure shows what they mean. After the notes come an exam-style problem worked step by step, and exercises whose solutions stay hidden until you ask for them. <strong>No programming is required.</strong> For readers who know some Python, {words.get(with_lab, str(with_lab))} of the {wchap} chapters also carry an optional lab in which the chapter’s ideas are computed and plotted, and every output shown was produced by the code shown.</p>
+    <p class="intro">This is the open-source linear algebra course ({esc(SD.CODE)}) of {esc(SD.AUTHOR)}, professor emeritus at Bakersfield College, modeled on the sequence of Gilbert Strang’s <em>Introduction to Linear Algebra</em>. Each chapter is one page. The lectures explain each idea in full, with worked examples and figures, and with the main definitions and theorems set off in boxes. After them come an exam-style problem worked step by step, and exercises whose solutions stay hidden until you ask for them. <strong>No programming is required.</strong> For readers who know some Python, {words.get(with_lab, str(with_lab))} of the {wchap} chapters also carry an optional lab in which the chapter’s ideas are computed and plotted, and every output shown was produced by the code shown.</p>
 
     <nav class="cards" aria-label="Chapters">
       {(chr(10) + "      ").join(cards)}
@@ -1059,7 +1062,7 @@ def index_page(seq: list[dict], examples: list[dict]) -> str:
       <p><strong>With pencil and paper.</strong> Every chapter can be read from start to finish without a computer. Work each example and exercise before opening its solution.</p>
       <p><strong>With Python, if you like.</strong> The labs are folded away near the end of a chapter; the button at the top of a chapter page opens or closes them. All {wlab} labs are Jupyter notebooks in the repository, each in a student version and a solution version, and each can be opened in Colab from its chapter page.</p>
       <p><strong>The pictures.</strong> All the figures are gathered on <a href="figures.html">one page</a>, each with a link to the section it comes from.</p>
-      <p><strong>As plain files.</strong> The notes, exercises and solutions are also kept as Markdown, readable directly on <a href="{GH}">GitHub</a>. Text is licensed CC BY 4.0 and code MIT, so the material may be reused and adapted with credit.</p>
+      <p><strong>As plain files.</strong> The lectures, exercises and solutions are also kept as Markdown, readable directly on <a href="{GH}">GitHub</a>. Text is licensed CC BY 4.0 and code MIT, so the material may be reused and adapted with credit.</p>
     </div>
   </div>
 </section>
@@ -1067,7 +1070,7 @@ def index_page(seq: list[dict], examples: list[dict]) -> str:
 
 <footer>Open-Source Linear Algebra · index<br>{esc(SD.AUTHOR)} · text CC BY 4.0 · code MIT · <a href="{GH}" style="color:inherit">source on GitHub</a></footer>'''
     return page(f'Open-Source {SD.COURSE}',
-                'Linear algebra as an open course in the Strang sequence: concise notes with figures, worked exam examples, exercises with solutions, and optional Python labs.',
+                'Linear algebra as an open course in the Strang sequence: lectures with worked examples and figures, worked exam problems, exercises with solutions, and optional Python labs.',
                 body, 'Open-Source Linear Algebra — course index', home=True)
 
 

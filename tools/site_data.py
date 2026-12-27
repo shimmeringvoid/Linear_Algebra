@@ -49,32 +49,20 @@ CHAPTERS = [
 
 # ---------------------------------------------------------------------------
 # Callout boxes.  A blockquote in a lecture becomes a box; its bold lead-in is
-# the box's label.  The kind of box is chosen by the first word that matches.
+# the box's label ("> **Theorem (Rank–Nullity).** ..." is labelled
+# "Theorem · Rank–Nullity").  The kind of box is chosen by the first word that
+# matches: 'thm' is amber, 'def' is the larger blue box, '' the plain blue one.
 # ---------------------------------------------------------------------------
 BOX_KINDS = [
-    ('thm', ('Theorem', 'Lemma', 'Corollary')),
+    ('thm', ('Theorem', 'Lemma', 'Corollary', 'Factorization')),
     ('amber', ('Warning', 'Caution', 'Crucial', 'Important')),
     ('def', ('Definition',)),
     ('', ('Strategy', 'Rule of Thumb', 'Intuition', 'Note', 'Remark')),
 ]
 
-# Statements that the lecture notes give in running text, and that the pages set
-# off in a box.  Key: (lecture file, '§1.3'), the opening of that section.
-# Value: (kind, label, number of blocks to put in the box), a block being a
-# paragraph, a displayed formula, a list or a table.  kind is 'def' (definition),
-# 'thm' (theorem or factorization, amber) or '' (a plain blue box).
-BOXES = {
-    ('ch01_linear_systems_elimination_lu.md', '§1.1'): ('', 'Two pictures of one system', 2),
-    ('ch01_linear_systems_elimination_lu.md', '§1.3'): ('thm', 'Factorization · A = LU', 2),
-    ('ch02_vector_spaces_four_subspaces.md', '§2.1'): ('def', 'Definitions · subspace, span, independence, basis', 2),
-    ('ch03_orthogonality_projections_least_squares.md', '§3.1'): ('thm', 'Theorem · the four subspaces in orthogonal pairs', 2),
-    ('ch03_orthogonality_projections_least_squares.md', '§3.2'): ('thm', 'The normal equations', 2),
-    ('ch03_orthogonality_projections_least_squares.md', '§3.3'): ('thm', 'Factorization · A = QR', 2),
-    ('ch04_determinants_linear_transformations.md', '§4.1'): ('thm', 'The determinant · definition and properties', 2),
-    ('ch04_determinants_linear_transformations.md', '§4.2'): ('def', 'Linear transformations and similar matrices', 3),
-    ('ch05_eigenvalues_diagonalization_markov.md', '§5.1'): ('def', 'Definition · eigenvalue and eigenvector', 2),
-    ('ch05_eigenvalues_diagonalization_markov.md', '§5.2'): ('thm', 'Diagonalization', 2),
-    ('ch06_symmetric_matrices_svd.md', '§6.1'): ('thm', 'The Spectral Theorem', 2),
-    ('ch06_symmetric_matrices_svd.md', '§6.2'): ('def', 'Definition · positive definite', 1),
-    ('ch06_symmetric_matrices_svd.md', '§6.3'): ('thm', 'The singular value decomposition', 2),
-}
+# A statement that a lecture gives in running text can also be set off in a box
+# from here, without touching the lecture.  Key: (lecture file, '§1.3'), the
+# opening of that section.  Value: (kind, label, number of blocks to put in the
+# box), a block being a paragraph, a displayed formula, a list or a table.
+# Empty now: the lectures mark their own definitions and theorems.
+BOXES = {}
