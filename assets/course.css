@@ -438,6 +438,9 @@ h4 .n{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--arrow);
 .katex{font-size:1.03em}
 .tex{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--ink-faint)}
 .tex.ok{font-family:inherit;font-size:inherit;color:inherit}
+/* a formula inside a label or a table heading keeps its own letters: no capitals, no letter-spacing */
+.katex{text-transform:none;letter-spacing:normal}
+.zoo th .katex{font-size:1.4em}
 .tex.display{display:block;white-space:pre-wrap}
 .tex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
 html.js .tex:not(.ok){visibility:hidden}
