@@ -691,6 +691,22 @@ def leftover_dollars(text: str) -> list[str]:
     return bad
 
 
+LINK_MATH_RE = re.compile(r'\[[^\]\n]*\$`[^`\n]*`\$[^\]\n]*\]\(')
+
+
+def math_in_links(text: str) -> list[str]:
+    """Lines with a formula inside the text of a link.  GitHub does not typeset those
+    (the formula is shown as code between two dollar signs), so write the link text
+    in words, or put the formula after the link."""
+    bad, in_fence = [], False
+    for line in text.split('\n'):
+        if FENCE_RE.match(split_prefix(line)[1].strip()):
+            in_fence = not in_fence
+        elif not in_fence and LINK_MATH_RE.search(line):
+            bad.append(line.strip()[:100])
+    return bad
+
+
 def main(argv):
     check = '--check' in argv
     files = [a for a in argv if not a.startswith('--')]
@@ -708,6 +724,9 @@ def main(argv):
         for b in leftover_dollars(new):
             problems += 1
             print(f'  stray $  {rel}: {b}')
+        for b in math_in_links(new):
+            problems += 1
+            print(f'  formula in a link (GitHub will not typeset it)  {rel}: {b}')
         if new != old:
             changed += 1
             if check:
@@ -715,7 +734,7 @@ def main(argv):
             else:
                 open(f, 'w', encoding='utf-8').write(new)
     print(f'{len(files)} files; {changed} {"need rewriting" if check else "rewritten"}; '
-          f'{problems} stray dollar signs')
+          f'{problems} stray dollar signs or formulas in links')
     return 1 if (check and changed) or problems else 0
 
 

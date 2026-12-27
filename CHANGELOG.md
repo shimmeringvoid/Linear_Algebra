@@ -6,7 +6,7 @@ The course is now published as a web site as well as plain files, in the design 
 
 | | Before | Now |
 |---|---|---|
-| Formulas that github.com typesets correctly | about four in five; every matrix written inside a sentence was shown as raw text | all 353 |
+| Formulas that github.com typesets correctly | about four in five; every matrix written inside a sentence was shown as raw text | all 351 |
 | Figures | none | 15, in the notes and on the pages |
 | Web pages | none | an index, 6 chapter pages, a page of worked exam examples and a page of figures |
 | Exercises with solutions | 12, in separate files | the same 12, each with its solution folded under it |
