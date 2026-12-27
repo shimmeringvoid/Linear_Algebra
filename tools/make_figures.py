@@ -81,6 +81,18 @@ def _(n):
     return F
 
 
+@figure('la-singular-system', (CH1, '1.1 Row Picture'),
+        'A singular system. The equations x + 2y = 3 and 2x + 4y = 6 describe the same line, so every point on it is a solution. Change the 6 to 10 and the second line is parallel to the first: the two never meet, and there is no solution.',
+        'Two parallel lines in the plane. One is x plus 2y equals 3, which is also 2x plus 4y equals 6; the other is 2x plus 4y equals 10.')
+def _(n):
+    F = Fig(n, (-1.3, 7.3), (-0.95, 3.45))
+    F.axes(xt=[1, 2, 3, 4], yt=[1, 2, 3], xl='x', yl='y', xlab={3: '', 4: ''})   # the blue line crosses at 3; its label starts under 4
+    F.curve(lambda x: (3 - x) / 2, -1.1, 3.8, 'c1').curve(lambda x: (5 - x) / 2, -1.1, 4.4, 'c2 dash')
+    F.label(3.8, -0.4, 'x + 2y = 3  and  2x + 4y = 6', 'b', 'start', dx=8, dy=4)
+    F.label(4.4, 0.3, '2x + 4y = 10', 'a', 'start', dx=8, dy=4)
+    return F
+
+
 @figure('la-lu-shapes', (CH1, '1.3 Matrix Factorization'),
         'The shape of A = LU. Elimination records its multipliers below the diagonal of L, whose diagonal is all ones, and leaves the pivots on the diagonal of U.',
         'Three squares: a full matrix A equals a lower-triangular matrix L, with ones on its diagonal, times an upper-triangular matrix U, with the pivots on its diagonal.')
@@ -169,6 +181,26 @@ def _(n):
 
 # ============================ Chapter 3 ======================================
 
+@figure('la-line-projection', (CH3, '3.2 Orthogonal Projections'),
+        'Projection onto a line. The point of the line through a that is closest to b is p = x̂a, and the error e = b − p is perpendicular to the line. Here a = (4, 2) and b = (1, 3), so x̂ = ½, p = (2, 1) and e = (−1, 2).',
+        'A line through the origin along the vector a, a vector b off the line, its projection p on the line, and the error vector e from p to b, at a right angle to the line.')
+def _(n):
+    F = Fig(n, (-1.5, 5.6), (-0.95, 3.7), equal=True)
+    a, b, p = (4.0, 2.0), (1.0, 3.0), (2.0, 1.0)
+    F.axes(xt=[1, 2, 3, 4, 5], yt=[1, 2, 3], xl='', yl='')
+    F.line((-1.3, -0.65), (5.4, 2.7), 'c4 thin dot')
+    F.arrow((0, 0), a, 'c3', 's').arrow((0, 0), p, 'c1 thick', 'b')
+    F.arrow((0, 0), b, 'c4', 'k').arrow(p, b, 'c2', 'a')
+    s5 = sqrt(5)
+    F.rightangle(p, (-2 / s5, -1 / s5), (-1 / s5, 2 / s5), 0.22)
+    F.pt(0, 0, 'p4', 3.4)
+    F.label(a[0], a[1], B('a') + ' = (4, 2)', 'b', 'start', dx=4, dy=20)
+    F.label(b[0], b[1], B('b') + ' = (1, 3)', '', 'start', dx=9, dy=-2)
+    F.label(p[0], p[1], B('p') + ' = x̂' + B('a') + ' = (2, 1)', 'b', 'start', dx=2, dy=22)
+    F.label(1.5, 2.0, B('e') + ' = ' + B('b') + ' − ' + B('p'), 'a', 'start', dx=12, dy=5)
+    return F
+
+
 @figure('la-projection', (CH3, '3.2 Orthogonal Projections'),
         'Least squares as a projection. The vector b is not in the column space, so the best we can do is its shadow p = Ax̂ there. What is left over, e = b − p, is perpendicular to the whole column space, and that perpendicularity is the normal equations.',
         'A plane representing the column space of A, a vector b rising out of it, its projection p lying in the plane, and the error vector e joining them at a right angle to the plane.')
@@ -188,7 +220,7 @@ def _(n):
 
 
 @figure('la-least-squares-line', (CH3, '3.2 Orthogonal Projections'),
-        'The same idea in its everyday form. No line passes through all four points (0, 1), (1, 2), (2, 2), (3, 4); the least-squares line y = 0.9 + 0.9t makes the sum of the squares of the vertical misses as small as it can be.',
+        'Least squares in its everyday form. No line passes through all four points (0, 1), (1, 2), (2, 2), (3, 4); the least-squares line y = 0.9 + 0.9t makes the sum of the squares of the vertical misses as small as it can be.',
         'Four data points and the best-fit line y = 0.9 + 0.9 t, with a vertical segment from each point to the line.')
 def _(n):
     F = Fig(n, (-0.7, 4.1), (-0.5, 4.9))
@@ -230,6 +262,26 @@ def _(n):
 
 
 # ============================ Chapter 4 ======================================
+
+@figure('la-shear', (CH4, '4.1 Determinants'),
+        'Why elimination leaves a determinant alone. Subtracting a multiple of the first row from the second slides the far side of the parallelogram along the direction of the first row. The base and the height do not change, so neither does the area. Here the rows (3, 1) and (1, 2) become (3, 1) and (0, 5/3), and the area is 5 both times.',
+        'Two parallelograms on the same base, the vector (3, 1). Their other sides, the vectors (1, 2) and (0, 5/3), end on the same line parallel to the base, so the two parallelograms have the same area.')
+def _(n):
+    F = Fig(n, (-1.35, 4.75), (-0.5, 3.5), equal=True)
+    F.axes(xt=[1, 2, 3, 4], yt=[1, 2, 3], xl='', yl='')
+    r1, r2, r2s = (3.0, 1.0), (1.0, 2.0), (0.0, 5.0 / 3.0)
+    F.region([(0, 0), r1, (r1[0] + r2[0], r1[1] + r2[1]), r2], 'f1')
+    F.line((-0.75, 5 / 3 - 0.25), (4.45, 5 / 3 + 4.45 / 3), 'c4 thin dot')      # the far sides both lie on this line
+    F.poly([r1, (r1[0] + r2[0], r1[1] + r2[1]), r2], 'c1 thin')
+    F.poly([r1, (r1[0] + r2s[0], r1[1] + r2s[1]), r2s], 'c2 thin dash')
+    F.arrow((0, 0), r2s, 'c2', 'a').arrow((0, 0), r1, 'c1', 'b').arrow((0, 0), r2, 'c1', 'b')
+    F.pt(0, 0, 'p4', 3.4)
+    F.label(r1[0], r1[1], '(3, 1)', 'b', 'start', dx=6, dy=18)
+    F.label(r2[0], r2[1], '(1, 2)', 'b', 'start', dx=2, dy=-11)
+    F.label(r2s[0], r2s[1], '(0, 5/3)', 'a', 'end', dx=-9, dy=5)
+    F.label(2.15, 1.5, 'area 5', 's', 'middle', halo=False)
+    return F
+
 
 @figure('la-determinant-area', (CH4, '4.1 Determinants'),
         'The determinant as an area factor. The matrix with columns (3, 1) and (1, 2) carries the unit square to the parallelogram on those columns, whose area is |det A| = 3·2 − 1·1 = 5.',
@@ -289,7 +341,7 @@ def _(n):
 
 
 @figure('la-markov', (CH5, '5.3 Discrete Dynamical Systems'),
-        'A Markov chain settling down. Starting from u₀ = (0, 1), each step of the matrix above moves the state along the line of probability vectors and halves its distance from the steady state q = (0.6, 0.4), because the other eigenvalue is ½.',
+        'A Markov chain settling down, for the Markov matrix pictured in Section 5.1, with columns (0.8, 0.2) and (0.3, 0.7). Starting from u₀ = (0, 1), each step moves the state along the line of probability vectors and halves its distance from the steady state q = (0.6, 0.4), because the other eigenvalue is ½.',
         'Points on the line x plus y equals 1, starting at (0, 1) and stepping toward the steady state (0.6, 0.4), each step half as long as the one before.')
 def _(n):
     F = Fig(n, (-0.14, 1.3), (-0.13, 1.16), equal=True)
