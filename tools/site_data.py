@@ -11,6 +11,15 @@ BRANCH = 'main'
 AUTHOR = 'Rafael Espericueta'
 COURSE = 'Linear Algebra'
 CODE = 'Math B6E'
+
+# Link previews. When the home page is shared on a social network or in a message, the service fetches the
+# page from outside and shows this picture with the page's title, so the addresses must be complete.
+SITE = 'https://shimmeringvoid.github.io/Linear_Algebra/'   # where GitHub Pages serves the site (keep the final slash)
+SOCIAL_CARD = 'assets/social-card.jpg'                      # 1200 x 630 pixels, the shape that link previews use
+SOCIAL_CARD_ALT = ('The words LINEAR ALGEBRA and the line "Interactive Course & Visualizations" beside a glowing cube '
+                   'and its image under a linear map, a grid of vectors, and the formulas Av = λv, det(A − λI) = 0 '
+                   'and A = UΣVᵀ, against a galaxy.')
+
 WORKED = 'strang_style_exam_examples.md'
 WORKED_BLURB = ('Six exam-style problems, one for each chapter, worked step by step: $`PA = LU`$ with a row exchange, '
                 'a complete solution, a projection matrix and $`A = QR`$, a tridiagonal determinant and a change of basis, '

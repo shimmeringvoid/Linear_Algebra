@@ -13,6 +13,7 @@ The pages are generated; edit the sources and run this again:
     figures/*.svg                    drawn by tools/make_figures.py
     tools/site_data.py               chapter introductions, which lab goes where, which statements are boxed
     assets/                          the stylesheet, the page script, KaTeX
+    assets/social-card.jpg           the picture a link preview shows when the home page is shared
 
 Needs:  pip install markdown-it-py beautifulsoup4
 """
@@ -676,7 +677,61 @@ ARROW = ('<span class="arrowmark" aria-hidden="true"><svg width="64" height="40"
          '</svg></span>')
 
 
-def page(title: str, description: str, body: str, comment: str, home: bool = False, scripts: bool = True) -> str:
+def jpeg_size(path: str) -> tuple[int, int]:
+    """Width and height of a JPEG file, read from its frame header."""
+    with open(path, 'rb') as fh:
+        data = fh.read()
+    if data[:2] != b'\xff\xd8':
+        raise ValueError(f'not a JPEG file: {path}')
+    i = 2
+    while i + 9 <= len(data):
+        if data[i] != 0xFF:
+            raise ValueError(f'damaged JPEG file: {path}')
+        marker = data[i + 1]
+        if marker == 0xFF:                                   # a fill byte before a marker
+            i += 1
+        elif marker in (0xC0, 0xC1, 0xC2):                   # start of frame: baseline, extended, progressive
+            return int.from_bytes(data[i + 7:i + 9], 'big'), int.from_bytes(data[i + 5:i + 7], 'big')
+        elif marker == 0x01 or 0xD0 <= marker <= 0xD9:       # markers that stand alone
+            i += 2
+        else:                                                # every other segment says how long it is
+            i += 2 + int.from_bytes(data[i + 2:i + 4], 'big')
+    raise ValueError(f'no frame header in JPEG file: {path}')
+
+
+def social_tags(title: str, description: str, file: str = '') -> str:
+    """The tags that a link preview reads when the page is shared: title, description and the picture.
+
+    A preview is made by a robot that fetches the page from outside, so every address has to be complete.
+    """
+    card = os.path.join(ROOT, SD.SOCIAL_CARD)
+    if not os.path.exists(card):
+        warn(f'{file or "index.html"}: the picture for link previews is missing: {SD.SOCIAL_CARD}')
+        return ''
+    width, height = jpeg_size(card)
+    image = SD.SITE + SD.SOCIAL_CARD
+    tags = [
+        '<!-- What a link preview shows when this page is shared -->',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{esc(SD.SITE + file)}">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(description)}">',
+        f'<meta property="og:image" content="{esc(image)}">',
+        '<meta property="og:image:type" content="image/jpeg">',
+        f'<meta property="og:image:width" content="{width}">',
+        f'<meta property="og:image:height" content="{height}">',
+        f'<meta property="og:image:alt" content="{esc(SD.SOCIAL_CARD_ALT)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(description)}">',
+        f'<meta name="twitter:image" content="{esc(image)}">',
+        f'<meta name="twitter:image:alt" content="{esc(SD.SOCIAL_CARD_ALT)}">',
+    ]
+    return '\n' + '\n'.join(tags)
+
+
+def page(title: str, description: str, body: str, comment: str, home: bool = False, scripts: bool = True,
+         social: str = '') -> str:
     tail = ('<script src="assets/katex/katex.min.js"></script>\n<script src="assets/config.js"></script>\n'
             '<script src="assets/graphs.js"></script>\n<script src="assets/course.js"></script>\n') if scripts else ''
     return f'''<!DOCTYPE html>
@@ -688,7 +743,7 @@ def page(title: str, description: str, body: str, comment: str, home: bool = Fal
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="author" content="{esc(SD.AUTHOR)}">
+<meta name="author" content="{esc(SD.AUTHOR)}">{social}
 {FONTS}
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/course.css">
@@ -1069,9 +1124,11 @@ def index_page(seq: list[dict], examples: list[dict]) -> str:
 </main>
 
 <footer>Open-Source Linear Algebra · index<br>{esc(SD.AUTHOR)} · text CC BY 4.0 · code MIT · <a href="{GH}" style="color:inherit">source on GitHub</a></footer>'''
-    return page(f'Open-Source {SD.COURSE}',
-                'Linear algebra as an open course in the Strang sequence: lectures with worked examples and figures, worked exam problems, exercises with solutions, and optional Python labs.',
-                body, 'Open-Source Linear Algebra — course index', home=True)
+    title = f'Open-Source {SD.COURSE}'
+    description = ('Linear algebra as an open course in the Strang sequence: lectures with worked examples and figures, '
+                   'worked exam problems, exercises with solutions, and optional Python labs.')
+    return page(title, description, body, 'Open-Source Linear Algebra — course index', home=True,
+                social=social_tags(title, description))
 
 
 # =============================================================================
@@ -1106,6 +1163,40 @@ def check_pages(pages: dict[str, str]) -> None:
         empty = [t for t in soup.find_all(class_='tex') if not t.get_text().strip()]
         if empty:
             warn(f'{name}: {len(empty)} empty formulas')
+        check_social(name, soup)
+
+
+def check_social(name: str, soup: BeautifulSoup) -> None:
+    """A page that names a picture for link previews must name one that exists, with its true size."""
+    tag = soup.find('meta', attrs={'property': 'og:image'})
+    if tag is None:
+        if name == 'index.html':
+            warn(f'{name}: no picture for link previews (og:image)')
+        return
+    meta = {m.get('property') or m.get('name'): m.get('content', '') for m in soup.find_all('meta')}
+    image = meta['og:image']
+    if not image.startswith(SD.SITE):
+        warn(f'{name}: the link-preview picture needs a complete address under {SD.SITE}, not {image}')
+        return
+    local = os.path.join(ROOT, image[len(SD.SITE):])
+    if not os.path.exists(local):
+        warn(f'{name}: the link-preview picture is missing: {image[len(SD.SITE):]}')
+        return
+    width, height = jpeg_size(local)
+    if (meta.get('og:image:width'), meta.get('og:image:height')) != (str(width), str(height)):
+        warn(f'{name}: the link-preview picture is {width} x {height}, but the page says otherwise')
+    if width < 1200 or not 1.85 <= width / height <= 1.95:
+        warn(f'{name}: the link-preview picture should be at least 1200 wide and about 1.91 times as wide as high '
+             f'(1200 x 630); it is {width} x {height}')
+    if os.path.getsize(local) > 600 * 1024:
+        warn(f'{name}: the link-preview picture is over 600 KB, which some services refuse')
+    for key in ('og:url', 'og:title', 'og:description', 'twitter:card', 'twitter:image'):
+        if not meta.get(key):
+            warn(f'{name}: link-preview tag missing: {key}')
+    if meta.get('twitter:image') != image:
+        warn(f'{name}: og:image and twitter:image disagree')
+    if not meta.get('og:url', '').startswith(SD.SITE):
+        warn(f'{name}: og:url should be a complete address under {SD.SITE}')
 
 
 def main(argv: list[str]) -> int:

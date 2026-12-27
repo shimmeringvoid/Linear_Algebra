@@ -1,5 +1,9 @@
 # Changelog
 
+## A picture for link previews
+
+When the home page is shared on a social network or in a message, the preview now shows a title picture, `assets/social-card.jpg`, with the page's title and description. The picture supplied was in the 16:9 shape, and link previews are a little wider (1200 x 630 pixels), so a thin strip of sky was trimmed from its top and bottom. Nothing on the page itself has changed.
+
 ## The lectures, written out
 
 The six lecture files were outlines, about a page for each chapter: the definitions and theorems, with little in between. They are now full lectures.

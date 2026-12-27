@@ -49,6 +49,7 @@ assets/config.js                 site settings (the optional Desmos key lives he
 assets/graphs.js                 the live-graph versions of some figures
 assets/katex/                    KaTeX, which typesets the formulas on the pages
 assets/labs/                     what each lab's code printed and plotted
+assets/social-card.jpg           the picture a link preview shows when the home page is shared
 figures/*.svg                    the figures
 lectures/*.md                    the lectures
 exercises/*.md                   problems and worked solutions
@@ -95,6 +96,12 @@ To try a key before saving it, add `?desmos=YOUR_KEY` to the address of any page
 ## Publishing with GitHub Pages
 
 The site is plain static HTML at the repository root. In the repository settings choose **Pages → Deploy from a branch → main / (root)** and the course will be served at <https://shimmeringvoid.github.io/Linear_Algebra/>.
+
+## The Link Preview
+
+When the home page is shared on a social network or in a message, the preview shows `assets/social-card.jpg` together with the page's title and description. To change the picture, replace that file with a JPEG of 1200 × 630 pixels and run `python3 tools/build_site.py`. The address of the site, which the preview tags have to give in full, is `SITE` in `tools/site_data.py`.
+
+Services keep a copy of the previews they have made, so an old picture can go on appearing for some days after a change.
 
 ## Author & License
 
