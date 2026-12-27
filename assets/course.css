@@ -1,0 +1,602 @@
+/* Open-Source Linear Algebra — shared stylesheet for every page.
+   The design system (paper, ink, drafting blue, amber; Fraunces / Newsreader / IBM Plex Mono)
+   is the one used by the Intro to Category Theory course and the Open-Source Calculus course,
+   so the three sites read as a set.  Part 1 is that stylesheet; Part 2 holds what a course
+   set in KaTeX, with plotted figures, exercises and labs, needs in addition. */
+
+/* =====================================================================
+   Part 1 — the course design system
+   ===================================================================== */
+:root{
+  --paper:#FBFAF6;
+  --paper-2:#F3EFE4;
+  --grid:#E7E1D2;
+  --ink:#121318;
+  --ink-soft:#33363F;     /* solutions, captions: 10:1 on the blue wash */
+  --ink-faint:#5A5D66;    /* small labels: 6:1 */
+  --rule:#E2DDCF;
+  --arrow:#2A3FA6;        /* morphisms — drafting ink blue */
+  --arrow-soft:#7983C2;   /* composites / derived arrows */
+  --amber:#8F5212;        /* identities & special notes, used sparingly */
+  --amber-wash:#F6ECDC;
+  --blue-wash:#EBEDF8;
+  --code-bg:#15171E;
+  --code-fg:#E7E4DA;
+  --code-dim:#8A8E9C;
+  --out-bg:#1E2733;
+  --maxw:720px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;
+  font-size:20px;
+  font-weight:460;
+  line-height:1.62;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* faint drafting grid behind everything */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;
+  opacity:.32;
+  -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 78%);
+          mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 78%);
+}
+.wrap{position:relative;z-index:1}
+
+/* ---------- type ---------- */
+.measure{max-width:var(--maxw);margin-inline:auto;padding-inline:26px}
+p{margin:0 0 1.15em}
+em,i,.var{font-style:italic}
+.var{font-family:"Newsreader",serif;font-style:italic}
+.op{font-style:normal}
+strong{font-weight:650}
+a{color:var(--arrow);text-decoration-thickness:1px;text-underline-offset:2px}
+
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 30px;border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:22px;
+}
+.eyebrow .dot{color:var(--arrow)}
+.hero h1{
+  font-size:clamp(38px,7vw,70px);
+  margin:0 0 .35em;
+  font-weight:500;
+}
+.hero h1 .q{color:var(--arrow)}
+.lede{
+  font-size:clamp(19px,2.4vw,23px);
+  color:var(--ink-soft);
+  max-width:38ch;
+  margin:0;
+}
+.hero-diagram{
+  margin:42px auto 8px;
+  max-width:480px;
+}
+.hero-diagram:has(.board.wide){max-width:600px}
+
+/* ---------- section scaffolding ---------- */
+.section{padding:54px 0}
+.section + .section{border-top:1px solid var(--rule)}
+.sec-no{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--arrow);margin-bottom:12px;
+}
+.section h2{font-size:clamp(27px,4vw,36px);margin:0 0 .7em;max-width:24ch}
+.section h3{font-size:21px;margin:1.9em 0 .5em;font-weight:600}
+
+/* ---------- diagram figure ---------- */
+figure{margin:34px 0;text-align:center}
+.board{
+  background:
+    radial-gradient(circle at 50% 40%,#fff 0,var(--paper-2) 120%);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:26px 18px 18px;
+  position:relative;
+  overflow:hidden;
+}
+.board::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.5;
+}
+.board svg{position:relative;display:block;width:100%;height:auto;max-width:470px;margin-inline:auto}
+.board.wide svg{max-width:580px}
+figcaption{
+  font-size:15.5px;color:var(--ink-soft);margin-top:14px;line-height:1.5;
+  max-width:54ch;margin-inline:auto;font-style:italic;
+}
+
+/* svg primitives */
+.node{font-family:"Newsreader",serif;font-style:italic;font-size:23px;fill:var(--ink)}
+.elabel{font-family:"Newsreader",serif;font-style:italic;font-size:18px;
+  fill:var(--arrow);paint-order:stroke;stroke:var(--paper-2);stroke-width:4px;stroke-linejoin:round}
+.elabel.soft{fill:#454c8f}
+.elabel.amber{fill:var(--amber)}
+.arrow{fill:none;stroke:var(--arrow);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.arrow.soft{stroke:var(--arrow-soft)}
+.arrow.dashed{stroke:var(--arrow-soft)}
+.arrow.amber{stroke:var(--amber)}
+
+/* draw-in animation */
+.arrow{stroke-dashoffset:var(--len,0)}
+.draw .arrow{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.25,1)}
+.elabel{opacity:0}
+.draw .elabel{opacity:1;transition:opacity .5s ease .35s}
+@media (prefers-reduced-motion:reduce){
+  .arrow{stroke-dashoffset:0 !important;transition:none !important}
+  .elabel{opacity:1 !important;transition:none !important}
+}
+
+/* ---------- callout boxes ---------- */
+.box{
+  border:1px solid var(--rule);
+  border-left:3px solid var(--arrow);
+  background:var(--blue-wash);
+  border-radius:3px;
+  padding:22px 24px;
+  margin:30px 0;
+}
+.box .tag{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--arrow);display:block;margin-bottom:10px;
+}
+.box.amber{border-left-color:var(--amber);background:var(--amber-wash)}
+.box.amber .tag{color:var(--amber)}
+.box p:last-child{margin-bottom:0}
+.box.def{font-size:19px}
+.deflist{margin:.4em 0 .2em;padding-left:1.2em}
+.deflist li{margin:.32em 0}
+.law{display:flex;gap:14px;align-items:baseline;margin:.5em 0;flex-wrap:wrap}
+.law .name{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-faint);min-width:96px}
+.law .eq{font-size:20px}
+
+/* inline math chips */
+.m{font-style:italic;white-space:nowrap}
+.hom{font-style:italic}
+.cat{font-family:"Fraunces",serif;font-style:normal;font-weight:500}
+
+/* ---------- code ---------- */
+.code{
+  background:var(--code-bg);border-radius:6px;margin:26px 0;overflow:hidden;
+  border:1px solid #000;
+}
+.code-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 14px;background:#0F1116;border-bottom:1px solid #2a2d36;
+}
+.code-bar .fname{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--code-dim)}
+.code-bar .fname b{color:#cfd2dc;font-weight:500}
+.copy{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;
+  color:var(--code-dim);background:transparent;border:1px solid #2f323c;
+  border-radius:4px;padding:4px 10px;cursor:pointer;transition:.15s;
+}
+.copy:hover{color:#fff;border-color:#525a6b}
+pre{margin:0;padding:18px 16px;overflow-x:auto}
+code,pre{font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.62}
+pre code{color:var(--code-fg);font-size:13.5px;background:none}
+.out{
+  background:var(--out-bg);border-top:1px solid #2a3340;
+  padding:12px 16px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#9fe0b0;
+  white-space:pre-wrap;
+}
+.out .lbl{color:#5f7388;display:block;margin-bottom:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+:not(pre) > code{
+  font-family:"IBM Plex Mono",monospace;font-size:.82em;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;
+  padding:.05em .35em;color:#3a3d46;
+}
+
+/* ---------- example gallery ---------- */
+.ex{margin:26px 0;padding-top:22px;border-top:1px dashed var(--rule)}
+.ex:first-of-type{border-top:none;padding-top:0}
+.ex h3{margin-top:0;display:flex;align-items:baseline;gap:.5em}
+.ex h3 .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--arrow);font-weight:500}
+
+/* ---------- takeaways / next ---------- */
+.takeaways{list-style:none;padding:0;margin:18px 0 0;counter-reset:t}
+.takeaways li{position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--rule);counter-increment:t}
+.takeaways li::before{
+  content:counter(t);position:absolute;left:0;top:13px;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--arrow);
+  border:1px solid var(--arrow);border-radius:50%;width:26px;height:26px;
+  display:grid;place-items:center;
+}
+.next{
+  margin-top:38px;border:1px solid var(--rule);border-radius:4px;
+  padding:26px;display:flex;gap:22px;align-items:center;background:#fff;
+}
+.next .arrowmark{flex:none}
+.next .ntag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:6px}
+.next h3{margin:0 0 .25em;font-size:23px}
+.next p{margin:0;font-size:17px;color:var(--ink-soft)}
+
+footer{padding:40px 0 70px;color:var(--ink-faint);font-size:14.5px;
+  font-family:"IBM Plex Mono",monospace;letter-spacing:.03em;text-align:center}
+
+::selection{background:#d7ddf6}
+:focus-visible{outline:2px solid var(--arrow);outline-offset:3px;border-radius:2px}
+
+@media (max-width:560px){
+  body{font-size:18.5px}
+  .hero{padding:48px 0 22px}
+  .section{padding:42px 0}
+  .next{flex-direction:column;align-items:flex-start;gap:14px}
+  .law .name{min-width:0}
+}
+
+/* ---------- exercises ---------- */
+.prob{margin:44px 0;padding-top:32px;border-top:1px solid var(--rule)}
+.prob:first-of-type{border-top:none;padding-top:0;margin-top:28px}
+.prob-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.prob-head .pn{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--arrow);font-weight:500}
+.prob-head .tier{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:500;border:1px solid var(--rule);border-radius:20px;padding:2px 10px}
+.prob-body p{margin:0 0 .9em}
+.prob-body p:last-child{margin-bottom:0}
+.prob-body ol{margin:.3em 0 .9em;padding-left:1.5em}
+.prob-body ol li{margin:.35em 0}
+.prob > details{border:none;background:transparent;padding:0;margin:18px 0 0}
+.prob > details[open]{background:transparent}
+.prob > details > summary{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--arrow);border-radius:22px;color:var(--arrow);font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;font-weight:400;cursor:pointer;transition:background .15s;list-style:none}
+.prob > details > summary::-webkit-details-marker{display:none}
+.prob > details > summary:hover{background:var(--blue-wash)}
+.prob > details > summary::before{content:"+ ";font-weight:500}
+.prob > details[open] > summary::before{content:"\2212  "}
+.prob .sol{border-left:3px solid var(--arrow);background:var(--blue-wash);border-radius:0 3px 3px 0;margin-top:16px;padding:20px 24px;font-size:18.5px;color:var(--ink-soft);line-height:1.6}
+.prob .sol strong{color:var(--ink)}
+.prob .sol p{margin:0 0 .9em}
+.prob .sol p:last-child{margin-bottom:0}
+
+/* ---------- diagram extras ---------- */
+.node.region{font-family:"Fraunces",serif;font-style:normal;font-weight:500;font-size:27px;fill:var(--ink-soft)}
+.node.small{font-size:19px}
+.node.tiny{font-size:16px}
+.node.amber{fill:var(--amber)}
+.node.plain{font-style:normal}
+.node.dbl{font-family:"Fraunces",serif;font-style:normal;font-size:34px;fill:var(--arrow);opacity:0}
+.draw .node.dbl{opacity:1;transition:opacity .5s ease .35s}
+.elabel.big{font-size:25px;fill:var(--ink);stroke-width:5px}
+.elabel.mono{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:14px}
+.elabel.small{font-size:15px}
+.arrow.big{stroke-width:2.5}
+.arrow.unique{stroke:var(--amber);stroke-dasharray:7 5 !important;stroke-dashoffset:0 !important;opacity:0}
+.draw .arrow.unique{opacity:1;transition:opacity .7s ease}
+@media (prefers-reduced-motion:reduce){
+  .arrow.unique,.node.dbl{opacity:1 !important;transition:none !important}
+}
+
+/* ---------- theorem boxes, tables, breadcrumbs ---------- */
+.box.thm{border-left-color:var(--amber);background:var(--amber-wash)}
+.box.thm .tag{color:var(--amber)}
+.box ol,.box ul{margin:.4em 0 .6em;padding-left:1.3em}
+.box li{margin:.3em 0}
+.crumbs{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-faint);margin-bottom:30px}
+.crumbs b{color:var(--arrow);font-weight:500}
+.crumbs a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--ink-faint)}
+.crumbs a:hover{color:var(--arrow);border-bottom-color:var(--arrow)}
+.zoo{width:100%;border-collapse:collapse;margin:28px 0;font-size:17.5px}
+.zoo th{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--arrow);text-align:left;padding:10px 12px;border-bottom:2px solid var(--rule)}
+.zoo td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-soft)}
+.zoo td:first-child{color:var(--ink)}
+.zoo td .m{color:var(--ink)}
+.zoo.shapes td:first-child{font-family:"IBM Plex Mono",monospace;font-size:14px;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+
+/* ---------- second edition: reading aids ---------- */
+h3.sub{font-size:23px;margin:1.7em 0 .6em}
+.eq{text-align:center;margin:1.1em 0 1.25em;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding-bottom:2px}
+.eq .m{font-size:1.04em}
+.m sub,.m sup{font-size:.72em;line-height:0}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}
+.topnav a{color:var(--ink-faint);text-decoration:none}
+.topnav a:hover{color:var(--arrow)}
+.topnav + .hero{padding-top:44px}
+.pytoggle{font:inherit;letter-spacing:.06em;color:var(--amber);background:transparent;border:1px solid var(--amber);
+  border-radius:20px;padding:4px 13px;cursor:pointer;transition:.15s}
+.pytoggle:hover{background:var(--amber-wash)}
+.pytoggle[aria-pressed="true"]{background:var(--amber);color:#fff}
+.toc{border:1px solid var(--rule);border-radius:4px;background:#fff;padding:20px 24px;margin-top:34px}
+.toc .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:10px}
+.toc ul{list-style:none;margin:0;padding:0;columns:2;column-gap:34px;font-size:17px}
+.toc .n{display:inline-block;min-width:2.3em;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--arrow)}
+.toc li{margin:.22em 0;break-inside:avoid}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--arrow);text-decoration:underline}
+.toc .opt{color:var(--amber);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em}
+.tbl{border-collapse:collapse;margin:20px auto;font-size:17.5px}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:6px 13px;text-align:center}
+.tbl th{font-weight:500;font-style:italic;color:var(--arrow);background:var(--paper-2)}
+.tbl td{background:#fff;font-style:italic}
+.tbl caption{caption-side:bottom;font-size:15px;color:var(--ink-soft);font-style:italic;padding-top:10px}
+.box.hand .tag::before{content:"\270E\00a0";font-size:1.15em}
+.proof{color:var(--ink)}
+.qed{float:right}
+
+/* ---------- second edition: the optional Python track ---------- */
+details.pylab{margin:32px 0;border:1px solid #2f323c;border-radius:6px;overflow:hidden;background:#fff}
+details.pylab > summary{list-style:none;cursor:pointer;background:var(--code-bg);color:var(--code-fg);
+  padding:13px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.03em}
+details.pylab > summary::-webkit-details-marker{display:none}
+details.pylab > summary::after{content:"+ open";margin-left:auto;color:var(--code-dim);font-size:11.5px;letter-spacing:.08em}
+details.pylab[open] > summary::after{content:"\2212  close"}
+details.pylab > summary .badge{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#15171E;
+  background:#E3B36A;border-radius:20px;padding:2px 10px;font-weight:600;flex:none}
+details.pylab > summary:hover{background:#1d2029}
+details.pylab > .pybody{padding:22px 22px 8px;font-size:18.5px}
+details.pylab > .pybody > p:first-child{margin-top:0}
+details.pylab .code{margin:20px 0}
+.pynote{font-size:16.5px;color:var(--ink-soft);border-left:3px solid #E3B36A;padding:2px 0 2px 14px;margin:18px 0}
+.pytask{border:1px dashed var(--amber);border-radius:4px;background:rgba(246,236,220,.5);padding:14px 18px;margin:16px 0 4px;font-size:17.5px}
+.pytask .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:6px}
+.pytask p:last-child{margin-bottom:0}
+.sol .pytask{background:rgba(255,255,255,.55)}
+.prob-head .tier.py{color:var(--amber);border-color:var(--amber)}
+body.py-off .pyonly{display:none}
+
+/* ---------- second edition: pager ---------- */
+.next a{color:inherit;text-decoration:none}
+.next a:hover h3{color:var(--arrow)}
+.pager{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.05em}
+.pager a{color:var(--arrow);text-decoration:none;border:1px solid var(--rule);border-radius:22px;padding:7px 16px;background:#fff}
+.pager a:hover{border-color:var(--arrow)}
+.dl{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft);margin:14px 0 0}
+.dl a{color:var(--arrow)}
+
+@media (max-width:800px){
+  /* keep the title block off the edges of a narrow screen */
+  .hero.measure{padding-inline:26px}
+}
+@media (max-width:760px){
+  /* on narrow screens an inline formula may break at its spaces;
+     displayed formulas, tables and code scroll sideways instead */
+  .m{white-space:normal}
+  .eq .m,.tbl .m{white-space:nowrap}
+  .tablewrap{-webkit-overflow-scrolling:touch}
+}
+@media (max-width:560px){
+  .zoo{font-size:15.5px}
+  .toc ul{columns:1}
+  .tbl{font-size:15.5px}
+  .tbl th,.tbl td{padding:5px 8px}
+  details.pylab > .pybody{padding:16px 14px 4px}
+}
+@media print{
+  body::before{display:none}
+  .topnav,.pager,.copy,.pytoggle{display:none}
+  .board{break-inside:avoid}
+}
+
+/* ---------- second edition: exercise groups ---------- */
+.exgroup{margin:60px 0 0;padding-top:22px;border-top:2px solid var(--ink)}
+p + .exgroup{margin-top:40px}
+.exgroup h3{margin:0;font-size:24px;font-weight:600}
+.exgroup .exmeta{margin:7px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.exgroup .exmeta a{color:var(--arrow);text-decoration:none}
+.exgroup .exmeta a:hover{text-decoration:underline}
+.exgroup + .prob{border-top:none;padding-top:0;margin-top:26px}
+
+/* =====================================================================
+   Part 2 — additions for these pages
+   ===================================================================== */
+
+/* ---------- white space: formula-heavy notes need room to breathe ---------- */
+.section p{margin:0 0 1.3em}
+.section ul,.section ol{margin:0 0 1.45em;padding-left:1.5em}
+.section li{margin:.7em 0;padding-left:.15em}
+.section li > p{margin:0 0 .75em}
+.section li > p:last-child{margin-bottom:0}
+.section li > ul,.section li > ol{margin:.7em 0 .3em}
+.section li::marker{color:var(--arrow)}
+.section ol > li::marker{font-family:"IBM Plex Mono",monospace;font-size:.78em}
+.section h2{max-width:26ch}
+h3.sub{font-size:26px;font-weight:550;margin:2.4em 0 .8em;line-height:1.18;max-width:30ch}
+h3.sub .n{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:500;color:var(--arrow);
+  letter-spacing:.06em;margin-right:.7em;vertical-align:.14em}
+.sec-no + h2 + h3.sub,.measure > h3.sub:first-child{margin-top:1.2em}
+h4{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:20.5px;line-height:1.22;letter-spacing:-.005em;margin:2.1em 0 .7em}
+h4 .n{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--arrow);font-weight:500;letter-spacing:.04em;margin-right:.65em}
+.ex{margin:34px 0;padding-top:28px}
+.ex > h4:first-child{margin-top:0}
+.ex > :last-child{margin-bottom:0}
+.aside{color:var(--ink-soft);font-size:18px}
+.amp{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:480}
+.toc li a{display:flex;gap:.35em}
+.toc .n{flex:none;min-width:3.5em;padding-top:.32em}
+.toc.one ul{columns:1}
+.toc .opt{white-space:nowrap}
+.lede{max-width:40ch}
+.hero .src{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-faint);margin:18px 0 0}
+
+/* ---------- mathematics: KaTeX renders the TeX held in each .tex element ---------- */
+.katex{font-size:1.03em}
+.tex{font-family:"IBM Plex Mono",monospace;font-size:.8em;color:var(--ink-faint)}
+.tex.ok{font-family:inherit;font-size:inherit;color:inherit}
+.tex.display{display:block;white-space:pre-wrap}
+.tex.wide{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+html.js .tex:not(.ok){visibility:hidden}
+.eq{margin:1.55em 0 1.7em;padding:5px 0 7px;white-space:normal}
+.eq .katex-display{margin:0}
+.eq .katex-display > .katex{white-space:nowrap}
+li > .eq{margin:1.1em 0 1.2em}
+.box .eq:last-child,.sol .eq:last-child,.prob-body .eq:last-child{margin-bottom:.3em}
+.katex .boxed,.katex .fbox{border-color:var(--arrow)}
+h2 .katex,h3 .katex,h4 .katex{font-size:.96em}
+
+/* ---------- tables ---------- */
+.tablewrap{margin:32px 0;overflow-x:auto}
+.zoo{margin:0;min-width:100%}
+.zoo th{white-space:normal;vertical-align:bottom;line-height:1.5}
+.zoo td,.zoo th{padding:13px 14px}
+.zoo td{color:var(--ink)}
+.zoo code{white-space:nowrap}
+
+/* ---------- plotted figures (drawn by tools/make_figures.py, inlined by tools/build_site.py) ---------- */
+figure{margin:42px 0}
+.board.plot{padding:16px 12px 12px}
+.board svg.cfig{max-width:560px}
+.hero-diagram{max-width:560px}
+.hero-diagram .board.plot{padding:12px 10px 8px}
+svg.cfig .bg{fill:none}
+svg.cfig .ax{stroke:#5A5D66;stroke-width:1.1;fill:none}
+svg.cfig .gr{stroke:#E2DDCF;stroke-width:1;fill:none}
+svg.cfig .tl{font:13px "Newsreader",Georgia,"Times New Roman",serif;fill:#5A5D66}
+svg.cfig .c1,svg.cfig .c2,svg.cfig .c3,svg.cfig .c4{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+svg.cfig .c1{stroke:#2A3FA6} svg.cfig .c2{stroke:#8F5212} svg.cfig .c3{stroke:#7983C2} svg.cfig .c4{stroke:#33363F}
+svg.cfig .thin{stroke-width:1.4} svg.cfig .thick{stroke-width:3}
+svg.cfig .dash{stroke-dasharray:6 5} svg.cfig .dot{stroke-dasharray:2 4}
+svg.cfig .f1{fill:#2A3FA6;fill-opacity:.14;stroke:none} svg.cfig .f2{fill:#8F5212;fill-opacity:.17;stroke:none}
+svg.cfig .f1s{fill:#2A3FA6;fill-opacity:.14;stroke:#2A3FA6;stroke-width:1.1}
+svg.cfig .f2s{fill:#8F5212;fill-opacity:.17;stroke:#8F5212;stroke-width:1.1}
+svg.cfig .p1{fill:#2A3FA6} svg.cfig .p2{fill:#8F5212} svg.cfig .p4{fill:#121318}
+svg.cfig .o1{fill:#FBFAF6;stroke:#2A3FA6;stroke-width:2} svg.cfig .o2{fill:#FBFAF6;stroke:#8F5212;stroke-width:2}
+svg.cfig .lb{font:italic 16.5px "Newsreader",Georgia,"Times New Roman",serif;fill:#121318}
+svg.cfig .lb.b{fill:#2A3FA6} svg.cfig .lb.a{fill:#8F5212} svg.cfig .lb.g{fill:#5A5D66} svg.cfig .lb.s{font-size:14px}
+svg.cfig .lb.up{font-style:normal}
+svg.cfig .halo{paint-order:stroke;stroke:#FBFAF6;stroke-width:4px;stroke-linejoin:round}
+
+/* curves draw themselves as the figure scrolls into view; points, labels and shading follow */
+.board.anim svg.cfig .dr{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.board.anim.draw svg.cfig .dr{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.25,1)}
+.board.anim svg.cfig :is(.lb,.p1,.p2,.p4,.o1,.o2,.f1,.f2,.f1s,.f2s){opacity:0}
+.board.anim.draw svg.cfig :is(.lb,.p1,.p2,.p4,.o1,.o2,.f1,.f2,.f1s,.f2s){opacity:1;transition:opacity .6s ease .7s}
+@media (prefers-reduced-motion:reduce){
+  .board.anim svg.cfig .dr{stroke-dasharray:none !important;stroke-dashoffset:0 !important;transition:none !important}
+  .board.anim svg.cfig :is(.lb,.p1,.p2,.p4,.o1,.o2,.f1,.f2,.f1s,.f2s){opacity:1 !important;transition:none !important}
+}
+
+/* ---------- optional live graphs (Desmos), switched on in assets/config.js ---------- */
+.livebar{margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.livebtn{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--arrow);background:#fff;
+  border:1px solid var(--arrow);border-radius:20px;padding:5px 14px;cursor:pointer;transition:.15s}
+.livebtn:hover{background:var(--blue-wash)}
+.livebtn[aria-pressed="true"]{background:var(--arrow);color:#fff}
+.board.live{padding:0;height:min(470px,78vw);border-radius:3px}
+.board.live::before{display:none}
+.board.live .dcg-container{font-size:16px}
+figcaption .where{display:block;margin-top:6px;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em}
+figcaption .where a{color:var(--arrow);text-decoration:none}
+figcaption .where a:hover{text-decoration:underline}
+#livecheck{max-width:var(--maxw);margin:26px auto 0;padding:14px 26px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;color:var(--ink-soft)}
+.livenote{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;color:var(--ink-faint);margin-top:8px}
+
+/* ---------- exercises ---------- */
+.exnote{color:var(--ink-soft);font-style:italic;margin:22px 0 0}
+.exgroup .src{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-faint);text-transform:none}
+.prob-body ul,.sol ul{margin:.5em 0 .9em;padding-left:1.3em}
+.prob-body li,.sol li{margin:.5em 0}
+ul.parts{list-style:none;padding-left:.2em !important}
+ul.parts > li{padding-left:2.1em;text-indent:-2.1em}
+ul.parts > li > *{text-indent:0}
+ul.parts > li > p:first-child{text-indent:-2.1em}
+.prob .sol .eq{margin:1.1em 0 1.2em}
+/* a short formula keeps the punctuation that touches it; a formula in a heading is not broken */
+.nb{white-space:nowrap}
+h1 .katex,h2 .katex,h3 .katex,h4 .katex,.toc .katex,summary .katex{white-space:nowrap}
+.prob-head a.tier{text-decoration:none}
+.prob-head a.tier:hover{border-color:var(--arrow);color:var(--arrow)}
+.prob h3{font-size:23px;margin:0 0 .7em;font-weight:600;line-height:1.2;max-width:30ch}
+.solbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 0;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--ink-faint)}
+.solbar button{font:inherit;letter-spacing:.06em;color:var(--arrow);background:#fff;border:1px solid var(--rule);
+  border-radius:20px;padding:5px 14px;cursor:pointer}
+.solbar button:hover{border-color:var(--arrow)}
+
+/* ---------- Python labs ---------- */
+details.pylab > summary .t{flex:1 1 12em}
+details.pylab > .pybody{padding:24px 24px 10px}
+details.pylab > .pybody p{margin:0 0 1em}
+details.pylab > .pybody ol,details.pylab > .pybody ul{margin:0 0 1.1em;padding-left:1.4em}
+details.pylab > .pybody li{margin:.4em 0}
+.pybody h4{margin:1.6em 0 .6em}
+.out{max-height:26em;overflow:auto}
+.plot{display:block;max-width:100%;height:auto;margin:20px auto;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.plot3d{height:min(520px,82vw);overflow:hidden}
+.fig3d{margin:20px 0}
+.fig3d .plot{margin-bottom:10px}
+.plotcap .livebtn{margin-left:6px}
+.box > ol:last-child,.box > ul:last-child,.box > .tablewrap:last-child{margin-bottom:0}
+.box > ol:last-child > li:last-child,.box > ul:last-child > li:last-child{margin-bottom:0}
+.plotcap{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.03em;color:var(--ink-faint);text-align:center;margin:0 0 20px}
+.nblinks{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em}
+.nblinks a{color:var(--arrow);text-decoration:none;border:1px solid var(--rule);border-radius:20px;padding:6px 14px;background:#fff}
+.nblinks a:hover{border-color:var(--arrow)}
+.labintro{color:var(--ink-soft)}
+
+/* ---------- index page ---------- */
+.home .hero{padding:76px 0 44px}
+.home .hero h1{font-size:clamp(40px,7.4vw,76px);margin:0 0 .3em}
+.home .lede{max-width:44ch;margin:0 0 26px}
+.hero-mark{margin-top:34px}
+.hero-mark svg{display:block;max-width:360px;width:100%;height:auto}
+.home .section{padding:52px 0}
+.intro{color:var(--ink-soft);max-width:60ch}
+.intro strong{color:var(--ink);font-weight:650}
+.cards{display:grid;gap:18px;margin-top:34px}
+.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:4px;background:#fff;
+  padding:26px 28px;position:relative;transition:border-color .15s, transform .15s, box-shadow .15s}
+.card:hover{border-color:var(--arrow);transform:translateY(-2px);box-shadow:0 6px 22px rgba(42,63,166,.09)}
+.card:focus-visible{outline:2px solid var(--arrow);outline-offset:3px}
+.card .no{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--arrow);display:block;margin-bottom:10px}
+.card h2{font-size:clamp(23px,3.2vw,29px);margin:0 0 .35em;max-width:none}
+.card .blurb{color:var(--ink-soft);font-size:17.5px;margin:0 0 14px;max-width:58ch}
+.card .topics{display:flex;flex-wrap:wrap;gap:8px}
+.card .topics span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);border:1px solid var(--rule);border-radius:20px;padding:3px 10px}
+.card .topics span.py{color:var(--amber);border-color:#E3C9A2}
+.card .go{position:absolute;right:24px;top:26px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--arrow);opacity:0;transform:translateX(-6px);transition:.18s}
+.card:hover .go{opacity:1;transform:none}
+.card.review{background:var(--paper-2)}
+.part{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:34px 0 -4px;display:flex;align-items:center;gap:14px}
+.part::after{content:"";flex:1;height:1px;background:var(--rule)}
+.part:first-child{margin-top:0}
+.part b{color:var(--arrow);font-weight:500}
+.how{border:1px solid var(--rule);border-left:3px solid var(--arrow);background:var(--blue-wash);border-radius:3px;padding:22px 24px;margin-top:44px;font-size:18px;color:var(--ink-soft)}
+.how strong{color:var(--ink);font-weight:650}
+.how .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--arrow);display:block;margin-bottom:10px}
+.how p:last-child{margin-bottom:0}
+.jump{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.05em}
+.jump a{color:var(--arrow);text-decoration:none;border:1px solid var(--rule);border-radius:22px;padding:7px 16px;background:#fff}
+.jump a:hover{border-color:var(--arrow)}
+
+/* ---------- small screens, print ---------- */
+@media (max-width:560px){
+  h3.sub{font-size:21.5px}
+  .card{padding:22px 20px}
+  .card .go{display:none}
+  .home .hero{padding:52px 0 34px}
+  .board.plot{padding:8px 4px 6px}
+  .zoo td,.zoo th{padding:9px 8px}
+  .section ul,.section ol{padding-left:1.2em}
+}
+@media print{
+  .livebar,.solbar,.nblinks{display:none}
+  html.js .tex:not(.ok){visibility:visible}
+  .board.anim svg.cfig .dr{stroke-dasharray:none !important;stroke-dashoffset:0 !important}
+  .board.anim svg.cfig :is(.lb,.p1,.p2,.p4,.o1,.o2,.f1,.f2,.f1s,.f2s){opacity:1 !important}
+}

@@ -1,0 +1,29 @@
+{
+ "notebook": "labs/lab1_elimination_lu_hilbert_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "L = [[1, 0, 0], [2, 1, 0], [-1, -1, 1]] \nU = [[2, 1, 1], [0, -8, -2], [0, 0, 1]] \nx = [1, 1, 2]",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "",
+   "images": [
+    "lab1-cell3-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

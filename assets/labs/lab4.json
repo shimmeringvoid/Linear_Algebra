@@ -1,0 +1,22 @@
+{
+ "notebook": "labs/lab4_eigenvalues_diagonalization_markov_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Diagonal D = [[1/2, 0], [0, 1]] | Steady state q = [0.6, 0.4]",
+   "images": [
+    "lab4-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

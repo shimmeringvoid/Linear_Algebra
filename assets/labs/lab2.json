@@ -1,0 +1,20 @@
+{
+ "notebook": "labs/lab2_four_fundamental_subspaces_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Rank r = 2 | Pivot cols = (0, 2)\ndim Col(A) = 2 | dim Null(A) = 2\ndim Row(A) = 2 | dim Null(A^T) = 1\nFundamental Theorem of Linear Algebra (Dimensions & Orthogonality) verified!",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}

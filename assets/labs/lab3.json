@@ -1,0 +1,22 @@
+{
+ "notebook": "labs/lab3_orthogonality_least_squares_qr_solution.ipynb",
+ "status": "ok",
+ "cells": [
+  {
+   "text": "",
+   "images": [],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  },
+  {
+   "text": "Best-fit line: y = 9/10 + 9/10*t | Error norm^2 = 7/10",
+   "images": [
+    "lab3-cell2-1.png"
+   ],
+   "plotly": [],
+   "widget": false,
+   "stills": []
+  }
+ ]
+}
