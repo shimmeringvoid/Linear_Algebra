@@ -221,8 +221,13 @@
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution; every solution is worked in full.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>Determinants <span class="amp">&amp;</span> Volume Scaling</h3>
+  <p class="exmeta"><a href="#s4-1">§4.1</a> · Exercises 1–11</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
   <div class="prob-body"><p>Compute <span class="nb"><span class="tex">\det(A)</span></span> for</p>
@@ -248,6 +253,394 @@ T(\mathbf{e}_2) = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</div></div>
 
 <div class="prob" id="ex2">
   <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Compute the determinant of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \\ 2 &amp; 4 &amp; 7 \end{bmatrix}</div></div>
+<p>by elimination. Keep track of the row exchange.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: exchange rows.</strong> The entry in the first pivot position is <span class="nb"><span class="tex">0</span>,</span> so exchange rows 1 and 2:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 0 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \\ 2 &amp; 4 &amp; 7 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 2 &amp; 1 \\ 2 &amp; 4 &amp; 7 \end{bmatrix}</div></div>
+<p>A row exchange reverses the sign of the determinant, so keep count: one exchange so far.</p>
+<p><strong>Step 2: eliminate.</strong> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 3. Then subtract the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 2 &amp; 3 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 2 \end{bmatrix} = U
+\end{aligned}</div></div>
+<p>Subtracting a multiple of one row from another does not change the determinant.</p>
+<p><strong>Step 3: multiply the pivots.</strong> The determinant of the triangular matrix <span class="nb"><span class="tex">U</span></span> is the product of its diagonal entries:</p>
+<div class="eq"><div class="tex display">\det(U) = (1)(2)(2) = 4</div></div>
+<p><strong>Step 4: account for the exchange.</strong> There was one row exchange, an odd number, so the sign is reversed:</p>
+<div class="eq"><div class="tex display">\det(A) = -\det(U) = -4</div></div>
+<p><em>Check by cofactors along the first row.</em> The first entry of that row is <span class="nb"><span class="tex">0</span>,</span> so only two terms survive:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A) &amp;= -2\begin{vmatrix} 1 &amp; 2 \\ 2 &amp; 7 \end{vmatrix} + 1\begin{vmatrix} 1 &amp; 1 \\ 2 &amp; 4 \end{vmatrix} \\[6pt]
+&amp;= -2(7 - 4) + (4 - 2) \\
+&amp;= -6 + 2 = -4
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>Compute the determinant of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 0 \\ 4 &amp; 0 &amp; 5 &amp; 0 \\ 0 &amp; 6 &amp; 0 &amp; 7 \end{bmatrix}</div></div>
+<p>by cofactor expansion. Choose the rows or columns that make the work shortest.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Choose the row.</strong> Row 2 has only one nonzero entry, the <span class="nb"><span class="tex">3</span></span> in position <span class="nb"><span class="tex">(2, 2)</span>.</span> Expanding along row 2 leaves a single term. The sign that goes with position <span class="nb"><span class="tex">(i, j)</span></span> is <span class="nb"><span class="tex">(-1)^{i+j}</span>,</span> and for position <span class="nb"><span class="tex">(2, 2)</span></span> it is plus:</p>
+<div class="eq"><div class="tex display">\det(A) = 3\begin{vmatrix} 1 &amp; 2 &amp; 0 \\ 4 &amp; 5 &amp; 0 \\ 0 &amp; 0 &amp; 7 \end{vmatrix}</div></div>
+<p>The <span class="nb"><span class="tex">3 \times 3</span></span> determinant is what is left of <span class="nb"><span class="tex">A</span></span> after row 2 and column 2 are deleted.</p>
+<p><strong>Choose again.</strong> In the <span class="nb"><span class="tex">3 \times 3</span></span> matrix, row 3 has only one nonzero entry, the <span class="nb"><span class="tex">7</span></span> in position <span class="nb"><span class="tex">(3, 3)</span>,</span> again with the sign plus:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\begin{vmatrix} 1 &amp; 2 &amp; 0 \\ 4 &amp; 5 &amp; 0 \\ 0 &amp; 0 &amp; 7 \end{vmatrix} &amp;= 7\begin{vmatrix} 1 &amp; 2 \\ 4 &amp; 5 \end{vmatrix} \\[6pt]
+&amp;= 7(5 - 8) = -21
+\end{aligned}</div></div>
+<p><strong>Multiply.</strong></p>
+<div class="eq"><div class="tex display">\det(A) = 3(-21) = -63</div></div>
+<p><strong>Why this was quick.</strong> A full cofactor expansion of a <span class="nb"><span class="tex">4 \times 4</span></span> determinant has <span class="nb"><span class="tex">4! = 24</span></span> terms. The zeros removed all but one term at each stage.</p>
+<p><em>Check by another route.</em> Column 4 also has a single nonzero entry, the <span class="nb"><span class="tex">7</span></span> in position <span class="nb"><span class="tex">(4, 4)</span>.</span> Expanding along it first, and then along the row that holds the <span class="nb"><span class="tex">3</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A) &amp;= 7\begin{vmatrix} 1 &amp; 0 &amp; 2 \\ 0 &amp; 3 &amp; 0 \\ 4 &amp; 0 &amp; 5 \end{vmatrix} \\[6pt]
+&amp;= 7 \cdot 3\begin{vmatrix} 1 &amp; 2 \\ 4 &amp; 5 \end{vmatrix} \\[6pt]
+&amp;= 21(5 - 8) = -63
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>The matrices <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">B</span></span> are <span class="nb"><span class="tex">3 \times 3</span>,</span> with <span class="nb"><span class="tex">\det(A) = 3</span></span> and <span class="nb"><span class="tex">\det(B) = -2</span>.</span> Find each determinant.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">\det(AB)</span></span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">\det(A^{-1})</span></span></p>
+</li>
+<li>
+<p>(c) <span class="nb"><span class="tex">\det(2A)</span></span></p>
+</li>
+<li>
+<p>(d) <span class="nb"><span class="tex">\det(A^TB^{-1})</span></span></p>
+</li>
+<li>
+<p>(e) <span class="nb"><span class="tex">\det(B^3)</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Three rules do all the work: the product rule <span class="nb"><span class="tex">\det(AB) = \det(A)\det(B)</span>,</span> the transpose rule <span class="nb"><span class="tex">\det(A^T) = \det(A)</span>,</span> and linearity in each row.</p>
+<p><strong>(a)</strong> <em>The product rule.</em></p>
+<div class="eq"><div class="tex display">\det(AB) = \det(A)\det(B) = (3)(-2) = -6</div></div>
+<p><strong>(b)</strong> <em>The inverse.</em> Since <span class="nb"><span class="tex">AA^{-1} = I</span>,</span> the product rule gives <span class="tex">\det(A)\det(A^{-1}) = \det(I) = 1.</span> So</p>
+<div class="eq"><div class="tex display">\det(A^{-1}) = \frac{1}{\det(A)} = \frac{1}{3}</div></div>
+<p><strong>(c)</strong> <em>A multiple.</em> The matrix <span class="nb"><span class="tex">2A</span></span> has each of its three rows doubled. By linearity in each row separately, each doubling multiplies the determinant by <span class="nb"><span class="tex">2</span>:</span></p>
+<div class="eq"><div class="tex display">\det(2A) = 2^3\det(A) = 8 \cdot 3 = 24</div></div>
+<p>The answer is not <span class="nb"><span class="tex">2\det(A) = 6</span>.</span></p>
+<p><strong>(d)</strong> <em>All three rules together.</em> Use the product rule, then the transpose rule, then part (b) applied to <span class="nb"><span class="tex">B</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A^TB^{-1}) &amp;= \det(A^T)\det(B^{-1}) \\[4pt]
+&amp;= \det(A) \cdot \frac{1}{\det(B)} \\[4pt]
+&amp;= 3 \cdot \frac{1}{-2} = -\frac{3}{2}
+\end{aligned}</div></div>
+<p><strong>(e)</strong> <em>A power.</em> The product rule, used twice:</p>
+<div class="eq"><div class="tex display">\det(B^3) = \det(B)^3 = (-2)^3 = -8</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>For which values of <span class="nb"><span class="tex">c</span></span> is this matrix singular?</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; c \\ 1 &amp; 4 &amp; c^2 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The plan.</strong> A matrix is singular exactly when its determinant is zero. Find the determinant as a function of <span class="nb"><span class="tex">c</span></span> by elimination.</p>
+<p><strong>Eliminate.</strong> Subtract row 1 from row 2, and row 1 from row 3:</p>
+<div class="eq"><div class="tex display">A \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; c - 1 \\ 0 &amp; 3 &amp; c^2 - 1 \end{bmatrix}</div></div>
+<p>Then subtract <span class="nb"><span class="tex">3</span></span> times row 2 from row 3. The new entry in the corner is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(c^2 - 1) - 3(c - 1) &amp;= c^2 - 3c + 2 \\
+&amp;= (c - 1)(c - 2)
+\end{aligned}</div></div>
+<p>so the triangular form is</p>
+<div class="eq"><div class="tex display">U = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; c - 1 \\ 0 &amp; 0 &amp; (c - 1)(c - 2) \end{bmatrix}</div></div>
+<p><strong>The determinant.</strong> No rows were exchanged, so the determinant of <span class="nb"><span class="tex">A</span></span> is the product of the diagonal entries of <span class="nb"><span class="tex">U</span>:</span></p>
+<div class="eq"><div class="tex display">\det(A) = (c - 1)(c - 2)</div></div>
+<p><strong>Answer.</strong> The matrix is singular for <span class="nb"><span class="tex">c = 1</span></span> and for <span class="nb"><span class="tex">c = 2</span>,</span> and for no other value of <span class="nb"><span class="tex">c</span>.</span></p>
+<p><strong>Why those two values.</strong> The columns of <span class="nb"><span class="tex">A</span></span> are <span class="nb"><span class="tex">(1, 1, 1)</span>,</span> <span class="nb"><span class="tex">(1, 2, 4)</span></span> and <span class="nb"><span class="tex">(1, c, c^2)</span>.</span> When <span class="nb"><span class="tex">c = 1</span></span> the third column equals the first, and when <span class="nb"><span class="tex">c = 2</span></span> it equals the second. A matrix with two equal columns is singular.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p>Use determinants to find each area.</p>
+<ul class="parts">
+<li>
+<p>(a) The parallelogram with vertices <span class="nb"><span class="tex">(0, 0)</span>,</span> <span class="nb"><span class="tex">(4, 1)</span>,</span> <span class="nb"><span class="tex">(6, 4)</span></span> and <span class="nb"><span class="tex">(2, 3)</span>.</span></p>
+</li>
+<li>
+<p>(b) The triangle with vertices <span class="nb"><span class="tex">(1, 1)</span>,</span> <span class="nb"><span class="tex">(5, 2)</span></span> and <span class="nb"><span class="tex">(3, 4)</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The edges.</em> Two edges leave the vertex <span class="nb"><span class="tex">(0, 0)</span></span> and end at <span class="nb"><span class="tex">(4, 1)</span></span> and <span class="nb"><span class="tex">(2, 3)</span>.</span> The fourth vertex is their sum, <span class="nb"><span class="tex">(6, 4)</span>.</span> Put the two edge vectors into the columns of a matrix and take its determinant:</p>
+<div class="eq"><div class="tex display">\begin{vmatrix} 4 &amp; 2 \\ 1 &amp; 3 \end{vmatrix} = (4)(3) - (2)(1) = 10</div></div>
+<p>The area of the parallelogram is the absolute value of the determinant, <span class="nb"><span class="tex">10</span>.</span></p>
+<p><strong>(b)</strong> <em>Move one vertex to the origin.</em> Shifting a figure does not change its area. Subtract the vertex <span class="nb"><span class="tex">(1, 1)</span></span> from the other two vertices to get the two edges that leave it:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(5, 2) - (1, 1) &amp;= (4, 1) \\
+(3, 4) - (1, 1) &amp;= (2, 3)
+\end{aligned}</div></div>
+<p>These are the edges of the parallelogram of part (a). A triangle is half of the parallelogram built on two of its edges, so</p>
+<div class="eq"><div class="tex display">\text{area} = \tfrac{1}{2}\,(10) = 5</div></div>
+<p>The same recipe works for any triangle: subtract one vertex from the other two, put the two differences into a determinant, and take half of its absolute value.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
+  <div class="prob-body"><p>Three vectors that leave the origin are the edges of a slanted box, a parallelepiped.</p>
+<ul class="parts">
+<li>
+<p>(a) Find the volume of the box with the edges <span class="nb"><span class="tex">(1, 0, 2)</span>,</span> <span class="nb"><span class="tex">(0, 3, 1)</span></span> and <span class="nb"><span class="tex">(2, 1, 0)</span>.</span></p>
+</li>
+<li>
+<p>(b) Show that the box with the edges <span class="nb"><span class="tex">(1, 2, 3)</span>,</span> <span class="nb"><span class="tex">(4, 5, 6)</span></span> and <span class="nb"><span class="tex">(7, 8, 9)</span></span> has determinant zero. What does that say about the box?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The determinant.</em> Put the three edges into the columns of a matrix, and expand along the first row. The middle entry of that row is <span class="nb"><span class="tex">0</span>,</span> so two terms survive:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\begin{vmatrix} 1 &amp; 0 &amp; 2 \\ 0 &amp; 3 &amp; 1 \\ 2 &amp; 1 &amp; 0 \end{vmatrix} \\[6pt]
+&amp;\quad= 1\begin{vmatrix} 3 &amp; 1 \\ 1 &amp; 0 \end{vmatrix} + 2\begin{vmatrix} 0 &amp; 3 \\ 2 &amp; 1 \end{vmatrix} \\[6pt]
+&amp;\quad= 1(0 - 1) + 2(0 - 6) \\
+&amp;\quad= -13
+\end{aligned}</div></div>
+<p><em>The volume</em> is the absolute value, <span class="nb"><span class="tex">13</span>.</span> The minus sign says that the three edges, taken in this order, form a left-handed set. It has no effect on the volume.</p>
+<p><strong>(b)</strong> <em>The determinant.</em> With the three vectors as columns, expand along the first row:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\begin{vmatrix} 1 &amp; 4 &amp; 7 \\ 2 &amp; 5 &amp; 8 \\ 3 &amp; 6 &amp; 9 \end{vmatrix} \\[6pt]
+&amp;\quad= 1(45 - 48) - 4(18 - 24) + 7(12 - 15) \\
+&amp;\quad= -3 + 24 - 21 \\
+&amp;\quad= 0
+\end{aligned}</div></div>
+<p><em>What it says.</em> The box has volume zero: it is flat. The three vectors are dependent, since the middle one is the average of the other two,</p>
+<div class="eq"><div class="tex display">\tfrac{1}{2}\big[(1, 2, 3) + (7, 8, 9)\big] = (4, 5, 6)</div></div>
+<p>so all three lie in one plane. Three edges in one plane cannot enclose any volume.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>Solve the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3x + 2y &amp;= 7 \\
+x + 4y &amp;= 9
+\end{aligned}</div></div>
+<p>by Cramer’s rule. Then explain why Cramer’s rule would be a poor way to solve a system of <span class="nb"><span class="tex">50</span></span> equations in <span class="nb"><span class="tex">50</span></span> unknowns.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the determinant of the coefficient matrix.</strong></p>
+<div class="eq"><div class="tex display">\det(A) = \begin{vmatrix} 3 &amp; 2 \\ 1 &amp; 4 \end{vmatrix} = 12 - 2 = 10</div></div>
+<p>It is not zero, so the system has exactly one solution, and Cramer’s rule applies.</p>
+<p><strong>Step 2: replace one column at a time by the right-hand side.</strong> For <span class="nb"><span class="tex">x</span>,</span> replace the first column by <span class="nb"><span class="tex">(7, 9)</span>:</span></p>
+<div class="eq"><div class="tex display">x = \frac{1}{10}\begin{vmatrix} 7 &amp; 2 \\ 9 &amp; 4 \end{vmatrix} = \frac{28 - 18}{10} = 1</div></div>
+<p>For <span class="nb"><span class="tex">y</span>,</span> replace the second column:</p>
+<div class="eq"><div class="tex display">y = \frac{1}{10}\begin{vmatrix} 3 &amp; 7 \\ 1 &amp; 9 \end{vmatrix} = \frac{27 - 7}{10} = 2</div></div>
+<p><em>Check.</em> Both equations hold: <span class="nb"><span class="tex">3(1) + 2(2) = 7</span></span> and <span class="nb"><span class="tex">1 + 4(2) = 9</span>.</span></p>
+<p><strong>Why not for 50 unknowns.</strong> Cramer’s rule asks for <span class="nb"><span class="tex">51</span></span> determinants of size <span class="nb"><span class="tex">50 \times 50</span>:</span> one for the coefficient matrix, and one for each unknown.</p>
+<p>Computed by cofactors, a single determinant of that size has <span class="nb"><span class="tex">50!</span></span> terms, which is more than <span class="nb"><span class="tex">10^{64}</span>.</span> No computer will ever finish that sum.</p>
+<p>Even if each determinant is computed by elimination, the rule needs <span class="nb"><span class="tex">51</span></span> eliminations where one is enough. A single elimination on the augmented matrix already solves the system.</p>
+<p>Cramer’s rule is valuable for what it shows, that each unknown is a ratio of two determinants, and for very small systems. It is not a method for large ones.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p>Use the cofactor formula <span class="nb"><span class="tex">A^{-1} = C^T/\det(A)</span></span> to find the inverse of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 3 \end{bmatrix}</div></div>
+<p>Check the answer by multiplying.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the cofactors.</strong> The cofactor <span class="nb"><span class="tex">C_{ij}</span></span> is <span class="nb"><span class="tex">(-1)^{i+j}</span></span> times the determinant of what is left of <span class="nb"><span class="tex">A</span></span> when row <span class="nb"><span class="tex">i</span></span> and column <span class="nb"><span class="tex">j</span></span> are deleted. The signs follow a checkerboard pattern that starts with plus in the top left corner.</p>
+<p><em>Row 1.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+C_{11} &amp;= +\begin{vmatrix} 1 &amp; 1 \\ 1 &amp; 3 \end{vmatrix} = 2 \\[6pt]
+C_{12} &amp;= -\begin{vmatrix} 1 &amp; 1 \\ 0 &amp; 3 \end{vmatrix} = -3 \\[6pt]
+C_{13} &amp;= +\begin{vmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{vmatrix} = 1
+\end{aligned}</div></div>
+<p><em>Row 2.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+C_{21} &amp;= -\begin{vmatrix} 1 &amp; 0 \\ 1 &amp; 3 \end{vmatrix} = -3 \\[6pt]
+C_{22} &amp;= +\begin{vmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{vmatrix} = 6 \\[6pt]
+C_{23} &amp;= -\begin{vmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{vmatrix} = -2
+\end{aligned}</div></div>
+<p><em>Row 3.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+C_{31} &amp;= +\begin{vmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{vmatrix} = 1 \\[6pt]
+C_{32} &amp;= -\begin{vmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{vmatrix} = -2 \\[6pt]
+C_{33} &amp;= +\begin{vmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{vmatrix} = 1
+\end{aligned}</div></div>
+<p><strong>Step 2: the determinant.</strong> Expand along the first row, using the cofactors already found:</p>
+<div class="eq"><div class="tex display">\det(A) = 2(2) + 1(-3) + 0(1) = 1</div></div>
+<p><strong>Step 3: the inverse.</strong> The matrix of cofactors is</p>
+<div class="eq"><div class="tex display">C = \begin{bmatrix} 2 &amp; -3 &amp; 1 \\ -3 &amp; 6 &amp; -2 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<p>The formula uses its transpose. Here <span class="nb"><span class="tex">C</span></span> is symmetric, because <span class="nb"><span class="tex">A</span></span> is, so <span class="nb"><span class="tex">C^T = C</span>.</span> With <span class="nb"><span class="tex">\det(A) = 1</span></span> there is nothing to divide by:</p>
+<div class="eq"><div class="tex display">A^{-1} = \begin{bmatrix} 2 &amp; -3 &amp; 1 \\ -3 &amp; 6 &amp; -2 \\ 1 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Step 4: check.</strong> Multiply <span class="nb"><span class="tex">A</span></span> by this matrix. The first row of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">(2, 1, 0)</span>,</span> and its dot products with the three columns of <span class="nb"><span class="tex">A^{-1}</span></span> are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4 - 3 + 0 &amp;= 1 \\
+-6 + 6 + 0 &amp;= 0 \\
+2 - 2 + 0 &amp;= 0
+\end{aligned}</div></div>
+<p>The second row of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">(1, 1, 1)</span>,</span> and it gives</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2 - 3 + 1 &amp;= 0 \\
+-3 + 6 - 2 &amp;= 1 \\
+1 - 2 + 1 &amp;= 0
+\end{aligned}</div></div>
+<p>The third row of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">(0, 1, 3)</span>,</span> and it gives</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+0 - 3 + 3 &amp;= 0 \\
+0 + 6 - 6 &amp;= 0 \\
+0 - 2 + 3 &amp;= 1
+\end{aligned}</div></div>
+<p>The rows of the product are <span class="nb"><span class="tex">(1, 0, 0)</span>,</span> <span class="nb"><span class="tex">(0, 1, 0)</span></span> and <span class="nb"><span class="tex">(0, 0, 1)</span>,</span> so <span class="nb"><span class="tex">AA^{-1} = I</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">\det(A + B) = \det(A) + \det(B)</span></span> for all square matrices <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">B</span></span> of the same size.</p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">3 \times 3</span>,</span> then <span class="nb"><span class="tex">\det(-A) = -\det(A)</span>.</span></p>
+</li>
+<li>
+<p>(c) If <span class="nb"><span class="tex">\det(A) = 0</span>,</span> then <span class="nb"><span class="tex">A</span></span> has a zero row or two equal rows.</p>
+</li>
+<li>
+<p>(d) If every entry of <span class="nb"><span class="tex">A</span></span> is a whole number and <span class="nb"><span class="tex">\det(A) = 1</span>,</span> then every entry of <span class="nb"><span class="tex">A^{-1}</span></span> is a whole number.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>False.</em> Take <span class="nb"><span class="tex">A = B = I</span>,</span> the <span class="nb"><span class="tex">2 \times 2</span></span> identity matrix. Then <span class="nb"><span class="tex">A + B = 2I</span>,</span> and the two sides are different:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\det(A + B) = \begin{vmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{vmatrix} = 4 \\[6pt]
+\det(A) + \det(B) = 1 + 1 = 2
+\end{gathered}</div></div>
+<p>The determinant is linear in each row <em>separately</em>, with the other rows held fixed. It is not a linear function of the whole matrix.</p>
+<p><strong>(b)</strong> <em>True.</em> The matrix <span class="nb"><span class="tex">-A</span></span> has each of its three rows multiplied by <span class="nb"><span class="tex">-1</span>,</span> and each row contributes a factor of <span class="nb"><span class="tex">-1</span>:</span></p>
+<div class="eq"><div class="tex display">\det(-A) = (-1)^3\det(A) = -\det(A)</div></div>
+<p>For an <span class="nb"><span class="tex">n \times n</span></span> matrix the factor is <span class="nb"><span class="tex">(-1)^n</span>.</span> So the rule holds for every odd size, and for an even size it is replaced by <span class="nb"><span class="tex">\det(-A) = \det(A)</span>.</span></p>
+<p><strong>(c)</strong> <em>False.</em> A zero determinant says that the rows are dependent, and there are many ways to be dependent. For example,</p>
+<div class="eq"><div class="tex display">\begin{vmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{vmatrix} = 4 - 4 = 0</div></div>
+<p>The rows are not equal, and neither is zero. The second row is twice the first.</p>
+<p><strong>(d)</strong> <em>True.</em> The inverse is <span class="nb"><span class="tex">A^{-1} = C^T/\det(A)</span>.</span> Each cofactor is, up to its sign, a determinant of whole numbers. Such a determinant is a sum of products of whole numbers, so it is a whole number. Dividing by <span class="nb"><span class="tex">\det(A) = 1</span></span> changes nothing. So every entry of <span class="nb"><span class="tex">A^{-1}</span></span> is a whole number. The matrix of Exercise 9 is an example.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
+  <div class="prob-body"><p>Prove each statement.</p>
+<ul class="parts">
+<li>
+<p>(a) An orthogonal matrix <span class="nb"><span class="tex">Q</span>,</span> a square matrix with <span class="nb"><span class="tex">Q^TQ = I</span>,</span> has determinant <span class="nb"><span class="tex">1</span></span> or <span class="nb"><span class="tex">-1</span>.</span> Give an example of each.</p>
+</li>
+<li>
+<p>(b) A <span class="nb"><span class="tex">3 \times 3</span></span> matrix with <span class="nb"><span class="tex">A^T = -A</span>,</span> a skew-symmetric matrix, has determinant zero.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The proof.</em> Take the determinant of both sides of <span class="nb"><span class="tex">Q^TQ = I</span>.</span> By the product rule and then the transpose rule,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(Q^T)\det(Q) &amp;= \det(I) \\
+\det(Q)^2 &amp;= 1
+\end{aligned}</div></div>
+<p>A number whose square is <span class="nb"><span class="tex">1</span></span> is either <span class="nb"><span class="tex">1</span></span> or <span class="nb"><span class="tex">-1</span>.</span></p>
+<p><em>An example of each.</em> A rotation has determinant <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{vmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{vmatrix} = \cos^2\theta + \sin^2\theta = 1</div></div>
+<p>A reflection has determinant <span class="nb"><span class="tex">-1</span>.</span> For the reflection across the <span class="nb"><span class="tex">x</span></span>-axis,</p>
+<div class="eq"><div class="tex display">\begin{vmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{vmatrix} = -1</div></div>
+<p>This fits the geometry. An orthogonal matrix does not change lengths, so it does not change volumes, and <span class="nb"><span class="tex">|\det(Q)| = 1</span>.</span></p>
+<p><strong>(b)</strong> <em>The proof.</em> Use the transpose rule, then <span class="nb"><span class="tex">A^T = -A</span>,</span> and then the fact that multiplying each of the three rows by <span class="nb"><span class="tex">-1</span></span> brings out the factor <span class="nb"><span class="tex">(-1)^3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A) &amp;= \det(A^T) \\
+&amp;= \det(-A) \\
+&amp;= (-1)^3\det(A) \\
+&amp;= -\det(A)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">2\det(A) = 0</span>,</span> and <span class="nb"><span class="tex">\det(A) = 0</span>.</span></p>
+<p><em>An example.</em> Expanding along the first row,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;\begin{vmatrix} 0 &amp; 1 &amp; 2 \\ -1 &amp; 0 &amp; 3 \\ -2 &amp; -3 &amp; 0 \end{vmatrix} \\[6pt]
+&amp;\quad= 0 - 1(0 + 6) + 2(3 - 0) \\
+&amp;\quad= -6 + 6 = 0
+\end{aligned}</div></div>
+<p>The same argument works for every odd size. It says nothing when the size is even: the <span class="nb"><span class="tex">2 \times 2</span></span> matrix with the rows <span class="nb"><span class="tex">(0, 1)</span></span> and <span class="nb"><span class="tex">(-1, 0)</span></span> is skew-symmetric, and its determinant is <span class="nb"><span class="tex">1</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Linear Transformations <span class="amp">&amp;</span> Change of Basis</h3>
+  <p class="exmeta"><a href="#s4-2">§4.2</a> · Exercises 12–20</p>
+</div>
+
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p>Which of these maps of <span class="nb"><span class="tex">\mathbb{R}^2</span></span> into itself are linear? Give the standard matrix of each one that is linear. For each one that is not, show a rule that fails.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="tex">T(x, y) = (2x - y,\ x + 3y)</span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">T(x, y) = (x + 1,\ y)</span></span></p>
+</li>
+<li>
+<p>(c) <span class="nb"><span class="tex">T(x, y) = (x^2,\ y)</span></span></p>
+</li>
+<li>
+<p>(d) <span class="nb"><span class="tex">T(x, y) = (y,\ x)</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>A map <span class="nb"><span class="tex">T</span></span> is linear when <span class="tex">T(c\mathbf{u} + d\mathbf{v}) = cT(\mathbf{u}) + dT(\mathbf{v})</span> for all vectors and all numbers. Two consequences make quick tests: a linear map sends the zero vector to the zero vector, and it satisfies <span class="nb"><span class="tex">T(c\mathbf{u}) = cT(\mathbf{u})</span>.</span></p>
+<p><strong>(a)</strong> <em>Linear.</em> Each output is a combination of <span class="nb"><span class="tex">x</span></span> and <span class="nb"><span class="tex">y</span></span> with constant coefficients, so <span class="nb"><span class="tex">T</span></span> is multiplication by a matrix:</p>
+<div class="eq"><div class="tex display">T\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 2x - y \\ x + 3y \end{bmatrix} = \begin{bmatrix} 2 &amp; -1 \\ 1 &amp; 3 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</div></div>
+<p>The columns of the matrix are <span class="nb"><span class="tex">T(1, 0) = (2, 1)</span></span> and <span class="nb"><span class="tex">T(0, 1) = (-1, 3)</span>.</span></p>
+<p><strong>(b)</strong> <em>Not linear.</em> A linear map sends the zero vector to the zero vector, but</p>
+<div class="eq"><div class="tex display">T(0, 0) = (1, 0) \neq (0, 0)</div></div>
+<p>This map is a shift of the plane, one unit to the right.</p>
+<p><strong>(c)</strong> <em>Not linear.</em> Doubling the input should double the output. But</p>
+<div class="eq"><div class="tex display">T(2, 0) = (4, 0) \qquad\text{while}\qquad 2\,T(1, 0) = (2, 0)</div></div>
+<p>The square is the trouble.</p>
+<p><strong>(d)</strong> <em>Linear.</em> The map exchanges the two coordinates:</p>
+<div class="eq"><div class="tex display">T\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} y \\ x \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} x \\ y \end{bmatrix}</div></div>
+<p>Geometrically, it is the reflection across the line <span class="nb"><span class="tex">y = x</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
   <div class="prob-body"><p>Find the standard matrix of a counterclockwise rotation by <span class="nb"><span class="tex">\theta = \frac{\pi}{4}</span></span> in <span class="nb"><span class="tex">\mathbb{R}^2</span></span> and verify its determinant is <span class="nb"><span class="tex">1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
@@ -270,6 +663,251 @@ T(\mathbf{e}_2) = \begin{bmatrix} -\sin\theta \\ \cos\theta \end{bmatrix}</div><
 <p><strong>Why it had to be <span class="nb"><span class="tex">1</span>.</span></strong> For any angle the same computation gives</p>
 <div class="eq"><div class="tex display">\det(R_\theta) = \cos^2\theta + \sin^2\theta = 1</div></div>
 <p>A rotation moves shapes without stretching them or flipping them over, so it leaves every area unchanged.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
+  <div class="prob-body"><p>A linear transformation <span class="nb"><span class="tex">T</span></span> of <span class="nb"><span class="tex">\mathbb{R}^2</span></span> satisfies <span class="nb"><span class="tex">T(1, 1) = (5, 2)</span></span> and <span class="nb"><span class="tex">T(1, -1) = (1, 4)</span>.</span> Find its standard matrix, and find <span class="nb"><span class="tex">T(3, 1)</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The idea.</strong> The columns of the standard matrix are <span class="nb"><span class="tex">T(\mathbf{e}_1)</span></span> and <span class="nb"><span class="tex">T(\mathbf{e}_2)</span>.</span> We know what <span class="nb"><span class="tex">T</span></span> does to <span class="nb"><span class="tex">(1, 1)</span></span> and <span class="nb"><span class="tex">(1, -1)</span>.</span> So write <span class="nb"><span class="tex">\mathbf{e}_1</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2</span></span> as combinations of those two vectors, and use linearity.</p>
+<p><strong>Step 1: the combinations.</strong> Add and subtract the two given vectors:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 1) + (1, -1) &amp;= (2, 0) = 2\,\mathbf{e}_1 \\
+(1, 1) - (1, -1) &amp;= (0, 2) = 2\,\mathbf{e}_2
+\end{aligned}</div></div>
+<p><strong>Step 2: apply <span class="nb"><span class="tex">T</span>.</span></strong> By linearity, <span class="nb"><span class="tex">T</span></span> of a sum is the sum of the images, and the factor <span class="nb"><span class="tex">2</span></span> can be divided out:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T(\mathbf{e}_1) &amp;= \tfrac{1}{2}\big[(5, 2) + (1, 4)\big] = (3, 3) \\
+T(\mathbf{e}_2) &amp;= \tfrac{1}{2}\big[(5, 2) - (1, 4)\big] = (2, -1)
+\end{aligned}</div></div>
+<p><strong>Step 3: the matrix.</strong> These two vectors are its columns:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 3 &amp; 2 \\ 3 &amp; -1 \end{bmatrix}</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 2 \end{bmatrix}, \qquad A\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}</div></div>
+<p><strong>Step 4: the value <span class="nb"><span class="tex">T(3, 1)</span>.</span></strong></p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 9 + 2 \\ 9 - 1 \end{bmatrix} = \begin{bmatrix} 11 \\ 8 \end{bmatrix}</div></div>
+<p><em>A second way,</em> without the matrix. Since <span class="tex">(3, 1) = 2\,(1, 1) + (1, -1),</span> linearity gives</p>
+<div class="eq"><div class="tex display">T(3, 1) = 2\,(5, 2) + (1, 4) = (11, 8)</div></div>
+<p>A linear transformation is known completely once it is known on a basis.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
+  <div class="prob-body"><p>Find the standard matrix of each transformation of the plane. Then find its determinant, and explain the value geometrically.</p>
+<ul class="parts">
+<li>
+<p>(a) The reflection across the line <span class="nb"><span class="tex">y = x</span>.</span></p>
+</li>
+<li>
+<p>(b) The projection onto the <span class="nb"><span class="tex">x</span></span>-axis.</p>
+</li>
+<li>
+<p>(c) The stretch that triples every <span class="nb"><span class="tex">x</span></span>-coordinate and leaves every <span class="nb"><span class="tex">y</span></span>-coordinate alone.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>In each part, the columns of the matrix are the images of <span class="nb"><span class="tex">\mathbf{e}_1 = (1, 0)</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2 = (0, 1)</span>.</span></p>
+<p><strong>(a)</strong> <em>The reflection across</em> <span class="nb"><span class="tex">y = x</span></span> exchanges the two coordinates. It sends <span class="nb"><span class="tex">(1, 0)</span></span> to <span class="nb"><span class="tex">(0, 1)</span></span> and <span class="nb"><span class="tex">(0, 1)</span></span> to <span class="nb"><span class="tex">(1, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}, \qquad \det(A) = 0 - 1 = -1</div></div>
+<p><em>The geometry.</em> A reflection does not change areas, so <span class="nb"><span class="tex">|\det(A)| = 1</span>.</span> It does turn the plane over, so that a counterclockwise loop becomes a clockwise one. The minus sign records that.</p>
+<p><strong>(b)</strong> <em>The projection onto the <span class="nb"><span class="tex">x</span></span>-axis</em> keeps the <span class="nb"><span class="tex">x</span></span>-coordinate and replaces the <span class="nb"><span class="tex">y</span></span>-coordinate by zero. It sends <span class="nb"><span class="tex">(1, 0)</span></span> to itself and <span class="nb"><span class="tex">(0, 1)</span></span> to <span class="nb"><span class="tex">(0, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}, \qquad \det(A) = 0</div></div>
+<p><em>The geometry.</em> The whole plane is flattened onto a line, so every region is sent to a set of area zero. The determinant is zero, and the transformation cannot be undone: the matrix is not invertible.</p>
+<p><strong>(c)</strong> <em>The stretch</em> sends <span class="nb"><span class="tex">(1, 0)</span></span> to <span class="nb"><span class="tex">(3, 0)</span></span> and leaves <span class="nb"><span class="tex">(0, 1)</span></span> alone:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}, \qquad \det(A) = 3</div></div>
+<p><em>The geometry.</em> The unit square becomes a rectangle of width <span class="nb"><span class="tex">3</span></span> and height <span class="nb"><span class="tex">1</span>.</span> Every area is multiplied by <span class="nb"><span class="tex">3</span>.</span> The plane is not turned over, so the determinant is positive.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p><em>(Order matters.)</em> In computer graphics a picture is moved by applying one transformation after another. Let <span class="nb"><span class="tex">R</span></span> be the rotation of the plane by <span class="nb"><span class="tex">90^\circ</span></span> counterclockwise, and let <span class="nb"><span class="tex">S</span></span> be the reflection across the <span class="nb"><span class="tex">x</span></span>-axis.</p>
+<ul class="parts">
+<li>
+<p>(a) Find the standard matrices of <span class="nb"><span class="tex">R</span></span> and <span class="nb"><span class="tex">S</span>.</span></p>
+</li>
+<li>
+<p>(b) Find the matrix of “first <span class="nb"><span class="tex">S</span>,</span> then <span class="nb"><span class="tex">R</span>”,</span> and the matrix of “first <span class="nb"><span class="tex">R</span>,</span> then <span class="nb"><span class="tex">S</span>”.</span></p>
+</li>
+<li>
+<p>(c) The two answers are different. Describe each of them as a single transformation of the plane.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The two matrices.</em> The columns are the images of <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(0, 1)</span>.</span></p>
+<p>The rotation by <span class="nb"><span class="tex">90^\circ</span></span> counterclockwise sends <span class="nb"><span class="tex">(1, 0)</span></span> to <span class="nb"><span class="tex">(0, 1)</span>,</span> and <span class="nb"><span class="tex">(0, 1)</span></span> to <span class="nb"><span class="tex">(-1, 0)</span>.</span> The reflection across the <span class="nb"><span class="tex">x</span></span>-axis keeps <span class="nb"><span class="tex">(1, 0)</span></span> and sends <span class="nb"><span class="tex">(0, 1)</span></span> to <span class="nb"><span class="tex">(0, -1)</span>.</span></p>
+<div class="eq"><div class="tex display">R = \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}, \qquad S = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> <em>The order of the factors.</em> The transformation that is applied first stands on the right, next to the vector. “First <span class="nb"><span class="tex">S</span>,</span> then <span class="nb"><span class="tex">R</span>”</span> sends <span class="nb"><span class="tex">\mathbf{x}</span></span> to <span class="nb"><span class="tex">R(S\mathbf{x}) = (RS)\mathbf{x}</span>.</span></p>
+<p><em>First <span class="nb"><span class="tex">S</span>,</span> then <span class="nb"><span class="tex">R</span>:</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+RS &amp;= \begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p><em>First <span class="nb"><span class="tex">R</span>,</span> then <span class="nb"><span class="tex">S</span>:</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+SR &amp;= \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 0 &amp; -1 \\ -1 &amp; 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p><em>Check with one point.</em> Follow the point <span class="nb"><span class="tex">(1, 0)</span>.</span> Under “first <span class="nb"><span class="tex">S</span>,</span> then <span class="nb"><span class="tex">R</span>”</span> it stays at <span class="nb"><span class="tex">(1, 0)</span></span> and then turns to <span class="nb"><span class="tex">(0, 1)</span>,</span> which is the first column of <span class="nb"><span class="tex">RS</span>.</span> Under “first <span class="nb"><span class="tex">R</span>,</span> then <span class="nb"><span class="tex">S</span>”</span> it turns to <span class="nb"><span class="tex">(0, 1)</span></span> and is then reflected to <span class="nb"><span class="tex">(0, -1)</span>,</span> which is the first column of <span class="nb"><span class="tex">SR</span>.</span></p>
+<p><strong>(c)</strong> <em>What they are.</em> The matrix <span class="nb"><span class="tex">RS</span></span> exchanges the two coordinates. It is the reflection across the line <span class="nb"><span class="tex">y = x</span>.</span></p>
+<p>The matrix <span class="nb"><span class="tex">SR</span></span> sends <span class="nb"><span class="tex">(x, y)</span></span> to <span class="nb"><span class="tex">(-y, -x)</span>.</span> It is the reflection across the line <span class="nb"><span class="tex">y = -x</span>:</span> it leaves <span class="nb"><span class="tex">(1, -1)</span></span> where it is, and it sends <span class="nb"><span class="tex">(1, 1)</span></span> to <span class="nb"><span class="tex">(-1, -1)</span>.</span></p>
+<p>Both products have the determinant <span class="nb"><span class="tex">(1)(-1) = -1</span>.</span> A rotation combined with one reflection turns the plane over once, in either order.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">V</span></span> be the space of polynomials of degree at most two, with the basis <span class="nb"><span class="tex">1, t, t^2</span>.</span> The shift <span class="nb"><span class="tex">T</span></span> sends a polynomial <span class="nb"><span class="tex">p(t)</span></span> to <span class="nb"><span class="tex">p(t + 1)</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Find the matrix of <span class="nb"><span class="tex">T</span></span> in this basis.</p>
+</li>
+<li>
+<p>(b) Use the matrix to shift <span class="nb"><span class="tex">p(t) = 3 - 2t + t^2</span>,</span> and check the answer directly.</p>
+</li>
+<li>
+<p>(c) Is <span class="nb"><span class="tex">T</span></span> invertible? If it is, what is the inverse transformation?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Apply <span class="nb"><span class="tex">T</span></span> to each basis vector,</em> and write the result in the same basis:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+T(1) &amp;= 1 \\
+T(t) &amp;= t + 1 \\
+T(t^2) &amp;= (t + 1)^2 = t^2 + 2t + 1
+\end{aligned}</div></div>
+<p>Listing the coefficients in the order <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">t</span>,</span> <span class="nb"><span class="tex">t^2</span>,</span> these three results have the coordinates <span class="nb"><span class="tex">(1, 0, 0)</span>,</span> <span class="nb"><span class="tex">(1, 1, 0)</span></span> and <span class="nb"><span class="tex">(1, 2, 1)</span>.</span> Those are the columns of the matrix:</p>
+<div class="eq"><div class="tex display">M = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> <em>With the matrix.</em> The polynomial <span class="nb"><span class="tex">p(t) = 3 - 2t + t^2</span></span> has the coordinates <span class="nb"><span class="tex">(3, -2, 1)</span>,</span> and</p>
+<div class="eq"><div class="tex display">M\begin{bmatrix} 3 \\ -2 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 - 2 + 1 \\ -2 + 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p>So <span class="nb"><span class="tex">T(p) = 2 + t^2</span>.</span></p>
+<p><em>Directly.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+p(t + 1) &amp;= 3 - 2(t + 1) + (t + 1)^2 \\
+&amp;= 3 - 2t - 2 + t^2 + 2t + 1 \\
+&amp;= 2 + t^2
+\end{aligned}</div></div>
+<p>The two answers agree.</p>
+<p><strong>(c)</strong> <em>Yes.</em> The matrix <span class="nb"><span class="tex">M</span></span> is triangular with ones on its diagonal, so <span class="nb"><span class="tex">\det(M) = 1</span>.</span> The determinant is not zero, so <span class="nb"><span class="tex">M</span></span> is invertible, and so is <span class="nb"><span class="tex">T</span>.</span></p>
+<p>The inverse transformation undoes the shift: it sends <span class="nb"><span class="tex">p(t)</span></span> to <span class="nb"><span class="tex">p(t - 1)</span>.</span> Its matrix is found in the same way, from <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">t - 1</span></span> and <span class="nb"><span class="tex">(t - 1)^2 = t^2 - 2t + 1</span>:</span></p>
+<div class="eq"><div class="tex display">M^{-1} = \begin{bmatrix} 1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
+<p><em>Check.</em> The rows of the product <span class="nb"><span class="tex">MM^{-1}</span></span> are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1,\ -1 + 1,\ 1 - 2 + 1) &amp;= (1, 0, 0) \\
+(0,\ 1,\ -2 + 2) &amp;= (0, 1, 0) \\
+(0,\ 0,\ 1) &amp;= (0, 0, 1)
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">T(\mathbf{x}) = A\mathbf{x}</span></span> with</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{bmatrix}</div></div>
+<p>Find the matrix <span class="nb"><span class="tex">A' = P^{-1}AP</span></span> of <span class="nb"><span class="tex">T</span></span> in the basis <span class="nb"><span class="tex">\mathbf{b}_1 = (1, 1)</span>,</span> <span class="nb"><span class="tex">\mathbf{b}_2 = (1, -1)</span>.</span> What does the answer say about <span class="nb"><span class="tex">T</span>?</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the change of basis matrix.</strong> Its columns are the new basis vectors:</p>
+<div class="eq"><div class="tex display">P = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}</div></div>
+<p><strong>Step 2: its inverse.</strong> For a <span class="nb"><span class="tex">2 \times 2</span></span> matrix, exchange the two diagonal entries, change the signs of the other two, and divide by the determinant. Here the determinant is <span class="nb"><span class="tex">-1 - 1 = -2</span>:</span></p>
+<div class="eq"><div class="tex display">P^{-1} = \frac{1}{-2}\begin{bmatrix} -1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}</div></div>
+<p><strong>Step 3: the product <span class="nb"><span class="tex">AP</span>.</span></strong> Its columns are <span class="nb"><span class="tex">A\mathbf{b}_1</span></span> and <span class="nb"><span class="tex">A\mathbf{b}_2</span>:</span></p>
+<div class="eq"><div class="tex display">AP = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} = \begin{bmatrix} 3 &amp; -1 \\ 3 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Step 4: the product <span class="nb"><span class="tex">P^{-1}AP</span>.</span></strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A' &amp;= \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\begin{bmatrix} 3 &amp; -1 \\ 3 &amp; 1 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{2}\begin{bmatrix} 6 &amp; 0 \\ 0 &amp; -2 \end{bmatrix} = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>What it says.</strong> In the new basis the matrix is diagonal. Its columns say that <span class="nb"><span class="tex">T</span></span> multiplies <span class="nb"><span class="tex">\mathbf{b}_1</span></span> by <span class="nb"><span class="tex">3</span></span> and multiplies <span class="nb"><span class="tex">\mathbf{b}_2</span></span> by <span class="nb"><span class="tex">-1</span>,</span> and indeed</p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix}, \qquad A\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}</div></div>
+<p>So <span class="nb"><span class="tex">T</span></span> stretches the plane by a factor of <span class="nb"><span class="tex">3</span></span> along the line through <span class="nb"><span class="tex">(1, 1)</span>,</span> and it reverses the perpendicular direction <span class="nb"><span class="tex">(1, -1)</span>.</span> That description was hidden in the original matrix. Finding a basis that makes a matrix diagonal is the subject of Chapter 5.</p>
+<p><em>Check with the invariants.</em> Similar matrices have the same trace and the same determinant. The trace is <span class="nb"><span class="tex">1 + 1 = 2</span></span> for <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">3 - 1 = 2</span></span> for <span class="nb"><span class="tex">A'</span>.</span> The determinant is <span class="nb"><span class="tex">1 - 4 = -3</span></span> for <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">(3)(-1) = -3</span></span> for <span class="nb"><span class="tex">A'</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p><em>(Similar matrices.)</em> Suppose <span class="nb"><span class="tex">B = P^{-1}AP</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Show that <span class="nb"><span class="tex">\det(B) = \det(A)</span>.</span></p>
+</li>
+<li>
+<p>(b) Show that <span class="nb"><span class="tex">B^2 = P^{-1}A^2P</span>,</span> so that <span class="nb"><span class="tex">A^2</span></span> and <span class="nb"><span class="tex">B^2</span></span> are similar as well.</p>
+</li>
+<li>
+<p>(c) Decide whether the two matrices below can be similar.</p>
+</li>
+</ul>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}
+\qquad\text{and}\qquad
+\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Take determinants.</em> By the product rule,</p>
+<div class="eq"><div class="tex display">\det(B) = \det(P^{-1})\det(A)\det(P)</div></div>
+<p>These are three numbers, and numbers can be multiplied in any order. The first and the last multiply to <span class="nb"><span class="tex">1</span>,</span> because <span class="tex">\det(P^{-1})\det(P) = \det(P^{-1}P) = \det(I) = 1.</span> So</p>
+<div class="eq"><div class="tex display">\det(B) = \det(A)</div></div>
+<p><strong>(b)</strong> <em>Multiply <span class="nb"><span class="tex">B</span></span> by itself.</em> In the middle of the product, <span class="nb"><span class="tex">P</span></span> meets <span class="nb"><span class="tex">P^{-1}</span></span> and the pair cancels:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+B^2 &amp;= (P^{-1}AP)(P^{-1}AP) \\
+&amp;= P^{-1}A\,(PP^{-1})\,AP \\
+&amp;= P^{-1}A\,I\,AP \\
+&amp;= P^{-1}A^2P
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">B^2</span></span> comes from <span class="nb"><span class="tex">A^2</span></span> by the same change of basis, which is what it means for <span class="nb"><span class="tex">A^2</span></span> and <span class="nb"><span class="tex">B^2</span></span> to be similar. The same cancellation gives <span class="nb"><span class="tex">B^k = P^{-1}A^kP</span></span> for every power <span class="nb"><span class="tex">k</span>.</span></p>
+<p><strong>(c)</strong> <em>Compare the invariants.</em> Similar matrices have the same trace and the same determinant. The traces of the two matrices are</p>
+<div class="eq"><div class="tex display">1 + 4 = 5 \qquad\text{and}\qquad 2 + 3 = 5</div></div>
+<p>and their determinants are</p>
+<div class="eq"><div class="tex display">4 - 6 = -2 \qquad\text{and}\qquad 6 - 0 = 6</div></div>
+<p>The traces agree, but the determinants do not. By part (a), the two matrices cannot be similar.</p>
+<p>The example carries a warning. Agreement of one invariant proves nothing. Invariants can show that two matrices are <em>not</em> similar. To show that two matrices <em>are</em> similar, one has to produce a matrix <span class="nb"><span class="tex">P</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p><em>(The area of an ellipse.)</em> The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}</div></div>
+<p>sends the unit disk <span class="nb"><span class="tex">u^2 + v^2 \le 1</span></span> to the region inside an ellipse.</p>
+<ul class="parts">
+<li>
+<p>(a) Find the equation of the ellipse.</p>
+</li>
+<li>
+<p>(b) Use the determinant of <span class="nb"><span class="tex">A</span></span> to find the area inside the ellipse.</p>
+</li>
+<li>
+<p>(c) What is the area inside the ellipse <span class="nb"><span class="tex">x^2/a^2 + y^2/b^2 = 1</span>?</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The ellipse.</em> The matrix sends a point <span class="nb"><span class="tex">(u, v)</span></span> to</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}\begin{bmatrix} u \\ v \end{bmatrix} = \begin{bmatrix} 3u \\ 2v \end{bmatrix}</div></div>
+<p>So <span class="nb"><span class="tex">u = x/3</span></span> and <span class="nb"><span class="tex">v = y/2</span>.</span> The condition <span class="nb"><span class="tex">u^2 + v^2 \le 1</span></span> that describes the disk becomes</p>
+<div class="eq"><div class="tex display">\frac{x^2}{9} + \frac{y^2}{4} \le 1</div></div>
+<p>The unit circle is sent to the ellipse <span class="nb"><span class="tex">x^2/9 + y^2/4 = 1</span>,</span> whose half-axes are <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span>.</span></p>
+<p><strong>(b)</strong> <em>The area.</em> A matrix multiplies the area of every region by <span class="nb"><span class="tex">|\det(A)|</span>,</span> not only the area of the unit square. Here</p>
+<div class="eq"><div class="tex display">\det(A) = (3)(2) = 6</div></div>
+<p>The unit disk has area <span class="nb"><span class="tex">\pi</span>,</span> so the region inside the ellipse has area</p>
+<div class="eq"><div class="tex display">6\pi</div></div>
+<p><strong>(c)</strong> <em>In general.</em> Take <span class="nb"><span class="tex">a</span></span> and <span class="nb"><span class="tex">b</span></span> positive. The ellipse <span class="nb"><span class="tex">x^2/a^2 + y^2/b^2 = 1</span></span> is the image of the unit circle under the diagonal matrix with the entries <span class="nb"><span class="tex">a</span></span> and <span class="nb"><span class="tex">b</span>,</span> whose determinant is <span class="nb"><span class="tex">ab</span>.</span> So the area inside the ellipse is</p>
+<div class="eq"><div class="tex display">\pi ab</div></div>
+<p>When <span class="nb"><span class="tex">a = b = r</span></span> this is the area <span class="nb"><span class="tex">\pi r^2</span></span> of a circle. The determinant gave the area of an ellipse with no integration at all.</p>
 </div>
   </details>
 </div>
