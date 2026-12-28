@@ -294,10 +294,366 @@ plt.title('Least-Squares Projection onto Col(A)'); plt.legend(); plt.grid(True, 
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution; every solution is worked in full.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>Orthogonality of the Four Fundamental Subspaces</h3>
+  <p class="exmeta"><a href="#s3-1">§3.1</a> · Exercises 1–6</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">\mathbf{u} = (2, 3, 6)</span></span> and <span class="nb"><span class="tex">\mathbf{v} = (3, -6, 2)</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Find the lengths <span class="nb"><span class="tex">\|\mathbf{u}\|</span></span> and <span class="nb"><span class="tex">\|\mathbf{v}\|</span>.</span></p>
+</li>
+<li>
+<p>(b) Show that <span class="nb"><span class="tex">\mathbf{u}</span></span> and <span class="nb"><span class="tex">\mathbf{v}</span></span> are orthogonal.</p>
+</li>
+<li>
+<p>(c) Verify the Pythagorean theorem <span class="nb"><span class="tex">\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2</span></span> for these two vectors.</p>
+</li>
+<li>
+<p>(d) Find the unit vector in the direction of <span class="nb"><span class="tex">\mathbf{u}</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The lengths.</em> The square of the length of a vector is the sum of the squares of its components:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\|\mathbf{u}\|^2 &amp;= 4 + 9 + 36 = 49 \\
+\|\mathbf{v}\|^2 &amp;= 9 + 36 + 4 = 49
+\end{aligned}</div></div>
+<p>Take square roots. Both vectors have length <span class="nb"><span class="tex">7</span>:</span></p>
+<div class="eq"><div class="tex display">\|\mathbf{u}\| = 7, \qquad \|\mathbf{v}\| = 7</div></div>
+<p><strong>(b)</strong> <em>The dot product.</em> Multiply matching components and add:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u}^T\mathbf{v} &amp;= (2)(3) + (3)(-6) + (6)(2) \\
+&amp;= 6 - 18 + 12 \\
+&amp;= 0
+\end{aligned}</div></div>
+<p>The dot product is zero, so the vectors are orthogonal.</p>
+<p><strong>(c)</strong> <em>Pythagoras.</em> The sum of the two vectors is</p>
+<div class="eq"><div class="tex display">\mathbf{u} + \mathbf{v} = (5, -3, 8)</div></div>
+<p>and the square of its length is</p>
+<div class="eq"><div class="tex display">\|\mathbf{u} + \mathbf{v}\|^2 = 25 + 9 + 64 = 98</div></div>
+<p>The squares of the two lengths add up to the same number:</p>
+<div class="eq"><div class="tex display">\|\mathbf{u}\|^2 + \|\mathbf{v}\|^2 = 49 + 49 = 98</div></div>
+<p>This had to happen. Expanding the square of a sum gives</p>
+<div class="eq"><div class="tex display">\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + 2\,\mathbf{u}^T\mathbf{v} + \|\mathbf{v}\|^2</div></div>
+<p>and the middle term is zero exactly when the vectors are orthogonal.</p>
+<p><strong>(d)</strong> <em>The unit vector.</em> Divide <span class="nb"><span class="tex">\mathbf{u}</span></span> by its length:</p>
+<div class="eq"><div class="tex display">\frac{\mathbf{u}}{\|\mathbf{u}\|} = \frac{1}{7}\begin{bmatrix} 2 \\ 3 \\ 6 \end{bmatrix} = \begin{bmatrix} 2/7 \\ 3/7 \\ 6/7 \end{bmatrix}</div></div>
+<p><em>Check.</em> The square of its length is</p>
+<div class="eq"><div class="tex display">\frac{4 + 9 + 36}{49} = 1</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex2">
+  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">\mathbf{x} = (c, 2, 1)</span></span> and <span class="nb"><span class="tex">\mathbf{y} = (c, -3, 2)</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) For which values of <span class="nb"><span class="tex">c</span></span> are <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span></span> orthogonal?</p>
+</li>
+<li>
+<p>(b) Is there a value of <span class="nb"><span class="tex">c</span></span> for which <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span></span> are parallel?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Set the dot product to zero.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{x}^T\mathbf{y} &amp;= (c)(c) + (2)(-3) + (1)(2) \\
+&amp;= c^2 - 4
+\end{aligned}</div></div>
+<p>The vectors are orthogonal exactly when this is zero:</p>
+<div class="eq"><div class="tex display">c^2 = 4 \qquad\Longrightarrow\qquad c = 2 \ \text{ or } \ c = -2</div></div>
+<p><em>Check.</em> With <span class="nb"><span class="tex">c = 2</span></span> the vectors are <span class="nb"><span class="tex">(2, 2, 1)</span></span> and <span class="nb"><span class="tex">(2, -3, 2)</span>.</span> With <span class="nb"><span class="tex">c = -2</span></span> they are <span class="nb"><span class="tex">(-2, 2, 1)</span></span> and <span class="nb"><span class="tex">(-2, -3, 2)</span>.</span> In both cases the dot product is</p>
+<div class="eq"><div class="tex display">4 - 6 + 2 = 0</div></div>
+<p><strong>(b)</strong> <em>No.</em> Two nonzero vectors are parallel when one is a multiple of the other, <span class="nb"><span class="tex">\mathbf{x} = k\,\mathbf{y}</span>.</span> Compare the second components, and then the third:</p>
+<div class="eq"><div class="tex display">2 = -3k \qquad\text{and}\qquad 1 = 2k</div></div>
+<p>The first equation requires <span class="nb"><span class="tex">k = -\tfrac{2}{3}</span>,</span> and the second requires <span class="nb"><span class="tex">k = \tfrac{1}{2}</span>.</span> No number <span class="nb"><span class="tex">k</span></span> does both. So the vectors are never parallel, whatever the value of <span class="nb"><span class="tex">c</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">V</span></span> be the plane in <span class="nb"><span class="tex">\mathbb{R}^4</span></span> spanned by <span class="nb"><span class="tex">(1, 1, 1, 1)</span></span> and <span class="nb"><span class="tex">(1, 2, 3, 4)</span>.</span> Find a basis for the orthogonal complement <span class="nb"><span class="tex">V^\perp</span>.</span> What is its dimension?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Turn the question into a null space.</strong> A vector <span class="nb"><span class="tex">\mathbf{x}</span></span> is in <span class="nb"><span class="tex">V^\perp</span></span> when it is orthogonal to the two vectors that span <span class="nb"><span class="tex">V</span>,</span> because then it is orthogonal to every combination of them. Put those two vectors into the rows of a matrix:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 3 &amp; 4 \end{bmatrix}</div></div>
+<p>The two conditions together say <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>.</span> So <span class="nb"><span class="tex">V</span></span> is the row space of <span class="nb"><span class="tex">A</span>,</span> and <span class="nb"><span class="tex">V^\perp</span></span> is its null space.</p>
+<p><strong>Reduce.</strong> Subtract row 1 from row 2. Then subtract the new row 2 from row 1:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;\longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 2 &amp; 3 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; -1 &amp; -2 \\ 0 &amp; 1 &amp; 2 &amp; 3 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>The special solutions.</strong> The free variables are <span class="nb"><span class="tex">x_3</span></span> and <span class="nb"><span class="tex">x_4</span>,</span> and the two rows give</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= x_3 + 2x_4 \\
+x_2 &amp;= -2x_3 - 3x_4
+\end{aligned}</div></div>
+<p>Setting <span class="nb"><span class="tex">(x_3, x_4)</span></span> to <span class="nb"><span class="tex">(1, 0)</span></span> and then to <span class="nb"><span class="tex">(0, 1)</span></span> gives a basis for <span class="nb"><span class="tex">V^\perp</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 \\ -2 \\ 1 \\ 0 \end{bmatrix}, \qquad \begin{bmatrix} 2 \\ -3 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p><strong>The dimension</strong> of <span class="nb"><span class="tex">V^\perp</span></span> is <span class="nb"><span class="tex">2</span>.</span> The dimensions of <span class="nb"><span class="tex">V</span></span> and <span class="nb"><span class="tex">V^\perp</span></span> add up to the dimension of the whole space, <span class="nb"><span class="tex">2 + 2 = 4</span>.</span></p>
+<p><em>Check.</em> Each basis vector is orthogonal to <span class="nb"><span class="tex">(1, 1, 1, 1)</span></span> and to <span class="nb"><span class="tex">(1, 2, 3, 4)</span>.</span> The four dot products are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+1 - 2 + 1 + 0 &amp;= 0 \\
+1 - 4 + 3 + 0 &amp;= 0 \\
+2 - 3 + 0 + 1 &amp;= 0 \\
+2 - 6 + 0 + 4 &amp;= 0
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>For the matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 4 &amp; 6 \end{bmatrix}</div></div>
+<p>find a basis for each of the four fundamental subspaces. Then check the two right angles: the row space against the null space in <span class="nb"><span class="tex">\mathbb{R}^3</span>,</span> and the column space against the left null space in <span class="nb"><span class="tex">\mathbb{R}^2</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: reduce.</strong> Row 2 is twice row 1, so one row operation finishes the elimination:</p>
+<div class="eq"><div class="tex display">A \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<p>There is one pivot, so the rank is <span class="nb"><span class="tex">r = 1</span>.</span></p>
+<p><strong>Step 2: the two subspaces of <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></strong></p>
+<p><em>The row space</em> is spanned by the one nonzero row. A basis is <span class="nb"><span class="tex">(1, 2, 3)</span>.</span></p>
+<p><em>The null space.</em> The single equation is <span class="nb"><span class="tex">x_1 + 2x_2 + 3x_3 = 0</span>,</span> with <span class="nb"><span class="tex">x_2</span></span> and <span class="nb"><span class="tex">x_3</span></span> free. The two special solutions are a basis:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}, \qquad \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 3: the two subspaces of <span class="nb"><span class="tex">\mathbb{R}^2</span>.</span></strong></p>
+<p><em>The column space.</em> The pivot column of <span class="nb"><span class="tex">A</span></span> is its first column. A basis is <span class="nb"><span class="tex">(1, 2)</span>.</span></p>
+<p><em>The left null space</em> consists of the vectors <span class="nb"><span class="tex">\mathbf{y}</span></span> with <span class="nb"><span class="tex">A^T\mathbf{y} = \mathbf{0}</span>.</span> Each of the three equations in that system is a multiple of</p>
+<div class="eq"><div class="tex display">y_1 + 2y_2 = 0</div></div>
+<p>so a basis is <span class="nb"><span class="tex">(-2, 1)</span>.</span> It records the combination of the rows of <span class="nb"><span class="tex">A</span></span> that gives zero: row 2 minus twice row 1.</p>
+<p><strong>Step 4: the right angles.</strong> In <span class="nb"><span class="tex">\mathbb{R}^3</span>,</span> the basis vector of the row space is orthogonal to both basis vectors of the null space:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 2, 3)\cdot(-2, 1, 0) &amp;= -2 + 2 + 0 = 0 \\
+(1, 2, 3)\cdot(-3, 0, 1) &amp;= -3 + 0 + 3 = 0
+\end{aligned}</div></div>
+<p>In <span class="nb"><span class="tex">\mathbb{R}^2</span>,</span> the basis vector of the column space is orthogonal to the basis vector of the left null space:</p>
+<div class="eq"><div class="tex display">(1, 2)\cdot(-2, 1) = -2 + 2 = 0</div></div>
+<p><strong>The dimensions fit as well.</strong> In <span class="nb"><span class="tex">\mathbb{R}^3</span></span> the row space is a line and the null space is the plane perpendicular to it, and <span class="nb"><span class="tex">1 + 2 = 3</span>.</span> In <span class="nb"><span class="tex">\mathbb{R}^2</span></span> the column space and the left null space are perpendicular lines, and <span class="nb"><span class="tex">1 + 1 = 2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Find a basis for the null space of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+<li>
+<p>(b) Split <span class="nb"><span class="tex">\mathbf{x} = (3, 3, 0)</span></span> as <span class="nb"><span class="tex">\mathbf{x} = \mathbf{x}_r + \mathbf{x}_n</span>,</span> with <span class="nb"><span class="tex">\mathbf{x}_r</span></span> in the row space and <span class="nb"><span class="tex">\mathbf{x}_n</span></span> in the null space.</p>
+</li>
+<li>
+<p>(c) Check that <span class="nb"><span class="tex">\mathbf{x}_r</span></span> and <span class="nb"><span class="tex">\mathbf{x}_n</span></span> are orthogonal, and that <span class="nb"><span class="tex">A\mathbf{x} = A\mathbf{x}_r</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The null space.</em> The matrix is already in reduced form, with pivots in columns 1 and 2 and with <span class="nb"><span class="tex">x_3</span></span> free. The equations <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 + x_3 &amp;= 0 \\
+x_2 + x_3 &amp;= 0
+\end{aligned}</div></div>
+<p>Setting <span class="nb"><span class="tex">x_3 = 1</span></span> gives <span class="nb"><span class="tex">x_1 = -1</span></span> and <span class="nb"><span class="tex">x_2 = -1</span>.</span> A basis for the null space is the single vector</p>
+<div class="eq"><div class="tex display">\mathbf{n} = \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> <em>The null space part</em> is a multiple of <span class="nb"><span class="tex">\mathbf{n}</span>,</span> say <span class="nb"><span class="tex">\mathbf{x}_n = k\,\mathbf{n}</span>.</span> What is left over, <span class="nb"><span class="tex">\mathbf{x} - k\,\mathbf{n}</span>,</span> has to lie in the row space, and the row space is the orthogonal complement of the null space. So the leftover must be orthogonal to <span class="nb"><span class="tex">\mathbf{n}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{n}^T(\mathbf{x} - k\,\mathbf{n}) = 0</div></div>
+<p>The two dot products that appear are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{n}^T\mathbf{x} &amp;= -3 - 3 + 0 = -6 \\
+\mathbf{n}^T\mathbf{n} &amp;= 1 + 1 + 1 = 3
+\end{aligned}</div></div>
+<p>so the condition reads</p>
+<div class="eq"><div class="tex display">-6 - 3k = 0 \qquad\Longrightarrow\qquad k = -2</div></div>
+<p>Therefore</p>
+<div class="eq"><div class="tex display">\mathbf{x}_n = -2\begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \\ -2 \end{bmatrix}</div></div>
+<p><em>The row space part</em> is what remains:</p>
+<div class="eq"><div class="tex display">\mathbf{x}_r = \begin{bmatrix} 3 \\ 3 \\ 0 \end{bmatrix} - \begin{bmatrix} 2 \\ 2 \\ -2 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix}</div></div>
+<p>It really is in the row space, because it is the sum of the two rows of <span class="nb"><span class="tex">A</span>:</span></p>
+<div class="eq"><div class="tex display">(1, 0, 1) + (0, 1, 1) = (1, 1, 2)</div></div>
+<p><strong>(c)</strong> <em>Orthogonality.</em></p>
+<div class="eq"><div class="tex display">\mathbf{x}_r^T\mathbf{x}_n = 2 + 2 - 4 = 0</div></div>
+<p><em>The two products.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A\mathbf{x} &amp;= \begin{bmatrix} 3 + 0 + 0 \\ 0 + 3 + 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix} \\[6pt]
+A\mathbf{x}_r &amp;= \begin{bmatrix} 1 + 0 + 2 \\ 0 + 1 + 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \end{bmatrix}
+\end{aligned}</div></div>
+<p>They agree because <span class="nb"><span class="tex">A\mathbf{x}_n = \mathbf{0}</span>.</span> The matrix does not see the null space part of a vector at all.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) If <span class="nb"><span class="tex">\mathbf{u}</span></span> is orthogonal to <span class="nb"><span class="tex">\mathbf{v}</span></span> and to <span class="nb"><span class="tex">\mathbf{w}</span>,</span> then <span class="nb"><span class="tex">\mathbf{u}</span></span> is orthogonal to every combination of <span class="nb"><span class="tex">\mathbf{v}</span></span> and <span class="nb"><span class="tex">\mathbf{w}</span>.</span></p>
+</li>
+<li>
+<p>(b) The <span class="nb"><span class="tex">xy</span></span>-plane and the <span class="nb"><span class="tex">yz</span></span>-plane are orthogonal subspaces of <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></p>
+</li>
+<li>
+<p>(c) If <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> has a solution and <span class="nb"><span class="tex">A^T\mathbf{y} = \mathbf{0}</span>,</span> then <span class="nb"><span class="tex">\mathbf{y}^T\mathbf{b} = 0</span>.</span></p>
+</li>
+<li>
+<p>(d) Every vector in the null space of a square matrix <span class="nb"><span class="tex">A</span></span> is orthogonal to every column of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>True.</em> Take any combination <span class="nb"><span class="tex">c\,\mathbf{v} + d\,\mathbf{w}</span>.</span> The dot product can be taken term by term, so</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u}^T(c\,\mathbf{v} + d\,\mathbf{w}) &amp;= c\,\mathbf{u}^T\mathbf{v} + d\,\mathbf{u}^T\mathbf{w} \\
+&amp;= 0 + 0 = 0
+\end{aligned}</div></div>
+<p>This is why it is enough to test a basis. A vector that is orthogonal to a set of vectors spanning a subspace is orthogonal to the whole subspace.</p>
+<p><strong>(b)</strong> <em>False.</em> For two subspaces to be orthogonal, every vector of one must be orthogonal to every vector of the other. The vector <span class="nb"><span class="tex">(0, 1, 0)</span></span> lies in both planes, and it is not orthogonal to itself:</p>
+<div class="eq"><div class="tex display">(0, 1, 0)\cdot(0, 1, 0) = 1 \neq 0</div></div>
+<p>Two planes through the origin in <span class="nb"><span class="tex">\mathbb{R}^3</span></span> always share a line, so they can never be orthogonal subspaces. Two walls of a room meet at a right angle, but they are not orthogonal in this sense.</p>
+<p><strong>(c)</strong> <em>True.</em> Let <span class="nb"><span class="tex">\mathbf{x}</span></span> be a solution, so that <span class="nb"><span class="tex">\mathbf{b} = A\mathbf{x}</span>.</span> Then</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{y}^T\mathbf{b} &amp;= \mathbf{y}^TA\mathbf{x} = (A^T\mathbf{y})^T\mathbf{x} \\
+&amp;= \mathbf{0}^T\mathbf{x} = 0
+\end{aligned}</div></div>
+<p>In words: <span class="nb"><span class="tex">\mathbf{b}</span></span> is in the column space, <span class="nb"><span class="tex">\mathbf{y}</span></span> is in the left null space, and those two subspaces are orthogonal.</p>
+<p><strong>(d)</strong> <em>False.</em> The null space is orthogonal to the <em>rows</em> of <span class="nb"><span class="tex">A</span>,</span> not to its columns. The equation <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> says that each row has dot product zero with <span class="nb"><span class="tex">\mathbf{x}</span>.</span> For a counterexample take</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; -1 \\ 1 &amp; -1 \end{bmatrix}</div></div>
+<p>The vector <span class="nb"><span class="tex">\mathbf{x} = (1, 1)</span></span> is in the null space, since <span class="nb"><span class="tex">1 - 1 = 0</span></span> in both rows. But the first column of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">(1, 1)</span>,</span> and</p>
+<div class="eq"><div class="tex display">(1, 1)\cdot(1, 1) = 2 \neq 0</div></div>
+<p>The statement does hold when <span class="nb"><span class="tex">A</span></span> is symmetric, because then the columns are the rows.</p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Orthogonal Projections <span class="amp">&amp;</span> Least Squares</h3>
+  <p class="exmeta"><a href="#s3-2">§3.2</a> · Exercises 7–14</p>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
+  <div class="prob-body"><p>Project <span class="nb"><span class="tex">\mathbf{b} = (2, 3, 4)</span></span> onto the line through <span class="nb"><span class="tex">\mathbf{a} = (1, 1, 1)</span>.</span> Find the number <span class="nb"><span class="tex">\hat{x}</span>,</span> the projection <span class="nb"><span class="tex">\mathbf{p}</span>,</span> the error <span class="nb"><span class="tex">\mathbf{e}</span></span> and the projection matrix <span class="nb"><span class="tex">P</span>,</span> and check that <span class="nb"><span class="tex">\mathbf{e}</span></span> is perpendicular to <span class="nb"><span class="tex">\mathbf{a}</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the number <span class="nb"><span class="tex">\hat{x}</span>.</span></strong> The projection is the multiple <span class="nb"><span class="tex">\hat{x}\,\mathbf{a}</span></span> of <span class="nb"><span class="tex">\mathbf{a}</span></span> that leaves an error perpendicular to <span class="nb"><span class="tex">\mathbf{a}</span>.</span> That happens when</p>
+<div class="eq"><div class="tex display">\hat{x} = \frac{\mathbf{a}^T\mathbf{b}}{\mathbf{a}^T\mathbf{a}}</div></div>
+<p>The two dot products are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{a}^T\mathbf{b} &amp;= 2 + 3 + 4 = 9 \\
+\mathbf{a}^T\mathbf{a} &amp;= 1 + 1 + 1 = 3
+\end{aligned}</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\hat{x} = \frac{9}{3} = 3</div></div>
+<p><strong>Step 2: the projection and the error.</strong> The projection is <span class="nb"><span class="tex">3</span></span> times <span class="nb"><span class="tex">\mathbf{a}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{p} = 3\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \\ 3 \end{bmatrix}</div></div>
+<p>The error is what is left of <span class="nb"><span class="tex">\mathbf{b}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{e} = \begin{bmatrix} 2 \\ 3 \\ 4 \end{bmatrix} - \begin{bmatrix} 3 \\ 3 \\ 3 \end{bmatrix} = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 3: the right angle.</strong></p>
+<div class="eq"><div class="tex display">\mathbf{a}^T\mathbf{e} = -1 + 0 + 1 = 0</div></div>
+<p>So <span class="nb"><span class="tex">\mathbf{e}</span></span> is perpendicular to <span class="nb"><span class="tex">\mathbf{a}</span>.</span></p>
+<p><strong>Step 4: the projection matrix.</strong> The product <span class="nb"><span class="tex">\mathbf{a}\mathbf{a}^T</span></span> is a column times a row. Here it is the <span class="nb"><span class="tex">3 \times 3</span></span> matrix whose entries are all <span class="nb"><span class="tex">1</span>.</span> Dividing by <span class="nb"><span class="tex">\mathbf{a}^T\mathbf{a} = 3</span>,</span></p>
+<div class="eq"><div class="tex display">P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T\mathbf{a}} = \frac{1}{3}\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}</div></div>
+<p><em>Check.</em> Each entry of <span class="nb"><span class="tex">P\mathbf{b}</span></span> is one third of the sum of the entries of <span class="nb"><span class="tex">\mathbf{b}</span>,</span> which is <span class="nb"><span class="tex">9</span>:</span></p>
+<div class="eq"><div class="tex display">P\mathbf{b} = \frac{1}{3}\begin{bmatrix} 9 \\ 9 \\ 9 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \\ 3 \end{bmatrix}</div></div>
+<p>That is <span class="nb"><span class="tex">\mathbf{p}</span></span> again.</p>
+<p><strong>What it means.</strong> Projecting onto the line through <span class="nb"><span class="tex">(1, 1, 1)</span></span> replaces every component of <span class="nb"><span class="tex">\mathbf{b}</span></span> by the average of the components. And the right triangle with the sides <span class="nb"><span class="tex">\mathbf{p}</span>,</span> <span class="nb"><span class="tex">\mathbf{e}</span></span> and <span class="nb"><span class="tex">\mathbf{b}</span></span> obeys Pythagoras:</p>
+<div class="eq"><div class="tex display">\|\mathbf{p}\|^2 + \|\mathbf{e}\|^2 = 27 + 2 = 29 = \|\mathbf{b}\|^2</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>A projection matrix is a matrix <span class="nb"><span class="tex">P</span></span> with <span class="nb"><span class="tex">P^2 = P</span></span> and <span class="nb"><span class="tex">P^T = P</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Show that if <span class="nb"><span class="tex">P</span></span> is a projection matrix, then so is <span class="nb"><span class="tex">I - P</span>.</span></p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">P</span></span> projects onto a subspace <span class="nb"><span class="tex">V</span>,</span> onto which subspace does <span class="nb"><span class="tex">I - P</span></span> project?</p>
+</li>
+<li>
+<p>(c) Illustrate with the matrix <span class="nb"><span class="tex">P</span></span> of Exercise 7 and the vector <span class="nb"><span class="tex">\mathbf{b} = (2, 3, 4)</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Two things to check.</em> A matrix is a projection matrix when it equals its own square and its own transpose. Test <span class="nb"><span class="tex">I - P</span>,</span> using <span class="nb"><span class="tex">P^2 = P</span></span> and <span class="nb"><span class="tex">P^T = P</span>.</span></p>
+<p><em>The square.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(I - P)^2 &amp;= I - 2P + P^2 \\
+&amp;= I - 2P + P \\
+&amp;= I - P
+\end{aligned}</div></div>
+<p><em>The transpose.</em></p>
+<div class="eq"><div class="tex display">(I - P)^T = I^T - P^T = I - P</div></div>
+<p>Both conditions hold, so <span class="nb"><span class="tex">I - P</span></span> is a projection matrix.</p>
+<p><strong>(b)</strong> <em>Onto the orthogonal complement <span class="nb"><span class="tex">V^\perp</span>.</span></em> For any vector <span class="nb"><span class="tex">\mathbf{b}</span>,</span></p>
+<div class="eq"><div class="tex display">(I - P)\mathbf{b} = \mathbf{b} - P\mathbf{b} = \mathbf{b} - \mathbf{p} = \mathbf{e}</div></div>
+<p>This is the error of the projection onto <span class="nb"><span class="tex">V</span>,</span> and the error is perpendicular to <span class="nb"><span class="tex">V</span>.</span> So <span class="nb"><span class="tex">I - P</span></span> sends every vector into <span class="nb"><span class="tex">V^\perp</span>.</span> And a vector that is already in <span class="nb"><span class="tex">V^\perp</span></span> has the projection <span class="nb"><span class="tex">P\mathbf{b} = \mathbf{0}</span>,</span> so <span class="nb"><span class="tex">I - P</span></span> leaves it alone. That is exactly what projecting onto <span class="nb"><span class="tex">V^\perp</span></span> means.</p>
+<p>Together the two projections split every vector into its two perpendicular parts:</p>
+<div class="eq"><div class="tex display">\mathbf{b} = P\mathbf{b} + (I - P)\mathbf{b} = \mathbf{p} + \mathbf{e}</div></div>
+<p><strong>(c)</strong> <em>The example.</em> The matrix <span class="nb"><span class="tex">P</span></span> of Exercise 7 projects onto the line through <span class="nb"><span class="tex">(1, 1, 1)</span>.</span> Subtract it from the identity:</p>
+<div class="eq"><div class="tex display">I - P = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 &amp; -1 \\ -1 &amp; 2 &amp; -1 \\ -1 &amp; -1 &amp; 2 \end{bmatrix}</div></div>
+<p>Apply it to <span class="nb"><span class="tex">\mathbf{b} = (2, 3, 4)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(I - P)\mathbf{b} &amp;= \frac{1}{3}\begin{bmatrix} 4 - 3 - 4 \\ -2 + 6 - 4 \\ -2 - 3 + 8 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{3}\begin{bmatrix} -3 \\ 0 \\ 3 \end{bmatrix} = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>That is the error <span class="nb"><span class="tex">\mathbf{e}</span></span> found in Exercise 7. It lies in the plane <span class="nb"><span class="tex">x + y + z = 0</span>,</span> which is the orthogonal complement of the line: <span class="nb"><span class="tex">-1 + 0 + 1 = 0</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p>Find the projection of <span class="nb"><span class="tex">\mathbf{b}</span></span> onto the column space of <span class="nb"><span class="tex">A</span></span> by solving the normal equations, where</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}
+\qquad\text{and}\qquad
+\mathbf{b} = \begin{bmatrix} 6 \\ 0 \\ 0 \end{bmatrix}</div></div>
+<p>Find <span class="nb"><span class="tex">\hat{\mathbf{x}}</span>,</span> <span class="nb"><span class="tex">\mathbf{p}</span></span> and <span class="nb"><span class="tex">\mathbf{e}</span>,</span> and check that <span class="nb"><span class="tex">\mathbf{e}</span></span> is orthogonal to both columns of <span class="nb"><span class="tex">A</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the normal equations.</strong> Compute <span class="nb"><span class="tex">A^TA</span></span> and <span class="nb"><span class="tex">A^T\mathbf{b}</span>.</span> Every entry is a dot product of the columns <span class="nb"><span class="tex">(1, 1, 1)</span></span> and <span class="nb"><span class="tex">(0, 1, 2)</span></span> with each other or with <span class="nb"><span class="tex">\mathbf{b}</span>.</span></p>
+<div class="eq"><div class="tex display">A^TA = \begin{bmatrix} 3 &amp; 3 \\ 3 &amp; 5 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} 6 \\ 0 \end{bmatrix}</div></div>
+<p>So <span class="nb"><span class="tex">A^TA\hat{\mathbf{x}} = A^T\mathbf{b}</span></span> is the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3\hat{x}_1 + 3\hat{x}_2 &amp;= 6 \\
+3\hat{x}_1 + 5\hat{x}_2 &amp;= 0
+\end{aligned}</div></div>
+<p><strong>Step 2: solve.</strong> Subtract the first equation from the second:</p>
+<div class="eq"><div class="tex display">2\hat{x}_2 = -6 \qquad\Longrightarrow\qquad \hat{x}_2 = -3</div></div>
+<p>Then the first equation reads <span class="nb"><span class="tex">3\hat{x}_1 - 9 = 6</span>,</span> so</p>
+<div class="eq"><div class="tex display">\hat{x}_1 = 5</div></div>
+<p><strong>Step 3: the projection and the error.</strong> The projection is the combination of the columns with these coefficients:</p>
+<div class="eq"><div class="tex display">\mathbf{p} = 5\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} - 3\begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 5 \\ 2 \\ -1 \end{bmatrix}</div></div>
+<p>The error is what is left of <span class="nb"><span class="tex">\mathbf{b}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{e} = \begin{bmatrix} 6 \\ 0 \\ 0 \end{bmatrix} - \begin{bmatrix} 5 \\ 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 4: the right angles.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 1, 1)\cdot(1, -2, 1) &amp;= 1 - 2 + 1 = 0 \\
+(0, 1, 2)\cdot(1, -2, 1) &amp;= 0 - 2 + 2 = 0
+\end{aligned}</div></div>
+<p>The error is orthogonal to both columns, so it is orthogonal to the whole column space.</p>
+<p><strong>The same problem in other words.</strong> This is the problem of fitting a line <span class="nb"><span class="tex">C + Dt</span></span> to the three points <span class="nb"><span class="tex">(0, 6)</span>,</span> <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(2, 0)</span>.</span> The best line is <span class="nb"><span class="tex">5 - 3t</span>.</span> At <span class="nb"><span class="tex">t = 0, 1, 2</span></span> it has the heights <span class="nb"><span class="tex">5</span>,</span> <span class="nb"><span class="tex">2</span>,</span> <span class="nb"><span class="tex">-1</span>,</span> and it misses the three points by <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">-2</span>,</span> <span class="nb"><span class="tex">1</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
   <div class="prob-body"><p>Find the least-squares line <span class="nb"><span class="tex">y = C + Dt</span></span> fitting <span class="tex">(0, 1), (1, 2), (2, 2), (3, 4)</span> via the normal equations <span class="nb"><span class="tex">A^T A\hat{\mathbf{x}} = A^T\mathbf{b}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
@@ -350,9 +706,9 @@ y = 0.9 + 0.9\,t</div></div>
   </details>
 </div>
 
-<div class="prob" id="ex2">
-  <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>Verify that the residual <span class="nb"><span class="tex">\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}</span></span> is orthogonal to both columns of <span class="nb"><span class="tex">A</span>.</span></p>
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
+  <div class="prob-body"><p>Verify that the residual <span class="nb"><span class="tex">\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}</span></span> of Exercise 10 is orthogonal to both columns of <span class="nb"><span class="tex">A</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
     <div class="sol"><p><strong>The fitted values.</strong> The vector <span class="nb"><span class="tex">A\hat{\mathbf{x}}</span></span> holds the heights of the line <span class="nb"><span class="tex">y = 0.9 + 0.9\,t</span></span> at <span class="nb"><span class="tex">t = 0, 1, 2, 3</span>:</span></p>
@@ -373,6 +729,411 @@ y = 0.9 + 0.9\,t</div></div>
 <p><strong>Why this had to happen.</strong> The normal equations say exactly this. Rearranging <span class="nb"><span class="tex">A^T A\hat{\mathbf{x}} = A^T\mathbf{b}</span></span> gives</p>
 <div class="eq"><div class="tex display">A^T\left(\mathbf{b} - A\hat{\mathbf{x}}\right) = \mathbf{0}</div></div>
 <p>The residual is perpendicular to the column space of <span class="nb"><span class="tex">A</span>.</span> That is what makes <span class="nb"><span class="tex">A\hat{\mathbf{x}}</span></span> the closest point to <span class="nb"><span class="tex">\mathbf{b}</span></span> in the column space.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p><em>(The average is a least-squares answer.)</em> Four measurements of the same length give <span class="nb"><span class="tex">10.2</span>,</span> <span class="nb"><span class="tex">9.9</span>,</span> <span class="nb"><span class="tex">10.1</span></span> and <span class="nb"><span class="tex">9.8</span></span> centimeters.</p>
+<ul class="parts">
+<li>
+<p>(a) Asking one number <span class="nb"><span class="tex">C</span></span> to equal all four measurements is a system of four equations in one unknown. Write it as <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> and find the least-squares solution.</p>
+</li>
+<li>
+<p>(b) Show that for any measurements <span class="nb"><span class="tex">b_1, \dots, b_m</span>,</span> the least-squares value of <span class="nb"><span class="tex">C</span></span> is their average.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The system.</em> The four equations <span class="nb"><span class="tex">C = 10.2</span>,</span> <span class="nb"><span class="tex">C = 9.9</span>,</span> <span class="nb"><span class="tex">C = 10.1</span>,</span> <span class="nb"><span class="tex">C = 9.8</span></span> have one unknown, so the matrix <span class="nb"><span class="tex">A</span></span> has a single column, of ones:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix}\begin{bmatrix} C \end{bmatrix} = \begin{bmatrix} 10.2 \\ 9.9 \\ 10.1 \\ 9.8 \end{bmatrix}</div></div>
+<p>No single number equals four different measurements, so there is no exact solution.</p>
+<p><em>The normal equation.</em> With one column, <span class="nb"><span class="tex">A^TA</span></span> and <span class="nb"><span class="tex">A^T\mathbf{b}</span></span> are numbers:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^TA &amp;= 1 + 1 + 1 + 1 = 4 \\
+A^T\mathbf{b} &amp;= 10.2 + 9.9 + 10.1 + 9.8 = 40
+\end{aligned}</div></div>
+<p>So the normal equation is <span class="nb"><span class="tex">4\,\hat{C} = 40</span>,</span> and</p>
+<div class="eq"><div class="tex display">\hat{C} = 10</div></div>
+<p>The best estimate of the length is <span class="nb"><span class="tex">10</span></span> centimeters, the average of the four measurements.</p>
+<p><em>Check.</em> The errors are</p>
+<div class="eq"><div class="tex display">\mathbf{e} = (0.2,\ -0.1,\ 0.1,\ -0.2)</div></div>
+<p>They add up to zero, which says that <span class="nb"><span class="tex">\mathbf{e}</span></span> is orthogonal to the column of ones.</p>
+<p><strong>(b)</strong> <em>The same computation with <span class="nb"><span class="tex">m</span></span> measurements.</em> Now <span class="nb"><span class="tex">A</span></span> is a column of <span class="nb"><span class="tex">m</span></span> ones, and</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^TA &amp;= m \\
+A^T\mathbf{b} &amp;= b_1 + b_2 + \dots + b_m
+\end{aligned}</div></div>
+<p>The normal equation <span class="nb"><span class="tex">m\,\hat{C} = b_1 + \dots + b_m</span></span> gives</p>
+<div class="eq"><div class="tex display">\hat{C} = \frac{b_1 + b_2 + \dots + b_m}{m}</div></div>
+<p>which is the average.</p>
+<p>So the familiar average is a least-squares answer. Of all numbers <span class="nb"><span class="tex">C</span>,</span> it is the one that makes the sum of the squares of the misses, <span class="tex">(b_1 - C)^2 + \dots + (b_m - C)^2,</span> as small as possible.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
+  <div class="prob-body"><p><em>(Hooke’s law.)</em> The extension <span class="nb"><span class="tex">y</span></span> of a spring is proportional to the force <span class="nb"><span class="tex">F</span></span> that stretches it: <span class="nb"><span class="tex">y = cF</span>.</span> Forces of <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">3</span></span> newtons produce measured extensions of <span class="nb"><span class="tex">2.1</span>,</span> <span class="nb"><span class="tex">3.8</span></span> and <span class="nb"><span class="tex">6.1</span></span> centimeters. Find the least-squares value of <span class="nb"><span class="tex">c</span>.</span> What extensions does the fitted model predict, and by how much does each measurement miss?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the equations.</strong> The model asks for one number <span class="nb"><span class="tex">c</span></span> that satisfies three equations, one for each measurement:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+1\,c &amp;= 2.1 \\
+2\,c &amp;= 3.8 \\
+3\,c &amp;= 6.1
+\end{aligned}</div></div>
+<p>This is <span class="nb"><span class="tex">\mathbf{a}\,c = \mathbf{y}</span>,</span> with the forces <span class="nb"><span class="tex">\mathbf{a} = (1, 2, 3)</span></span> and the measured extensions <span class="nb"><span class="tex">\mathbf{y} = (2.1, 3.8, 6.1)</span>.</span> The three equations ask for <span class="nb"><span class="tex">c = 2.1</span>,</span> for <span class="nb"><span class="tex">c = 1.9</span></span> and for <span class="nb"><span class="tex">c \approx 2.03</span>,</span> so there is no exact solution.</p>
+<p><strong>Step 2: least squares.</strong> With a single column, the normal equation is the formula for projecting onto a line:</p>
+<div class="eq"><div class="tex display">\hat{c} = \frac{\mathbf{a}^T\mathbf{y}}{\mathbf{a}^T\mathbf{a}}</div></div>
+<p>The two dot products are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{a}^T\mathbf{y} &amp;= 2.1 + 7.6 + 18.3 = 28 \\
+\mathbf{a}^T\mathbf{a} &amp;= 1 + 4 + 9 = 14
+\end{aligned}</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\hat{c} = \frac{28}{14} = 2</div></div>
+<p>The spring stretches <span class="nb"><span class="tex">2</span></span> centimeters for each newton.</p>
+<p><strong>Step 3: the predictions and the misses.</strong> The fitted model predicts the extensions <span class="nb"><span class="tex">\hat{c}\,\mathbf{a}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{p} = 2\,(1, 2, 3) = (2, 4, 6)</div></div>
+<p>The measurements miss these predictions by</p>
+<div class="eq"><div class="tex display">\mathbf{e} = \mathbf{y} - \mathbf{p} = (0.1,\ -0.2,\ 0.1)</div></div>
+<p>centimeters.</p>
+<p><em>Check.</em> The error is orthogonal to <span class="nb"><span class="tex">\mathbf{a}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{a}^T\mathbf{e} &amp;= (1)(0.1) + (2)(-0.2) + (3)(0.1) \\
+&amp;= 0.1 - 0.4 + 0.3 = 0
+\end{aligned}</div></div>
+<p><strong>A remark.</strong> The answer is not the plain average of the three ratios <span class="nb"><span class="tex">y/F</span>,</span> which are <span class="nb"><span class="tex">2.1</span>,</span> <span class="nb"><span class="tex">1.9</span></span> and about <span class="nb"><span class="tex">2.03</span>;</span> their average is about <span class="nb"><span class="tex">2.01</span>.</span> Least squares gives more weight to the measurements made with the larger forces.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
+  <div class="prob-body"><p><em>(Find the error.)</em> A student simplifies the projection matrix like this:</p>
+<div class="eq"><div class="tex display">P = A(A^TA)^{-1}A^T = A\,A^{-1}(A^T)^{-1}A^T = I</div></div>
+<p>and concludes that projecting a vector never changes it.</p>
+<ul class="parts">
+<li>
+<p>(a) Which step is wrong, and why?</p>
+</li>
+<li>
+<p>(b) Compute <span class="nb"><span class="tex">P</span></span> for the matrix <span class="nb"><span class="tex">A</span></span> whose single column is <span class="nb"><span class="tex">(1, 1)</span>,</span> and confirm that it is not the identity.</p>
+</li>
+<li>
+<p>(c) For which matrices <span class="nb"><span class="tex">A</span></span> is the conclusion <span class="nb"><span class="tex">P = I</span></span> correct?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The wrong step</em> is the second equality, which replaces <span class="nb"><span class="tex">(A^TA)^{-1}</span></span> by <span class="nb"><span class="tex">A^{-1}(A^T)^{-1}</span>.</span></p>
+<p>The rule <span class="nb"><span class="tex">(BC)^{-1} = C^{-1}B^{-1}</span></span> holds only when <span class="nb"><span class="tex">B</span></span> and <span class="nb"><span class="tex">C</span></span> are each square and invertible. In a projection problem <span class="nb"><span class="tex">A</span></span> is usually rectangular, with more rows than columns, and a rectangular matrix has no inverse. The product <span class="nb"><span class="tex">A^TA</span></span> is square, and it is invertible when the columns of <span class="nb"><span class="tex">A</span></span> are independent. But its two factors are not invertible, so its inverse cannot be split.</p>
+<p><strong>(b)</strong> <em>A small example.</em> Let <span class="nb"><span class="tex">A</span></span> have the single column <span class="nb"><span class="tex">(1, 1)</span>.</span> Then <span class="nb"><span class="tex">A^TA</span></span> is the number <span class="nb"><span class="tex">1 + 1 = 2</span>,</span> and</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+P &amp;= A(A^TA)^{-1}A^T \\[4pt]
+&amp;= \frac{1}{2}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>This is not the identity. For instance, it moves the vector <span class="nb"><span class="tex">(1, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">P\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1/2 \\ 1/2 \end{bmatrix}</div></div>
+<p>The result is the point of the line through <span class="nb"><span class="tex">(1, 1)</span></span> that is closest to <span class="nb"><span class="tex">(1, 0)</span>.</span></p>
+<p><strong>(c)</strong> <em>When <span class="nb"><span class="tex">A</span></span> is square and invertible.</em> Then <span class="nb"><span class="tex">A^{-1}</span></span> and <span class="nb"><span class="tex">(A^T)^{-1}</span></span> do exist, every step of the student’s computation is correct, and <span class="nb"><span class="tex">P = I</span>.</span></p>
+<p>This makes sense. The columns of an invertible <span class="nb"><span class="tex">n \times n</span></span> matrix span all of <span class="nb"><span class="tex">\mathbb{R}^n</span>,</span> so every vector is already in the column space, and projecting onto the whole space changes nothing.</p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Gram-Schmidt <span class="amp">&amp;</span> <span class="nb"><span class="tex">A = QR</span></span> Factorization</h3>
+  <p class="exmeta"><a href="#s3-3">§3.3</a> · Exercises 15–20</p>
+</div>
+
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">Q = \frac{1}{3}\begin{bmatrix} 1 &amp; 2 &amp; 2 \\ 2 &amp; 1 &amp; -2 \\ 2 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Show that the columns of <span class="nb"><span class="tex">Q</span></span> are orthonormal, so that <span class="nb"><span class="tex">Q</span></span> is an orthogonal matrix.</p>
+</li>
+<li>
+<p>(b) Solve <span class="nb"><span class="tex">Q\mathbf{x} = \mathbf{b}</span></span> for <span class="nb"><span class="tex">\mathbf{b} = (9, 0, 0)</span></span> without elimination.</p>
+</li>
+<li>
+<p>(c) Check that <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{b}</span></span> have the same length.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The dot products of the columns.</em> Leave the factor <span class="nb"><span class="tex">\tfrac{1}{3}</span></span> aside for a moment, and work with the columns <span class="nb"><span class="tex">(1, 2, 2)</span>,</span> <span class="nb"><span class="tex">(2, 1, -2)</span></span> and <span class="nb"><span class="tex">(2, -2, 1)</span></span> of the matrix of whole numbers.</p>
+<p>Different columns are orthogonal:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 2, 2)\cdot(2, 1, -2) &amp;= 2 + 2 - 4 = 0 \\
+(1, 2, 2)\cdot(2, -2, 1) &amp;= 2 - 4 + 2 = 0 \\
+(2, 1, -2)\cdot(2, -2, 1) &amp;= 4 - 2 - 2 = 0
+\end{aligned}</div></div>
+<p>Each column has length <span class="nb"><span class="tex">3</span>,</span> because the squares of its entries add up to <span class="nb"><span class="tex">9</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+1 + 4 + 4 &amp;= 9 \\
+4 + 1 + 4 &amp;= 9 \\
+4 + 4 + 1 &amp;= 9
+\end{aligned}</div></div>
+<p>So after the division by <span class="nb"><span class="tex">3</span>,</span> the columns of <span class="nb"><span class="tex">Q</span></span> are perpendicular unit vectors. They are orthonormal, which says <span class="nb"><span class="tex">Q^TQ = I</span>,</span> and since <span class="nb"><span class="tex">Q</span></span> is square it is an orthogonal matrix.</p>
+<p><strong>(b)</strong> <em>Use the transpose.</em> For an orthogonal matrix, <span class="nb"><span class="tex">Q^{-1} = Q^T</span>.</span> Multiply <span class="nb"><span class="tex">Q\mathbf{x} = \mathbf{b}</span></span> on the left by <span class="nb"><span class="tex">Q^T</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{x} = Q^T\mathbf{b}</div></div>
+<p>This particular matrix is symmetric, so <span class="nb"><span class="tex">Q^T = Q</span>.</span> Multiplying it by <span class="nb"><span class="tex">\mathbf{b} = (9, 0, 0)</span></span> picks out <span class="nb"><span class="tex">9</span></span> times its first column:</p>
+<div class="eq"><div class="tex display">\mathbf{x} = 9 \cdot \frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \\ 6 \end{bmatrix}</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+Q\mathbf{x} &amp;= \frac{1}{3}\begin{bmatrix} 3 + 12 + 12 \\ 6 + 6 - 12 \\ 6 - 12 + 6 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{3}\begin{bmatrix} 27 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 9 \\ 0 \\ 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>(c)</strong> <em>The lengths.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\|\mathbf{x}\|^2 &amp;= 9 + 36 + 36 = 81 \\
+\|\mathbf{b}\|^2 &amp;= 81 + 0 + 0 = 81
+\end{aligned}</div></div>
+<p>Both vectors have length <span class="nb"><span class="tex">9</span>.</span> An orthogonal matrix never changes the length of a vector.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p>Apply the Gram–Schmidt process to <span class="nb"><span class="tex">\mathbf{a}_1 = (3, 4)</span></span> and <span class="nb"><span class="tex">\mathbf{a}_2 = (5, 0)</span>.</span> Then write the matrix <span class="nb"><span class="tex">A</span></span> with the columns <span class="nb"><span class="tex">\mathbf{a}_1</span></span> and <span class="nb"><span class="tex">\mathbf{a}_2</span></span> as <span class="nb"><span class="tex">A = QR</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the first direction.</strong> The first vector only needs to be scaled to length <span class="nb"><span class="tex">1</span>.</span> Its length is</p>
+<div class="eq"><div class="tex display">\|\mathbf{a}_1\| = \sqrt{9 + 16} = 5</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_1 = \frac{1}{5}\begin{bmatrix} 3 \\ 4 \end{bmatrix}</div></div>
+<p><strong>Step 2: remove that direction from <span class="nb"><span class="tex">\mathbf{a}_2</span>.</span></strong> The component of <span class="nb"><span class="tex">\mathbf{a}_2</span></span> along <span class="nb"><span class="tex">\mathbf{q}_1</span></span> is</p>
+<div class="eq"><div class="tex display">\mathbf{q}_1^T\mathbf{a}_2 = \frac{1}{5}(15 + 0) = 3</div></div>
+<p>Subtract <span class="nb"><span class="tex">3\,\mathbf{q}_1</span></span> from <span class="nb"><span class="tex">\mathbf{a}_2</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{w}_2 = \begin{bmatrix} 5 \\ 0 \end{bmatrix} - \frac{3}{5}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} 16 \\ -12 \end{bmatrix}</div></div>
+<p><strong>Step 3: scale to length <span class="nb"><span class="tex">1</span>.</span></strong> The length of <span class="nb"><span class="tex">\mathbf{w}_2</span></span> is</p>
+<div class="eq"><div class="tex display">\|\mathbf{w}_2\| = \frac{1}{5}\sqrt{256 + 144} = \frac{20}{5} = 4</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_2 = \frac{\mathbf{w}_2}{4} = \frac{1}{5}\begin{bmatrix} 4 \\ -3 \end{bmatrix}</div></div>
+<p><em>Check.</em> The two results are perpendicular, since <span class="nb"><span class="tex">(3)(4) + (4)(-3) = 0</span>.</span></p>
+<p><strong>Step 4: the factorization.</strong> The matrix <span class="nb"><span class="tex">Q</span></span> has the columns <span class="nb"><span class="tex">\mathbf{q}_1</span></span> and <span class="nb"><span class="tex">\mathbf{q}_2</span>.</span> The entries of <span class="nb"><span class="tex">R</span></span> are the numbers found along the way:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+r_{11} &amp;= \|\mathbf{a}_1\| = 5 \\
+r_{12} &amp;= \mathbf{q}_1^T\mathbf{a}_2 = 3 \\
+r_{22} &amp;= \|\mathbf{w}_2\| = 4
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">A = QR</span></span> with</p>
+<div class="eq"><div class="tex display">Q = \frac{1}{5}\begin{bmatrix} 3 &amp; 4 \\ 4 &amp; -3 \end{bmatrix}, \qquad R = \begin{bmatrix} 5 &amp; 3 \\ 0 &amp; 4 \end{bmatrix}</div></div>
+<p><em>Check.</em> Multiply <span class="nb"><span class="tex">Q</span></span> by <span class="nb"><span class="tex">R</span></span> one column at a time. The first column of <span class="nb"><span class="tex">QR</span></span> is <span class="nb"><span class="tex">5\,\mathbf{q}_1</span>,</span> and the second is <span class="nb"><span class="tex">3\,\mathbf{q}_1 + 4\,\mathbf{q}_2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+5\,\mathbf{q}_1 &amp;= \begin{bmatrix} 3 \\ 4 \end{bmatrix} \\[6pt]
+3\,\mathbf{q}_1 + 4\,\mathbf{q}_2 &amp;= \frac{1}{5}\begin{bmatrix} 9 + 16 \\ 12 - 12 \end{bmatrix} = \begin{bmatrix} 5 \\ 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p>These are <span class="nb"><span class="tex">\mathbf{a}_1</span></span> and <span class="nb"><span class="tex">\mathbf{a}_2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
+  <div class="prob-body"><p>Apply the Gram–Schmidt process to the columns of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 0 &amp; 3 \\ 2 &amp; 3 &amp; 3 \\ 1 &amp; 3 &amp; 6 \end{bmatrix}</div></div>
+<p>and write <span class="nb"><span class="tex">A = QR</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Call the columns <span class="nb"><span class="tex">\mathbf{a}_1 = (2, 2, 1)</span>,</span> <span class="nb"><span class="tex">\mathbf{a}_2 = (0, 3, 3)</span></span> and <span class="nb"><span class="tex">\mathbf{a}_3 = (3, 3, 6)</span>.</span></p>
+<p><strong>Step 1: the first direction.</strong> The length of <span class="nb"><span class="tex">\mathbf{a}_1</span></span> is <span class="nb"><span class="tex">\sqrt{4 + 4 + 1} = 3</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_1 = \frac{1}{3}\begin{bmatrix} 2 \\ 2 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 2: the second direction.</strong> The component of <span class="nb"><span class="tex">\mathbf{a}_2</span></span> along <span class="nb"><span class="tex">\mathbf{q}_1</span></span> is</p>
+<div class="eq"><div class="tex display">\mathbf{q}_1^T\mathbf{a}_2 = \tfrac{1}{3}(0 + 6 + 3) = 3</div></div>
+<p>Remove it:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{w}_2 &amp;= \mathbf{a}_2 - 3\,\mathbf{q}_1 \\[4pt]
+&amp;= \begin{bmatrix} 0 \\ 3 \\ 3 \end{bmatrix} - \begin{bmatrix} 2 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix} -2 \\ 1 \\ 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The length of <span class="nb"><span class="tex">\mathbf{w}_2</span></span> is <span class="nb"><span class="tex">\sqrt{4 + 1 + 4} = 3</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_2 = \frac{1}{3}\begin{bmatrix} -2 \\ 1 \\ 2 \end{bmatrix}</div></div>
+<p><strong>Step 3: the third direction.</strong> The components of <span class="nb"><span class="tex">\mathbf{a}_3</span></span> along the two directions already found are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{q}_1^T\mathbf{a}_3 &amp;= \tfrac{1}{3}(6 + 6 + 6) = 6 \\
+\mathbf{q}_2^T\mathbf{a}_3 &amp;= \tfrac{1}{3}(-6 + 3 + 12) = 3
+\end{aligned}</div></div>
+<p>Remove both:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{w}_3 &amp;= \mathbf{a}_3 - 6\,\mathbf{q}_1 - 3\,\mathbf{q}_2 \\[4pt]
+&amp;= \begin{bmatrix} 3 \\ 3 \\ 6 \end{bmatrix} - \begin{bmatrix} 4 \\ 4 \\ 2 \end{bmatrix} - \begin{bmatrix} -2 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The length of <span class="nb"><span class="tex">\mathbf{w}_3</span></span> is <span class="nb"><span class="tex">\sqrt{1 + 4 + 4} = 3</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_3 = \frac{1}{3}\begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix}</div></div>
+<p><strong>Step 4: the factorization.</strong> The three <span class="nb"><span class="tex">\mathbf{q}</span></span>'s are the columns of <span class="nb"><span class="tex">Q</span>.</span> The numbers computed along the way fill <span class="nb"><span class="tex">R</span>:</span> the lengths <span class="nb"><span class="tex">3</span>,</span> <span class="nb"><span class="tex">3</span>,</span> <span class="nb"><span class="tex">3</span></span> go on the diagonal, and the components <span class="nb"><span class="tex">3</span>,</span> <span class="nb"><span class="tex">6</span>,</span> <span class="nb"><span class="tex">3</span></span> go above it.</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+Q = \frac{1}{3}\begin{bmatrix} 2 &amp; -2 &amp; 1 \\ 2 &amp; 1 &amp; -2 \\ 1 &amp; 2 &amp; 2 \end{bmatrix} \\[8pt]
+R = \begin{bmatrix} 3 &amp; 3 &amp; 6 \\ 0 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}
+\end{gathered}</div></div>
+<p><em>Check.</em> Each column of <span class="nb"><span class="tex">QR</span></span> is a combination of the <span class="nb"><span class="tex">\mathbf{q}</span></span>'s, with the coefficients standing in the matching column of <span class="nb"><span class="tex">R</span>.</span> The first column is <span class="nb"><span class="tex">3\,\mathbf{q}_1 = (2, 2, 1)</span>,</span> which is <span class="nb"><span class="tex">\mathbf{a}_1</span>.</span> The second is <span class="nb"><span class="tex">3\,\mathbf{q}_1 + 3\,\mathbf{q}_2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 2 \\ 2 \\ 1 \end{bmatrix} + \begin{bmatrix} -2 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 0 \\ 3 \\ 3 \end{bmatrix}</div></div>
+<p>The third is <span class="nb"><span class="tex">6\,\mathbf{q}_1 + 3\,\mathbf{q}_2 + 3\,\mathbf{q}_3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 4 \\ 4 \\ 2 \end{bmatrix} + \begin{bmatrix} -2 \\ 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 3 \\ 6 \end{bmatrix}</div></div>
+<p>These are <span class="nb"><span class="tex">\mathbf{a}_2</span></span> and <span class="nb"><span class="tex">\mathbf{a}_3</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p><em>(Least squares by <span class="nb"><span class="tex">QR</span>.)</span></em> The first two columns of the matrix of Exercise 17 form a matrix <span class="nb"><span class="tex">A</span></span> with the factorization <span class="nb"><span class="tex">A = QR</span>,</span> where</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 0 \\ 2 &amp; 3 \\ 1 &amp; 3 \end{bmatrix}, \quad
+Q = \frac{1}{3}\begin{bmatrix} 2 &amp; -2 \\ 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}, \quad
+R = \begin{bmatrix} 3 &amp; 3 \\ 0 &amp; 3 \end{bmatrix}</div></div>
+<p>Take <span class="nb"><span class="tex">\mathbf{b} = (9, 0, 0)</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Find the least-squares solution <span class="nb"><span class="tex">\hat{\mathbf{x}}</span></span> from <span class="nb"><span class="tex">R\hat{\mathbf{x}} = Q^T\mathbf{b}</span>.</span></p>
+</li>
+<li>
+<p>(b) Find the projection <span class="nb"><span class="tex">\mathbf{p} = A\hat{\mathbf{x}}</span></span> and the error <span class="nb"><span class="tex">\mathbf{e} = \mathbf{b} - \mathbf{p}</span>.</span></p>
+</li>
+<li>
+<p>(c) Confirm <span class="nb"><span class="tex">\hat{\mathbf{x}}</span></span> by solving the normal equations <span class="nb"><span class="tex">A^TA\hat{\mathbf{x}} = A^T\mathbf{b}</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The right-hand side <span class="nb"><span class="tex">Q^T\mathbf{b}</span>.</span></em> Its entries are the dot products of the columns of <span class="nb"><span class="tex">Q</span></span> with <span class="nb"><span class="tex">\mathbf{b} = (9, 0, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{q}_1^T\mathbf{b} &amp;= \tfrac{1}{3}(18 + 0 + 0) = 6 \\
+\mathbf{q}_2^T\mathbf{b} &amp;= \tfrac{1}{3}(-18 + 0 + 0) = -6
+\end{aligned}</div></div>
+<p><em>The triangular system</em> <span class="nb"><span class="tex">R\hat{\mathbf{x}} = Q^T\mathbf{b}</span></span> is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3\hat{x}_1 + 3\hat{x}_2 &amp;= 6 \\
+3\hat{x}_2 &amp;= -6
+\end{aligned}</div></div>
+<p>Solve it from the bottom up. The second equation gives <span class="nb"><span class="tex">\hat{x}_2 = -2</span>.</span> Then the first reads <span class="nb"><span class="tex">3\hat{x}_1 - 6 = 6</span>,</span> so <span class="nb"><span class="tex">\hat{x}_1 = 4</span>:</span></p>
+<div class="eq"><div class="tex display">\hat{\mathbf{x}} = \begin{bmatrix} 4 \\ -2 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> <em>The projection</em> is the combination of the columns of <span class="nb"><span class="tex">A</span></span> with these coefficients:</p>
+<div class="eq"><div class="tex display">\mathbf{p} = 4\begin{bmatrix} 2 \\ 2 \\ 1 \end{bmatrix} - 2\begin{bmatrix} 0 \\ 3 \\ 3 \end{bmatrix} = \begin{bmatrix} 8 \\ 2 \\ -2 \end{bmatrix}</div></div>
+<p><em>The error</em> is what is left of <span class="nb"><span class="tex">\mathbf{b}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{e} = \begin{bmatrix} 9 \\ 0 \\ 0 \end{bmatrix} - \begin{bmatrix} 8 \\ 2 \\ -2 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \\ 2 \end{bmatrix}</div></div>
+<p><em>Check.</em> The error is orthogonal to both columns of <span class="nb"><span class="tex">A</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(2, 2, 1)\cdot(1, -2, 2) &amp;= 2 - 4 + 2 = 0 \\
+(0, 3, 3)\cdot(1, -2, 2) &amp;= 0 - 6 + 6 = 0
+\end{aligned}</div></div>
+<p><strong>(c)</strong> <em>The normal equations.</em> The entries of <span class="nb"><span class="tex">A^TA</span></span> and <span class="nb"><span class="tex">A^T\mathbf{b}</span></span> are the dot products of the columns <span class="nb"><span class="tex">(2, 2, 1)</span></span> and <span class="nb"><span class="tex">(0, 3, 3)</span></span> with each other and with <span class="nb"><span class="tex">\mathbf{b}</span>:</span></p>
+<div class="eq"><div class="tex display">A^TA = \begin{bmatrix} 9 &amp; 9 \\ 9 &amp; 18 \end{bmatrix}, \qquad A^T\mathbf{b} = \begin{bmatrix} 18 \\ 0 \end{bmatrix}</div></div>
+<p>So the normal equations are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+9\hat{x}_1 + 9\hat{x}_2 &amp;= 18 \\
+9\hat{x}_1 + 18\hat{x}_2 &amp;= 0
+\end{aligned}</div></div>
+<p>Subtract the first equation from the second:</p>
+<div class="eq"><div class="tex display">9\hat{x}_2 = -18 \qquad\Longrightarrow\qquad \hat{x}_2 = -2</div></div>
+<p>Then the first equation reads <span class="nb"><span class="tex">9\hat{x}_1 - 18 = 18</span>,</span> so <span class="nb"><span class="tex">\hat{x}_1 = 4</span>.</span> The answer is the same.</p>
+<p><strong>Why <span class="nb"><span class="tex">QR</span></span> is the better route.</strong> The two systems are related by <span class="nb"><span class="tex">A^TA = R^TR</span>.</span> Forming <span class="nb"><span class="tex">A^TA</span></span> multiplies the numbers of the problem together, and elimination then has to undo that work. With <span class="nb"><span class="tex">A = QR</span></span> the system is triangular from the start, and it needs only back substitution.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">Q</span></span> be an orthogonal matrix: a square matrix with <span class="nb"><span class="tex">Q^TQ = I</span>.</span> Prove each statement.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">\|Q\mathbf{x}\| = \|\mathbf{x}\|</span></span> for every vector <span class="nb"><span class="tex">\mathbf{x}</span>.</span> Multiplying by <span class="nb"><span class="tex">Q</span></span> does not change lengths.</p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">(Q\mathbf{x})^T(Q\mathbf{y}) = \mathbf{x}^T\mathbf{y}</span></span> for all vectors <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span>.</span> Multiplying by <span class="nb"><span class="tex">Q</span></span> does not change dot products, so it keeps right angles.</p>
+</li>
+<li>
+<p>(c) If <span class="nb"><span class="tex">Q_1</span></span> and <span class="nb"><span class="tex">Q_2</span></span> are orthogonal matrices of the same size, then so is their product <span class="nb"><span class="tex">Q_1Q_2</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Each proof uses the one fact <span class="nb"><span class="tex">Q^TQ = I</span>,</span> together with the rule <span class="nb"><span class="tex">(AB)^T = B^TA^T</span></span> for the transpose of a product.</p>
+<p><strong>(a)</strong> <em>Lengths.</em> The square of the length of <span class="nb"><span class="tex">Q\mathbf{x}</span></span> is the dot product of <span class="nb"><span class="tex">Q\mathbf{x}</span></span> with itself:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\|Q\mathbf{x}\|^2 &amp;= (Q\mathbf{x})^T(Q\mathbf{x}) \\
+&amp;= \mathbf{x}^TQ^TQ\,\mathbf{x} \\
+&amp;= \mathbf{x}^TI\,\mathbf{x} \\
+&amp;= \mathbf{x}^T\mathbf{x} = \|\mathbf{x}\|^2
+\end{aligned}</div></div>
+<p>A length is never negative, so taking square roots gives <span class="nb"><span class="tex">\|Q\mathbf{x}\| = \|\mathbf{x}\|</span>.</span></p>
+<p><strong>(b)</strong> <em>Dot products.</em> This is the same computation with two different vectors:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(Q\mathbf{x})^T(Q\mathbf{y}) &amp;= \mathbf{x}^TQ^TQ\,\mathbf{y} \\
+&amp;= \mathbf{x}^TI\,\mathbf{y} \\
+&amp;= \mathbf{x}^T\mathbf{y}
+\end{aligned}</div></div>
+<p>In particular, if <span class="nb"><span class="tex">\mathbf{x}^T\mathbf{y} = 0</span></span> then <span class="nb"><span class="tex">(Q\mathbf{x})^T(Q\mathbf{y}) = 0</span>,</span> so perpendicular vectors stay perpendicular. Part (a) is the special case <span class="nb"><span class="tex">\mathbf{y} = \mathbf{x}</span>.</span></p>
+<p><strong>(c)</strong> <em>Products.</em> The product <span class="nb"><span class="tex">Q_1Q_2</span></span> is square, so it is enough to show that its transpose times itself is the identity:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(Q_1Q_2)^T(Q_1Q_2) &amp;= Q_2^TQ_1^TQ_1Q_2 \\
+&amp;= Q_2^T\,I\,Q_2 \\
+&amp;= Q_2^TQ_2 = I
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">Q_1Q_2</span></span> is orthogonal.</p>
+<p>Geometrically this is clear: if neither step changes lengths, then doing one after the other does not change lengths either. A rotation followed by a reflection, for example, is again an orthogonal matrix.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p><em>(Reflections.)</em> Let <span class="nb"><span class="tex">\mathbf{u}</span></span> be a unit vector in <span class="nb"><span class="tex">\mathbb{R}^n</span>,</span> and let <span class="nb"><span class="tex">H = I - 2\mathbf{u}\mathbf{u}^T</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Show that <span class="nb"><span class="tex">H</span></span> is symmetric and orthogonal, so that <span class="nb"><span class="tex">H^2 = I</span>.</span></p>
+</li>
+<li>
+<p>(b) Show that <span class="nb"><span class="tex">H\mathbf{u} = -\mathbf{u}</span>,</span> and that <span class="nb"><span class="tex">H\mathbf{v} = \mathbf{v}</span></span> for every vector <span class="nb"><span class="tex">\mathbf{v}</span></span> orthogonal to <span class="nb"><span class="tex">\mathbf{u}</span>.</span> Describe in words what <span class="nb"><span class="tex">H</span></span> does.</p>
+</li>
+<li>
+<p>(c) Compute <span class="nb"><span class="tex">H</span></span> for <span class="nb"><span class="tex">\mathbf{u} = (\tfrac{3}{5}, \tfrac{4}{5})</span>.</span> Check that it sends <span class="nb"><span class="tex">(3, 4)</span></span> to <span class="nb"><span class="tex">(-3, -4)</span></span> and leaves <span class="nb"><span class="tex">(4, -3)</span></span> where it is.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Throughout, <span class="nb"><span class="tex">\mathbf{u}^T\mathbf{u} = 1</span>,</span> because <span class="nb"><span class="tex">\mathbf{u}</span></span> is a unit vector. Keep the two kinds of product apart: <span class="nb"><span class="tex">\mathbf{u}^T\mathbf{u}</span></span> is a number, and <span class="nb"><span class="tex">\mathbf{u}\mathbf{u}^T</span></span> is an <span class="nb"><span class="tex">n \times n</span></span> matrix.</p>
+<p><strong>(a)</strong> <em>Symmetric.</em> The transpose of <span class="nb"><span class="tex">\mathbf{u}\mathbf{u}^T</span></span> is <span class="nb"><span class="tex">(\mathbf{u}^T)^T\mathbf{u}^T = \mathbf{u}\mathbf{u}^T</span>,</span> so</p>
+<div class="eq"><div class="tex display">H^T = I - 2(\mathbf{u}\mathbf{u}^T)^T = I - 2\mathbf{u}\mathbf{u}^T = H</div></div>
+<p><em>Orthogonal.</em> Since <span class="nb"><span class="tex">H^T = H</span>,</span> the product <span class="nb"><span class="tex">H^TH</span></span> is <span class="nb"><span class="tex">H^2</span>.</span> Multiply out:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+H^2 &amp;= (I - 2\mathbf{u}\mathbf{u}^T)(I - 2\mathbf{u}\mathbf{u}^T) \\
+&amp;= I - 4\mathbf{u}\mathbf{u}^T + 4\mathbf{u}(\mathbf{u}^T\mathbf{u})\mathbf{u}^T \\
+&amp;= I - 4\mathbf{u}\mathbf{u}^T + 4\mathbf{u}\mathbf{u}^T \\
+&amp;= I
+\end{aligned}</div></div>
+<p>The third line used <span class="nb"><span class="tex">\mathbf{u}^T\mathbf{u} = 1</span>.</span> So <span class="nb"><span class="tex">H^TH = H^2 = I</span>.</span> The matrix <span class="nb"><span class="tex">H</span></span> is orthogonal, and it is its own inverse.</p>
+<p><strong>(b)</strong> <em>What <span class="nb"><span class="tex">H</span></span> does to <span class="nb"><span class="tex">\mathbf{u}</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+H\mathbf{u} &amp;= \mathbf{u} - 2\mathbf{u}(\mathbf{u}^T\mathbf{u}) \\
+&amp;= \mathbf{u} - 2\mathbf{u} = -\mathbf{u}
+\end{aligned}</div></div>
+<p><em>What <span class="nb"><span class="tex">H</span></span> does to a vector orthogonal to <span class="nb"><span class="tex">\mathbf{u}</span>.</span></em> If <span class="nb"><span class="tex">\mathbf{u}^T\mathbf{v} = 0</span>,</span> then</p>
+<div class="eq"><div class="tex display">H\mathbf{v} = \mathbf{v} - 2\mathbf{u}(\mathbf{u}^T\mathbf{v}) = \mathbf{v}</div></div>
+<p><em>In words.</em> The matrix <span class="nb"><span class="tex">H</span></span> reverses the direction of <span class="nb"><span class="tex">\mathbf{u}</span></span> and leaves everything perpendicular to <span class="nb"><span class="tex">\mathbf{u}</span></span> fixed. That is a reflection. The mirror is the set of vectors perpendicular to <span class="nb"><span class="tex">\mathbf{u}</span>,</span> a line in the plane or a plane in space, and every vector is sent to its mirror image. Reflecting twice returns every vector to where it started, which is the statement <span class="nb"><span class="tex">H^2 = I</span>.</span></p>
+<p><strong>(c)</strong> <em>The matrix.</em> With <span class="nb"><span class="tex">\mathbf{u} = (\tfrac{3}{5}, \tfrac{4}{5})</span>,</span> the matrix <span class="nb"><span class="tex">\mathbf{u}\mathbf{u}^T</span></span> has the entries <span class="nb"><span class="tex">u_iu_j</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}\mathbf{u}^T = \frac{1}{25}\begin{bmatrix} 9 &amp; 12 \\ 12 &amp; 16 \end{bmatrix}</div></div>
+<p>Then</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+H &amp;= I - \frac{2}{25}\begin{bmatrix} 9 &amp; 12 \\ 12 &amp; 16 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{25}\begin{bmatrix} 25 - 18 &amp; -24 \\ -24 &amp; 25 - 32 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{25}\begin{bmatrix} 7 &amp; -24 \\ -24 &amp; -7 \end{bmatrix}
+\end{aligned}</div></div>
+<p><em>Check on <span class="nb"><span class="tex">(3, 4)</span>,</span></em> which is <span class="nb"><span class="tex">5\mathbf{u}</span></span> and so should be reversed:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+H\begin{bmatrix} 3 \\ 4 \end{bmatrix} &amp;= \frac{1}{25}\begin{bmatrix} 21 - 96 \\ -72 - 28 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{25}\begin{bmatrix} -75 \\ -100 \end{bmatrix} = \begin{bmatrix} -3 \\ -4 \end{bmatrix}
+\end{aligned}</div></div>
+<p><em>Check on <span class="nb"><span class="tex">(4, -3)</span>,</span></em> which is perpendicular to <span class="nb"><span class="tex">\mathbf{u}</span></span> and so should stay where it is:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+H\begin{bmatrix} 4 \\ -3 \end{bmatrix} &amp;= \frac{1}{25}\begin{bmatrix} 28 + 72 \\ -96 + 21 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{25}\begin{bmatrix} 100 \\ -75 \end{bmatrix} = \begin{bmatrix} 4 \\ -3 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The mirror of this reflection is the line through <span class="nb"><span class="tex">(4, -3)</span>.</span></p>
 </div>
   </details>
 </div>
