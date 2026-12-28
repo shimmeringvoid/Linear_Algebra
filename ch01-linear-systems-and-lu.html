@@ -339,10 +339,446 @@ plt.show()</code></pre>
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>Row Picture vs. Column Picture</h3>
+  <p class="exmeta"><a href="#s1-1">§1.1</a> · Exercises 1–6</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
+  <div class="prob-body"><p>Describe the row picture and the column picture of the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + y &amp;= 5 \\
+x - y &amp;= 1
+\end{aligned}</div></div>
+<p>and solve it.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The row picture.</strong> Each equation describes a line in the <span class="nb"><span class="tex">xy</span></span>-plane.</p>
+<p>The line <span class="nb"><span class="tex">x + y = 5</span></span> passes through <span class="nb"><span class="tex">(5, 0)</span></span> and <span class="nb"><span class="tex">(0, 5)</span>.</span> The line <span class="nb"><span class="tex">x - y = 1</span></span> passes through <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(0, -1)</span>.</span> The two lines have different slopes, so they cross at exactly one point, and that point is the solution.</p>
+<p><strong>The column picture.</strong> Collect the coefficients of <span class="nb"><span class="tex">x</span></span> into one column and the coefficients of <span class="nb"><span class="tex">y</span></span> into another:</p>
+<div class="eq"><div class="tex display">x\begin{bmatrix} 1 \\ 1 \end{bmatrix} + y\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}</div></div>
+<p>Now the question is different: which combination of the two column vectors produces the vector <span class="nb"><span class="tex">(5, 1)</span>?</span></p>
+<p><strong>Solve.</strong> Add the two equations, which eliminates <span class="nb"><span class="tex">y</span>:</span></p>
+<div class="eq"><div class="tex display">2x = 6 \qquad\Longrightarrow\qquad x = 3</div></div>
+<p>Then the first equation gives</p>
+<div class="eq"><div class="tex display">y = 5 - 3 = 2</div></div>
+<p><strong>Check in both pictures.</strong> The point <span class="nb"><span class="tex">(3, 2)</span></span> lies on both lines, since <span class="nb"><span class="tex">3 + 2 = 5</span></span> and <span class="nb"><span class="tex">3 - 2 = 1</span>.</span> And three copies of the first column plus two of the second give the right-hand side:</p>
+<div class="eq"><div class="tex display">3\begin{bmatrix} 1 \\ 1 \end{bmatrix} + 2\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 3 + 2 \\ 3 - 2 \end{bmatrix} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex2">
+  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Write <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> in the <strong>column picture</strong> for</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
+<p>and solve.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The column picture.</strong> Multiplying a matrix by a vector produces a combination of the columns of the matrix. So the system asks for the combination of the two columns that produces the right-hand side:</p>
+<div class="eq"><div class="tex display">x_1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
+<p><strong>Solve.</strong> Written out by rows, the two equations are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 + 2x_2 &amp;= 5 \\
+3x_1 + 4x_2 &amp;= 11
+\end{aligned}</div></div>
+<p>Subtract <span class="nb"><span class="tex">3</span></span> times the first equation from the second, which eliminates <span class="nb"><span class="tex">x_1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(4 - 6)\,x_2 &amp;= 11 - 15 \\
+-2x_2 &amp;= -4 \\
+x_2 &amp;= 2
+\end{aligned}</div></div>
+<p>Substitute back into the first equation:</p>
+<div class="eq"><div class="tex display">x_1 = 5 - 2(2) = 1</div></div>
+<p>So <span class="nb"><span class="tex">x_1 = 1</span></span> and <span class="nb"><span class="tex">x_2 = 2</span>.</span></p>
+<p><strong>Check in the column picture.</strong> One copy of the first column plus two copies of the second gives the right-hand side:</p>
+<div class="eq"><div class="tex display">1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + 2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 1 + 4 \\ 3 + 8 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>Compute <span class="nb"><span class="tex">A\mathbf{x}</span></span> in two ways, first by rows (dot products) and then by columns (a combination of the columns), for</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; -1 &amp; 0 \\ 1 &amp; 3 &amp; 4 \end{bmatrix}
+\qquad\text{and}\qquad
+\mathbf{x} = \begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>By rows.</strong> Each entry of <span class="nb"><span class="tex">A\mathbf{x}</span></span> is the dot product of one row of <span class="nb"><span class="tex">A</span></span> with <span class="nb"><span class="tex">\mathbf{x}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{row 1:} &amp;\quad (2)(1) + (-1)(2) + (0)(-1) = 0 \\
+\text{row 2:} &amp;\quad (1)(1) + (3)(2) + (4)(-1) = 3
+\end{aligned}</div></div>
+<p>So</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = \begin{bmatrix} 0 \\ 3 \end{bmatrix}</div></div>
+<p><strong>By columns.</strong> The same product is a combination of the three columns of <span class="nb"><span class="tex">A</span>,</span> with the entries of <span class="nb"><span class="tex">\mathbf{x}</span></span> as the weights:</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = 1\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 2\begin{bmatrix} -1 \\ 3 \end{bmatrix} - 1\begin{bmatrix} 0 \\ 4 \end{bmatrix}</div></div>
+<p>Add the three vectors, one component at a time:</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = \begin{bmatrix} 2 - 2 - 0 \\ 1 + 6 - 4 \end{bmatrix} = \begin{bmatrix} 0 \\ 3 \end{bmatrix}</div></div>
+<p>The two methods do the same six multiplications in a different order, so they must agree.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}</div></div>
+<p>Which right-hand sides <span class="nb"><span class="tex">\mathbf{b}</span></span> make <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> solvable? Describe them geometrically. Then decide how many solutions there are for <span class="nb"><span class="tex">\mathbf{b} = (3, 6)</span></span> and for <span class="nb"><span class="tex">\mathbf{b} = (3, 5)</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Which right-hand sides are reachable.</strong> In the column picture, <span class="nb"><span class="tex">A\mathbf{x}</span></span> is a combination of the two columns:</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = x_1\begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 4 \end{bmatrix}</div></div>
+<p>The second column is twice the first, so this is</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = (x_1 + 2x_2)\begin{bmatrix} 1 \\ 2 \end{bmatrix}</div></div>
+<p>Every combination is a multiple of <span class="nb"><span class="tex">(1, 2)</span>.</span> So <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> is solvable exactly when <span class="nb"><span class="tex">\mathbf{b}</span></span> is a multiple of <span class="nb"><span class="tex">(1, 2)</span>,</span> that is, when <span class="nb"><span class="tex">b_2 = 2b_1</span>.</span></p>
+<p><strong>Geometrically.</strong> The reachable vectors form the line through the origin in the direction <span class="nb"><span class="tex">(1, 2)</span>.</span> Two columns usually reach the whole plane, but these two point in the same direction, so they reach only a line.</p>
+<p><strong>For <span class="nb"><span class="tex">\mathbf{b} = (3, 6)</span>.</span></strong> This is <span class="nb"><span class="tex">3</span></span> times <span class="nb"><span class="tex">(1, 2)</span>,</span> so it is on the line. The system reduces to the single equation</p>
+<div class="eq"><div class="tex display">x_1 + 2x_2 = 3</div></div>
+<p>which has <strong>infinitely many solutions</strong>: choose <span class="nb"><span class="tex">x_2 = t</span></span> freely and take <span class="nb"><span class="tex">x_1 = 3 - 2t</span>.</span></p>
+<p><strong>For <span class="nb"><span class="tex">\mathbf{b} = (3, 5)</span>.</span></strong> Here <span class="nb"><span class="tex">b_2 \neq 2b_1</span>,</span> so <span class="nb"><span class="tex">\mathbf{b}</span></span> is off the line, and there is <strong>no solution</strong>.</p>
+<p>In the row picture the two cases look like this: the lines <span class="nb"><span class="tex">x_1 + 2x_2 = 3</span></span> and <span class="nb"><span class="tex">2x_1 + 4x_2 = 6</span></span> are the same line, while <span class="nb"><span class="tex">x_1 + 2x_2 = 3</span></span> and <span class="nb"><span class="tex">2x_1 + 4x_2 = 5</span></span> are parallel and never meet.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>Consider the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y &amp;= 3 \\
+2x + cy &amp;= 6
+\end{aligned}</div></div>
+<ul class="parts">
+<li>
+<p>(a) For which values of <span class="nb"><span class="tex">c</span></span> does it have exactly one solution? What is that solution?</p>
+</li>
+<li>
+<p>(b) What happens when <span class="nb"><span class="tex">c = 4</span>?</span></p>
+</li>
+<li>
+<p>(c) Keep <span class="nb"><span class="tex">c = 4</span></span> and change the right-hand side <span class="nb"><span class="tex">6</span></span> to <span class="nb"><span class="tex">7</span>.</span> What happens now?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Eliminate <span class="nb"><span class="tex">x</span></span> first. Subtract <span class="nb"><span class="tex">2</span></span> times the first equation from the second:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(c - 4)\,y &amp;= 6 - 6 \\
+(c - 4)\,y &amp;= 0
+\end{aligned}</div></div>
+<p>Everything depends on whether <span class="nb"><span class="tex">c - 4</span></span> is zero.</p>
+<p><strong>(a)</strong> If <span class="nb"><span class="tex">c \neq 4</span>,</span> divide by <span class="nb"><span class="tex">c - 4</span></span> to get <span class="nb"><span class="tex">y = 0</span>.</span> Then the first equation gives <span class="nb"><span class="tex">x = 3</span>.</span> There is <strong>exactly one solution</strong>,</p>
+<div class="eq"><div class="tex display">(x, y) = (3, 0)</div></div>
+<p>and it is the same for every such <span class="nb"><span class="tex">c</span>.</span></p>
+<p><strong>(b)</strong> If <span class="nb"><span class="tex">c = 4</span>,</span> the equation <span class="nb"><span class="tex">(c - 4)\,y = 0</span></span> becomes <span class="nb"><span class="tex">0 = 0</span>,</span> which says nothing. The second equation is just twice the first. Any <span class="nb"><span class="tex">y = t</span></span> is allowed, with <span class="nb"><span class="tex">x = 3 - 2t</span>,</span> so there are <strong>infinitely many solutions</strong>. The two lines coincide.</p>
+<p><strong>(c)</strong> With <span class="nb"><span class="tex">c = 4</span></span> and the right-hand side <span class="nb"><span class="tex">7</span>,</span> the same elimination step gives</p>
+<div class="eq"><div class="tex display">0\cdot y = 7 - 6 = 1</div></div>
+<p>which is impossible. There is <strong>no solution</strong>. The lines <span class="nb"><span class="tex">x + 2y = 3</span></span> and <span class="nb"><span class="tex">2x + 4y = 7</span></span> are parallel.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p><em>(A mixing problem.)</em> One scoop of feed A contains <span class="nb"><span class="tex">2</span></span> g of protein and <span class="nb"><span class="tex">1</span></span> g of fat. One scoop of feed B contains <span class="nb"><span class="tex">1</span></span> g of protein and <span class="nb"><span class="tex">3</span></span> g of fat. How many scoops of each give exactly <span class="nb"><span class="tex">8</span></span> g of protein and <span class="nb"><span class="tex">9</span></span> g of fat? Set the problem up in the column picture before solving it.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Set up.</strong> Let <span class="nb"><span class="tex">a</span></span> be the number of scoops of feed A and <span class="nb"><span class="tex">b</span></span> the number of scoops of feed B. Each scoop of A contributes the vector <span class="nb"><span class="tex">(2, 1)</span></span> of protein and fat, and each scoop of B contributes <span class="nb"><span class="tex">(1, 3)</span>.</span> The target is <span class="nb"><span class="tex">(8, 9)</span>:</span></p>
+<div class="eq"><div class="tex display">a\begin{bmatrix} 2 \\ 1 \end{bmatrix} + b\begin{bmatrix} 1 \\ 3 \end{bmatrix} = \begin{bmatrix} 8 \\ 9 \end{bmatrix}</div></div>
+<p>This is the column picture: find the combination of the two feed vectors that hits the target.</p>
+<p><strong>The two equations.</strong> Reading across the rows, the first is the protein and the second is the fat:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2a + b &amp;= 8 \\
+a + 3b &amp;= 9
+\end{aligned}</div></div>
+<p><strong>Solve.</strong> From the first equation, <span class="nb"><span class="tex">b = 8 - 2a</span>.</span> Substitute into the second:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+a + 3(8 - 2a) &amp;= 9 \\
+24 - 5a &amp;= 9 \\
+a &amp;= 3
+\end{aligned}</div></div>
+<p>Then <span class="nb"><span class="tex">b = 8 - 2(3) = 2</span>.</span></p>
+<p><strong>Answer.</strong> Use <span class="nb"><span class="tex">3</span></span> scoops of feed A and <span class="nb"><span class="tex">2</span></span> scoops of feed B.</p>
+<p><strong>Check.</strong> Protein: <span class="nb"><span class="tex">2(3) + 1(2) = 8</span>.</span> Fat: <span class="nb"><span class="tex">1(3) + 3(2) = 9</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Gaussian Elimination, REF <span class="amp">&amp;</span> RREF</h3>
+  <p class="exmeta"><a href="#s1-2">§1.2</a> · Exercises 7–14</p>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
+  <div class="prob-body"><p>Solve by elimination and back substitution. Name the three pivots and the three multipliers.</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y + z &amp;= 8 \\
+2x + 5y + 3z &amp;= 21 \\
+3x + y - z &amp;= 2
+\end{aligned}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Clear the first column.</strong> The first pivot is the coefficient <span class="nb"><span class="tex">1</span></span> of <span class="nb"><span class="tex">x</span></span> in the first equation. The multipliers are</p>
+<div class="eq"><div class="tex display">\ell_{21} = \frac{2}{1} = 2 \qquad\text{and}\qquad \ell_{31} = \frac{3}{1} = 3</div></div>
+<p>Subtract <span class="nb"><span class="tex">2</span></span> times equation 1 from equation 2, and <span class="nb"><span class="tex">3</span></span> times equation 1 from equation 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y + z &amp;= 8 \\
+y + z &amp;= 5 \\
+-5y - 4z &amp;= -22
+\end{aligned}</div></div>
+<p><strong>Clear the second column.</strong> The second pivot is the coefficient <span class="nb"><span class="tex">1</span></span> of <span class="nb"><span class="tex">y</span></span> in the new second equation. The multiplier is</p>
+<div class="eq"><div class="tex display">\ell_{32} = \frac{-5}{1} = -5</div></div>
+<p>Subtract <span class="nb"><span class="tex">-5</span></span> times equation 2 from equation 3, which means adding <span class="nb"><span class="tex">5</span></span> times equation 2:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y + z &amp;= 8 \\
+y + z &amp;= 5 \\
+z &amp;= 3
+\end{aligned}</div></div>
+<p>The third pivot is the coefficient <span class="nb"><span class="tex">1</span></span> of <span class="nb"><span class="tex">z</span>.</span></p>
+<p><strong>Back substitution.</strong> Work from the last equation up:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+z &amp;= 3 \\
+y &amp;= 5 - z = 2 \\
+x &amp;= 8 - 2y - z = 8 - 4 - 3 = 1
+\end{aligned}</div></div>
+<p><strong>Answer.</strong> The solution is <span class="nb"><span class="tex">(x, y, z) = (1, 2, 3)</span>.</span> The pivots are <span class="nb"><span class="tex">1, 1, 1</span></span> and the multipliers are <span class="nb"><span class="tex">2, 3, -5</span>.</span></p>
+<p><strong>Check.</strong> In the third original equation, <span class="nb"><span class="tex">3(1) + 2 - 3 = 2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>Elimination runs into a zero in the pivot position in each of these systems. Decide whether the trouble is curable or permanent, and find all solutions.</p>
+<div class="eq"><div class="tex display">\text{(a)}\quad
+\begin{aligned}
+2y &amp;= 4 \\
+3x + y &amp;= 5
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\text{(b)}\quad
+\begin{aligned}
+x + 2y &amp;= 3 \\
+2x + 4y &amp;= 7
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">\text{(c)}\quad
+\begin{aligned}
+x + 2y &amp;= 3 \\
+2x + 4y &amp;= 6
+\end{aligned}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a) Curable.</strong> The first equation has no <span class="nb"><span class="tex">x</span>,</span> so there is a zero where the first pivot should be. But the second equation does contain <span class="nb"><span class="tex">x</span>.</span> Exchange the two equations:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3x + y &amp;= 5 \\
+2y &amp;= 4
+\end{aligned}</div></div>
+<p>Now the system is already triangular, with pivots <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span>.</span> Back substitution gives</p>
+<div class="eq"><div class="tex display">y = 2 \qquad\text{and}\qquad x = \frac{5 - 2}{3} = 1</div></div>
+<p>There is exactly one solution, <span class="nb"><span class="tex">(1, 2)</span>.</span></p>
+<p><strong>(b) Permanent, with no solution.</strong> Subtract <span class="nb"><span class="tex">2</span></span> times the first equation from the second:</p>
+<div class="eq"><div class="tex display">0 = 7 - 6 = 1</div></div>
+<p>The second pivot position holds a zero, and there is no equation below to exchange with. The equation <span class="nb"><span class="tex">0 = 1</span></span> is impossible, so the system has <strong>no solution</strong>.</p>
+<p><strong>(c) Permanent, with infinitely many solutions.</strong> The same step now gives</p>
+<div class="eq"><div class="tex display">0 = 6 - 6 = 0</div></div>
+<p>Again there is no second pivot, but this time the leftover equation is true. The second equation was twice the first and carries no new information. Choose <span class="nb"><span class="tex">y = t</span></span> freely; then</p>
+<div class="eq"><div class="tex display">x = 3 - 2t</div></div>
+<p>There are <strong>infinitely many solutions</strong>.</p>
+<p>In (b) and (c) the matrix is the same and it is singular. Whether a singular system has no solution or infinitely many depends on the right-hand side.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 3 &amp; 5 &amp; 2 \\ 0 &amp; 4 &amp; 5 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Write down the elimination matrix <span class="nb"><span class="tex">E_{21}</span></span> that subtracts <span class="nb"><span class="tex">3</span></span> times row 1 from row 2, and the matrix <span class="nb"><span class="tex">E_{32}</span></span> that subtracts <span class="nb"><span class="tex">2</span></span> times row 2 from row 3.</p>
+</li>
+<li>
+<p>(b) Verify that <span class="nb"><span class="tex">E_{32}E_{21}A</span></span> is upper triangular.</p>
+</li>
+<li>
+<p>(c) Multiply out the single matrix <span class="nb"><span class="tex">E = E_{32}E_{21}</span>.</span> Which of its entries is not one of the multipliers?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> An elimination matrix is the identity matrix with one extra entry: the negative of the multiplier, in the position that is being cleared.</p>
+<div class="eq"><div class="tex display">E_{21} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ -3 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}
+\qquad
+E_{32} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> Apply <span class="nb"><span class="tex">E_{21}</span></span> first. It subtracts <span class="nb"><span class="tex">3</span></span> times row 1 from row 2:</p>
+<div class="eq"><div class="tex display">E_{21}A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 2 \\ 0 &amp; 4 &amp; 5 \end{bmatrix}</div></div>
+<p>Then apply <span class="nb"><span class="tex">E_{32}</span>.</span> It subtracts <span class="nb"><span class="tex">2</span></span> times the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">E_{32}E_{21}A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
+<p>Every entry below the diagonal is zero, so the result is upper triangular.</p>
+<p><strong>(c)</strong> Multiply the two elimination matrices. The product <span class="nb"><span class="tex">E_{32}E_{21}</span></span> applies the row operation of <span class="nb"><span class="tex">E_{32}</span></span> to the matrix <span class="nb"><span class="tex">E_{21}</span>,</span> so its third row is row 3 of <span class="nb"><span class="tex">E_{21}</span></span> minus <span class="nb"><span class="tex">2</span></span> times row 2 of <span class="nb"><span class="tex">E_{21}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 0 &amp; 0 &amp; 1 \end{bmatrix} - 2\begin{bmatrix} -3 &amp; 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 6 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<p>The first two rows are unchanged:</p>
+<div class="eq"><div class="tex display">E = E_{32}E_{21} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ -3 &amp; 1 &amp; 0 \\ 6 &amp; -2 &amp; 1 \end{bmatrix}</div></div>
+<p>The entry <span class="nb"><span class="tex">6</span></span> in the lower left corner is not a multiplier. It is the product <span class="nb"><span class="tex">(-2)(-3)</span>,</span> and it appears because row 3 received a multiple of a row that had already been changed.</p>
+<p><strong>Looking ahead.</strong> The inverse of <span class="nb"><span class="tex">E</span></span> is tidier. It holds the multipliers <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span></span> and nothing else:</p>
+<div class="eq"><div class="tex display">E^{-1} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 3 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 1 \end{bmatrix}</div></div>
+<p>That matrix is the <span class="nb"><span class="tex">L</span></span> of Section 1.3.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
+  <div class="prob-body"><p>Decide whether each matrix is in row echelon form, in reduced row echelon form, or in neither. Give a reason.</p>
+<div class="eq"><div class="tex display">\text{(a)}\quad \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 4 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<div class="eq"><div class="tex display">\text{(b)}\quad \begin{bmatrix} 2 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 5 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<div class="eq"><div class="tex display">\text{(c)}\quad \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 3 \end{bmatrix}</div></div>
+<div class="eq"><div class="tex display">\text{(d)}\quad \begin{bmatrix} 0 &amp; 1 &amp; 4 \\ 1 &amp; 0 &amp; 2 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Recall the rules. In <strong>row echelon form</strong>, any zero rows are at the bottom, and each pivot lies to the right of the pivot in the row above. <strong>Reduced</strong> row echelon form asks for two more things: every pivot equals <span class="nb"><span class="tex">1</span>,</span> and every other entry in a pivot column is <span class="nb"><span class="tex">0</span>.</span></p>
+<p><strong>(a) Reduced row echelon form.</strong> The pivots are the <span class="nb"><span class="tex">1</span></span> in column 1 and the <span class="nb"><span class="tex">1</span></span> in column 3. They step down to the right, the zero row is at the bottom, and each pivot is the only nonzero entry in its column.</p>
+<p><strong>(b) Row echelon form, but not reduced.</strong> The pivots are the <span class="nb"><span class="tex">2</span></span> and the <span class="nb"><span class="tex">5</span>,</span> which step down to the right, and the zero row is at the bottom. But the pivots are not <span class="nb"><span class="tex">1</span>,</span> and the entry <span class="nb"><span class="tex">3</span></span> above the pivot <span class="nb"><span class="tex">5</span></span> is not zero.</p>
+<p><strong>(c) Neither.</strong> The zero row sits above a nonzero row. Exchanging rows 2 and 3 would put it in reduced row echelon form.</p>
+<p><strong>(d) Neither.</strong> The pivot of row 1 is in column 2, and the pivot of row 2 is in column 1, to its left. The pivots step the wrong way. Exchanging the two rows would put it in reduced row echelon form.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
+  <div class="prob-body"><p>Reduce the augmented matrix of the system to reduced row echelon form, and describe all of its solutions.</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y - z &amp;= 1 \\
+2x + 4y + z &amp;= 5
+\end{aligned}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The augmented matrix.</strong></p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 1 \\ 2 &amp; 4 &amp; 1 &amp; 5 \end{array}\right]</div></div>
+<p><strong>Clear below the first pivot.</strong> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 3 &amp; 3 \end{array}\right]</div></div>
+<p>The second column has no pivot. The second pivot is the <span class="nb"><span class="tex">3</span></span> in the third column.</p>
+<p><strong>Make the pivot <span class="nb"><span class="tex">1</span>.</span></strong> Divide row 2 by <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 1 \end{array}\right]</div></div>
+<p><strong>Clear above the second pivot.</strong> Add row 2 to row 1:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 2 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 1 &amp; 1 \end{array}\right]</div></div>
+<p>This is the reduced row echelon form.</p>
+<p><strong>Read off the solutions.</strong> The pivot columns belong to <span class="nb"><span class="tex">x</span></span> and <span class="nb"><span class="tex">z</span>,</span> so those are the pivot variables. The variable <span class="nb"><span class="tex">y</span></span> has no pivot, so it is free. The two rows say</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + 2y &amp;= 2 \\
+z &amp;= 1
+\end{aligned}</div></div>
+<p>Let <span class="nb"><span class="tex">y = t</span></span> be any number. Then <span class="nb"><span class="tex">x = 2 - 2t</span></span> and <span class="nb"><span class="tex">z = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix} + t\begin{bmatrix} -2 \\ 1 \\ 0 \end{bmatrix}</div></div>
+<p>There are infinitely many solutions. They form a line in space, the line where the two planes meet.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p>Find <span class="nb"><span class="tex">A^{-1}</span></span> by Gauss–Jordan elimination, and check your answer.</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Gauss–Jordan elimination applies row operations to the block matrix <span class="nb"><span class="tex">[\,A \mid I\,]</span></span> until the left half becomes <span class="nb"><span class="tex">I</span>.</span> The right half is then <span class="nb"><span class="tex">A^{-1}</span>.</span></p>
+<p><strong>Start.</strong></p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 2 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]</div></div>
+<p><strong>Clear below the first pivot.</strong> Subtract row 1 from row 2:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{array}\right]</div></div>
+<p><strong>Clear below the second pivot.</strong> Subtract row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \end{array}\right]</div></div>
+<p>The left half is now upper triangular, with pivots <span class="nb"><span class="tex">1, 1, 1</span>.</span> Continue upward.</p>
+<p><strong>Clear above the third pivot.</strong> Subtract row 3 from row 2:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|ccc} 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -2 &amp; 2 &amp; -1 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \end{array}\right]</div></div>
+<p><strong>Clear above the second pivot.</strong> Subtract row 2 from row 1:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|ccc} 1 &amp; 0 &amp; 0 &amp; 3 &amp; -2 &amp; 1 \\ 0 &amp; 1 &amp; 0 &amp; -2 &amp; 2 &amp; -1 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; -1 &amp; 1 \end{array}\right]</div></div>
+<p><strong>The inverse.</strong> The left half is the identity, so the right half is the inverse:</p>
+<div class="eq"><div class="tex display">A^{-1} = \begin{bmatrix} 3 &amp; -2 &amp; 1 \\ -2 &amp; 2 &amp; -1 \\ 1 &amp; -1 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> Multiply <span class="nb"><span class="tex">A</span></span> by this matrix. The first row of the product is row 1 of <span class="nb"><span class="tex">A</span>,</span> which is <span class="nb"><span class="tex">(1, 1, 0)</span>,</span> times each column of <span class="nb"><span class="tex">A^{-1}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1)(3) + (1)(-2) + (0)(1) &amp;= 1 \\
+(1)(-2) + (1)(2) + (0)(-1) &amp;= 0 \\
+(1)(1) + (1)(-1) + (0)(1) &amp;= 0
+\end{aligned}</div></div>
+<p>That is the first row of the identity. The other two rows work out the same way, so <span class="nb"><span class="tex">AA^{-1} = I</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) A square matrix with a zero on its main diagonal is singular.</p>
+</li>
+<li>
+<p>(b) If a linear system has two different solutions, then it has infinitely many.</p>
+</li>
+<li>
+<p>(c) Adding a multiple of one equation to another changes the solutions of a system.</p>
+</li>
+<li>
+<p>(d) A system with more unknowns than equations cannot have exactly one solution.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a) False.</strong> A counterexample is</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</div></div>
+<p>Both diagonal entries are zero, yet the matrix is invertible: exchanging its rows gives the identity, and it is its own inverse. A zero in a pivot position is cured by a row exchange. What makes a matrix singular is a missing pivot after exchanges, not a zero on the diagonal.</p>
+<p><strong>(b) True.</strong> Suppose <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span></span> are two different solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span>.</span> For any number <span class="nb"><span class="tex">t</span>,</span> take the point</p>
+<div class="eq"><div class="tex display">\mathbf{z} = \mathbf{x} + t\,(\mathbf{y} - \mathbf{x})</div></div>
+<p>on the line through them. It is a solution too:</p>
+<div class="eq"><div class="tex display">A\mathbf{z} = A\mathbf{x} + t\,(A\mathbf{y} - A\mathbf{x}) = \mathbf{b} + t\,(\mathbf{b} - \mathbf{b}) = \mathbf{b}</div></div>
+<p>Different values of <span class="nb"><span class="tex">t</span></span> give different points, so there are infinitely many solutions.</p>
+<p><strong>(c) False.</strong> The step can be undone by subtracting the same multiple again. So any numbers that satisfy the old pair of equations satisfy the new pair, and the other way round. The two systems have exactly the same solutions. This is why elimination is allowed in the first place.</p>
+<p><strong>(d) True.</strong> Each equation can supply at most one pivot, so there are fewer pivots than unknowns, and at least one unknown is a free variable. If the system has any solution at all, the free variable can take any value, which gives infinitely many solutions. Otherwise there are none. Exactly one is impossible.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
+  <div class="prob-body"><p><em>(Interpolation.)</em> Find the parabola <span class="nb"><span class="tex">y = a + bt + ct^2</span></span> that passes through the three points <span class="nb"><span class="tex">(0, 1)</span>,</span> <span class="nb"><span class="tex">(1, 2)</span></span> and <span class="nb"><span class="tex">(2, 7)</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Turn each point into an equation.</strong> The parabola must give the right height at each of the three values of <span class="nb"><span class="tex">t</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+t = 0: &amp;\qquad a = 1 \\
+t = 1: &amp;\qquad a + b + c = 2 \\
+t = 2: &amp;\qquad a + 2b + 4c = 7
+\end{aligned}</div></div>
+<p>These are three linear equations in the unknowns <span class="nb"><span class="tex">a</span>,</span> <span class="nb"><span class="tex">b</span></span> and <span class="nb"><span class="tex">c</span>.</span> The unknowns are the coefficients, not <span class="nb"><span class="tex">t</span>.</span></p>
+<p><strong>Use <span class="nb"><span class="tex">a = 1</span>.</span></strong> Substituting it into the other two equations leaves</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+b + c &amp;= 1 \\
+2b + 4c &amp;= 6
+\end{aligned}</div></div>
+<p><strong>Eliminate <span class="nb"><span class="tex">b</span>.</span></strong> Subtract <span class="nb"><span class="tex">2</span></span> times the first of these from the second:</p>
+<div class="eq"><div class="tex display">2c = 4 \qquad\Longrightarrow\qquad c = 2</div></div>
+<p>Then <span class="nb"><span class="tex">b = 1 - c = -1</span>.</span></p>
+<p><strong>The parabola.</strong></p>
+<div class="eq"><div class="tex display">y = 1 - t + 2t^2</div></div>
+<p><strong>Check.</strong> At <span class="nb"><span class="tex">t = 1</span></span> the height is <span class="nb"><span class="tex">1 - 1 + 2 = 2</span>,</span> and at <span class="nb"><span class="tex">t = 2</span></span> it is <span class="nb"><span class="tex">1 - 2 + 8 = 7</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Matrix Factorization: <span class="nb"><span class="tex">A = LU</span></span> and <span class="nb"><span class="tex">PA = LU</span></span></h3>
+  <p class="exmeta"><a href="#s1-3">§1.3</a> · Exercises 15–20</p>
+</div>
+
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
   <div class="prob-body"><p>Factor</p>
 <div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 4 &amp; -6 &amp; 0 \\ -2 &amp; 7 &amp; 2 \end{bmatrix}</div></div>
 <p>into <span class="nb"><span class="tex">A = LU</span></span> and solve</p>
@@ -407,31 +843,148 @@ x_3 &amp;= 2 \\[4pt]
   </details>
 </div>
 
-<div class="prob" id="ex2">
-  <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>Write <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> in the <strong>column picture</strong> for</p>
-<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
-<p>and solve.</p>
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; c \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) For which number <span class="nb"><span class="tex">c</span></span> does elimination fail to produce two pivots?</p>
+</li>
+<li>
+<p>(b) Factor <span class="nb"><span class="tex">A = LU</span></span> when <span class="nb"><span class="tex">c = 8</span>.</span></p>
+</li>
+</ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>The column picture.</strong> Multiplying a matrix by a vector produces a combination of the columns of the matrix. So the system asks for the combination of the two columns that produces the right-hand side:</p>
-<div class="eq"><div class="tex display">x_1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
-<p><strong>Solve.</strong> Written out by rows, the two equations are</p>
+    <div class="sol"><p>Run elimination with <span class="nb"><span class="tex">c</span></span> left as a letter. The first pivot is <span class="nb"><span class="tex">1</span></span> and the multiplier is <span class="nb"><span class="tex">\ell_{21} = 3</span>.</span> Subtract <span class="nb"><span class="tex">3</span></span> times row 1 from row 2:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; c \end{bmatrix}
+\;\longrightarrow\;
+\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; c - 6 \end{bmatrix}</div></div>
+<p><strong>(a)</strong> The second pivot is <span class="nb"><span class="tex">c - 6</span>.</span> It is missing when</p>
+<div class="eq"><div class="tex display">c = 6</div></div>
+<p>For that value, row 2 of <span class="nb"><span class="tex">A</span></span> is exactly <span class="nb"><span class="tex">3</span></span> times row 1, and <span class="nb"><span class="tex">A</span></span> is singular.</p>
+<p><strong>(b)</strong> When <span class="nb"><span class="tex">c = 8</span></span> the second pivot is <span class="nb"><span class="tex">8 - 6 = 2</span>.</span> The matrix left by elimination is <span class="nb"><span class="tex">U</span>,</span> and the multiplier <span class="nb"><span class="tex">3</span></span> goes into <span class="nb"><span class="tex">L</span>:</span></p>
+<div class="eq"><div class="tex display">L = \begin{bmatrix} 1 &amp; 0 \\ 3 &amp; 1 \end{bmatrix}
+\qquad\text{and}\qquad
+U = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 2 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> Multiply the factors:</p>
+<div class="eq"><div class="tex display">LU = \begin{bmatrix} 1 &amp; 2 \\ 3(1) + 0 &amp; 3(2) + 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 8 \end{bmatrix}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
+  <div class="prob-body"><p>The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 2 &amp; 7 &amp; 9 \end{bmatrix}</div></div>
+<p>has a zero in the first pivot position, so it has no factorization <span class="nb"><span class="tex">A = LU</span>.</span> Find a permutation matrix <span class="nb"><span class="tex">P</span>,</span> and then <span class="nb"><span class="tex">L</span></span> and <span class="nb"><span class="tex">U</span>,</span> with <span class="nb"><span class="tex">PA = LU</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Choose the row exchange.</strong> The entry in the first pivot position is <span class="nb"><span class="tex">0</span>,</span> but the entry below it is <span class="nb"><span class="tex">1</span>.</span> Exchange rows 1 and 2. The permutation matrix that does this is the identity with its first two rows exchanged:</p>
+<div class="eq"><div class="tex display">P = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}
+\qquad
+PA = \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 2 &amp; 7 &amp; 9 \end{bmatrix}</div></div>
+<p><strong>Eliminate on <span class="nb"><span class="tex">PA</span>.</span></strong> The first pivot is <span class="nb"><span class="tex">1</span>.</span> Row 2 already has a zero below it, so <span class="nb"><span class="tex">\ell_{21} = 0</span>.</span> For row 3 the multiplier is <span class="nb"><span class="tex">\ell_{31} = 2</span>.</span> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 3 &amp; 7 \end{bmatrix}</div></div>
+<p>The second pivot is <span class="nb"><span class="tex">1</span>,</span> and the multiplier is <span class="nb"><span class="tex">\ell_{32} = 3</span>.</span> Subtract <span class="nb"><span class="tex">3</span></span> times row 2 from row 3:</p>
+<div class="eq"><div class="tex display">U = \begin{bmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 4 \end{bmatrix}</div></div>
+<p><strong>Collect the multipliers.</strong></p>
+<div class="eq"><div class="tex display">L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 2 &amp; 3 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> The first two rows of <span class="nb"><span class="tex">LU</span></span> are the first two rows of <span class="nb"><span class="tex">U</span>,</span> which match <span class="nb"><span class="tex">PA</span>.</span> The third row is <span class="nb"><span class="tex">2</span></span> times row 1 of <span class="nb"><span class="tex">U</span>,</span> plus <span class="nb"><span class="tex">3</span></span> times row 2, plus row 3:</p>
 <div class="eq"><div class="tex display">\begin{aligned}
-x_1 + 2x_2 &amp;= 5 \\
-3x_1 + 4x_2 &amp;= 11
+&amp;2\begin{bmatrix} 1 &amp; 2 &amp; 1 \end{bmatrix} + 3\begin{bmatrix} 0 &amp; 1 &amp; 1 \end{bmatrix} + \begin{bmatrix} 0 &amp; 0 &amp; 4 \end{bmatrix} \\[4pt]
+&amp;\qquad= \begin{bmatrix} 2 &amp; 7 &amp; 9 \end{bmatrix}
 \end{aligned}</div></div>
-<p>Subtract <span class="nb"><span class="tex">3</span></span> times the first equation from the second, which eliminates <span class="nb"><span class="tex">x_1</span>:</span></p>
+<p>which is the third row of <span class="nb"><span class="tex">PA</span>.</span> So <span class="nb"><span class="tex">PA = LU</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p>A matrix is given already factored:</p>
+<div class="eq"><div class="tex display">A = LU = \begin{bmatrix} 1 &amp; 0 \\ 3 &amp; 1 \end{bmatrix}\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 3 \end{bmatrix}</div></div>
+<p>Using only <span class="nb"><span class="tex">L</span></span> and <span class="nb"><span class="tex">U</span>,</span> solve <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> for <span class="nb"><span class="tex">\mathbf{b} = (5, 18)</span></span> and again for <span class="nb"><span class="tex">\mathbf{b} = (0, -6)</span>.</span> Why is this cheaper than running elimination twice?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>With <span class="nb"><span class="tex">A = LU</span>,</span> the system <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> splits into two triangular systems: first <span class="nb"><span class="tex">L\mathbf{c} = \mathbf{b}</span>,</span> then <span class="nb"><span class="tex">U\mathbf{x} = \mathbf{c}</span>.</span></p>
+<p><strong>First right-hand side, <span class="nb"><span class="tex">\mathbf{b} = (5, 18)</span>.</span></strong></p>
+<p><em>Forward substitution with <span class="nb"><span class="tex">L</span>:</span></em></p>
 <div class="eq"><div class="tex display">\begin{aligned}
-(4 - 6)\,x_2 &amp;= 11 - 15 \\
--2x_2 &amp;= -4 \\
-x_2 &amp;= 2
+c_1 &amp;= 5 \\
+3(5) + c_2 &amp;= 18 \quad\Longrightarrow\quad c_2 = 3
 \end{aligned}</div></div>
-<p>Substitute back into the first equation:</p>
-<div class="eq"><div class="tex display">x_1 = 5 - 2(2) = 1</div></div>
-<p>So <span class="nb"><span class="tex">x_1 = 1</span></span> and <span class="nb"><span class="tex">x_2 = 2</span>.</span></p>
-<p><strong>Check in the column picture.</strong> One copy of the first column plus two copies of the second gives the right-hand side:</p>
-<div class="eq"><div class="tex display">1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + 2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 1 + 4 \\ 3 + 8 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
+<p><em>Back substitution with <span class="nb"><span class="tex">U</span>:</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3x_2 &amp;= 3 \quad\Longrightarrow\quad x_2 = 1 \\
+2x_1 + 1 &amp;= 5 \quad\Longrightarrow\quad x_1 = 2
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\mathbf{x} = (2, 1)</span>.</span></p>
+<p><strong>Second right-hand side, <span class="nb"><span class="tex">\mathbf{b} = (0, -6)</span>.</span></strong></p>
+<p><em>Forward substitution with <span class="nb"><span class="tex">L</span>:</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+c_1 &amp;= 0 \\
+3(0) + c_2 &amp;= -6 \quad\Longrightarrow\quad c_2 = -6
+\end{aligned}</div></div>
+<p><em>Back substitution with <span class="nb"><span class="tex">U</span>:</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+3x_2 &amp;= -6 \quad\Longrightarrow\quad x_2 = -2 \\
+2x_1 - 2 &amp;= 0 \quad\Longrightarrow\quad x_1 = 1
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\mathbf{x} = (1, -2)</span>.</span></p>
+<p><strong>Why this is cheaper.</strong> The expensive part of solving a system is the elimination on the matrix, which takes about <span class="nb"><span class="tex">\frac{1}{3}n^3</span></span> multiplications for an <span class="nb"><span class="tex">n \times n</span></span> matrix. That work is stored in <span class="nb"><span class="tex">L</span></span> and <span class="nb"><span class="tex">U</span></span> and never has to be repeated. Each new right-hand side then costs only two triangular solves, about <span class="nb"><span class="tex">n^2</span></span> multiplications. For <span class="nb"><span class="tex">n = 1000</span></span> that is about a million operations in place of several hundred million.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p><em>(Find the error.)</em> A student factors</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}</div></div>
+<p>and writes</p>
+<div class="eq"><div class="tex display">L = \begin{bmatrix} 1 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}
+\qquad\text{and}\qquad
+U = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -2 \end{bmatrix}</div></div>
+<p>Show that <span class="nb"><span class="tex">LU \neq A</span>,</span> explain what went wrong, and give the correct <span class="nb"><span class="tex">L</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Multiply the student’s factors.</strong></p>
+<div class="eq"><div class="tex display">LU = \begin{bmatrix} 1 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -2 \end{bmatrix}
+= \begin{bmatrix} 1 &amp; 2 \\ -3 &amp; -8 \end{bmatrix}</div></div>
+<p>The second row is <span class="nb"><span class="tex">(-3, -8)</span>,</span> not <span class="nb"><span class="tex">(3, 4)</span>.</span> So <span class="nb"><span class="tex">LU \neq A</span>.</span></p>
+<p><strong>What went wrong.</strong> The elimination step is correct: subtracting <span class="nb"><span class="tex">3</span></span> times row 1 from row 2 gives the <span class="nb"><span class="tex">U</span></span> that the student wrote. The mistake is the sign in <span class="nb"><span class="tex">L</span>.</span></p>
+<p>The matrix that performs the step is the elimination matrix</p>
+<div class="eq"><div class="tex display">E = \begin{bmatrix} 1 &amp; 0 \\ -3 &amp; 1 \end{bmatrix}</div></div>
+<p>which does contain <span class="nb"><span class="tex">-3</span>,</span> and <span class="nb"><span class="tex">EA = U</span>.</span> But <span class="nb"><span class="tex">L</span></span> is not <span class="nb"><span class="tex">E</span>.</span> It is the inverse of <span class="nb"><span class="tex">E</span>,</span> the matrix that undoes the step by adding <span class="nb"><span class="tex">3</span></span> times row 1 back. So <span class="nb"><span class="tex">L</span></span> holds the multiplier itself, with its own sign:</p>
+<div class="eq"><div class="tex display">L = E^{-1} = \begin{bmatrix} 1 &amp; 0 \\ 3 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Check.</strong></p>
+<div class="eq"><div class="tex display">LU = \begin{bmatrix} 1 &amp; 0 \\ 3 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -2 \end{bmatrix}
+= \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 6 - 2 \end{bmatrix}
+= \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p><em>(A warning from the computer.)</em> Solve the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x + y &amp;= 2 \\
+x + 1.01\,y &amp;= 2.01
+\end{aligned}</div></div>
+<p>Then change the right-hand side <span class="nb"><span class="tex">2.01</span></span> to <span class="nb"><span class="tex">2.02</span></span> and solve again. What do the two answers show about this system?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The first system.</strong> Subtract the first equation from the second:</p>
+<div class="eq"><div class="tex display">0.01\,y = 0.01 \qquad\Longrightarrow\qquad y = 1</div></div>
+<p>Then <span class="nb"><span class="tex">x = 2 - y = 1</span>.</span> The solution is <span class="nb"><span class="tex">(1, 1)</span>.</span></p>
+<p><strong>The second system.</strong> The same step, with <span class="nb"><span class="tex">2.02</span></span> on the right, gives</p>
+<div class="eq"><div class="tex display">0.01\,y = 0.02 \qquad\Longrightarrow\qquad y = 2</div></div>
+<p>Then <span class="nb"><span class="tex">x = 2 - y = 0</span>.</span> The solution is <span class="nb"><span class="tex">(0, 2)</span>.</span></p>
+<p><strong>What this shows.</strong> One number on the right-hand side changed by <span class="nb"><span class="tex">0.01</span>,</span> which is half of one percent. The solution jumped from <span class="nb"><span class="tex">(1, 1)</span></span> to <span class="nb"><span class="tex">(0, 2)</span>:</span> each unknown changed by a whole unit.</p>
+<p>The reason is visible in the row picture. The lines <span class="nb"><span class="tex">x + y = 2</span></span> and <span class="nb"><span class="tex">x + 1.01\,y = 2.01</span></span> are almost parallel. When two nearly parallel lines are shifted slightly, the point where they cross slides a long way.</p>
+<p>A system like this is called <strong>ill-conditioned</strong>. Its matrix is close to a singular one: the second pivot is only <span class="nb"><span class="tex">0.01</span>.</span> Small errors in the data, or small rounding errors inside a computer, turn into large errors in the answer. No method of solution can repair that, because the trouble is in the problem itself.</p>
 </div>
   </details>
 </div>

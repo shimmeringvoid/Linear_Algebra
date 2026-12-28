@@ -522,38 +522,71 @@ def solution_items(lines: list[str]) -> list[tuple[int, str]]:
     return [(n, '\n'.join(body).strip('\n')) for n, body in items]
 
 
-def exercises(ch: dict) -> str:
+def exercises(ch: dict, section_ids: set[str]) -> str:
+    """The exercises of a chapter with their solutions, in groups: one for each `## Section 1.2: Title` heading."""
     base = f'ch{ch["no"]:02d}'
     ex_path = os.path.join(ROOT, 'exercises', base + '_exercises.md')
     so_path = os.path.join(ROOT, 'exercises', base + '_solutions.md')
     if not os.path.exists(ex_path):
         return ''
-    lines = [ln for ln in open(ex_path, encoding='utf-8').read().split('\n') if not ln.startswith('# ')]
+    ex_lines = open(ex_path, encoding='utf-8').read().split('\n')
     found = solution_items(open(so_path, encoding='utf-8').read().split('\n')) if os.path.exists(so_path) else []
     solutions = dict(found)
     for num in sorted({n for n, _ in found if sum(1 for m, _ in found if m == n) > 1}):
         warn(f'{base}: solution {num} appears more than once')
-    items = numbered_items(lines)
-    first = next((i for i, ln in enumerate(lines) if NUM_RE.match(ln)), len(lines))
-    intro = '\n'.join(lines[:first]).strip()
-    if not items:
-        return ''
-    parts = [f'<p class="exnote">{md_inline(intro)}</p>'] if intro else []
-    for num, body in items:
-        prob = [f'<div class="prob" id="ex{num}">',
-                f'  <div class="prob-head"><span class="pn">Exercise {num}</span></div>',
-                f'  <div class="prob-body">{fragment(body, figures=False)}</div>']
-        if num in solutions and solutions[num].strip():
-            prob.append(f'  <details><summary>Show solution</summary>\n    <div class="sol">{fragment(solutions[num], figures=False)}</div>\n  </details>')
-        else:
-            warn(f'{base}: exercise {num} has no solution')
-        prob.append('</div>')
-        parts.append('\n'.join(prob))
-    for num in sorted(set(solutions) - {n for n, _ in items}):
+
+    groups = [[None, []]]                      # (heading or None, lines)
+    for line in ex_lines:
+        if line.startswith('# '):
+            continue
+        if line.startswith('## '):
+            groups.append([line[3:].strip(), []])
+            continue
+        groups[-1][1].append(line)
+
+    parts, total, used = [], 0, set()
+    for heading, lines in groups:
+        items = numbered_items(lines)
+        first = next((i for i, ln in enumerate(lines) if NUM_RE.match(ln)), len(lines))
+        intro = '\n'.join(lines[:first]).strip()
+        if not items and not intro:
+            continue
+        if heading:
+            m = re.match(r'^Section (\d+\.\d+):\s*(.*?)\s*$', heading)
+            sec, title = (m.group(1), m.group(2)) if m else ('', heading)
+            meta = []
+            if sec:
+                sid = 's' + sec.replace('.', '-')
+                meta.append(f'<a href="#{sid}">§{sec}</a>' if sid in section_ids else f'§{sec}')
+            if items:
+                lo, hi = items[0][0], items[-1][0]
+                meta.append(f'Exercise {lo}' if lo == hi else f'Exercises {lo}–{hi}')
+            parts.append(f'<div class="exgroup">\n  <h3>{md_inline(title)}</h3>\n  <p class="exmeta">{" · ".join(meta)}</p>\n</div>')
+        if intro:
+            parts.append(f'<p class="exnote">{md_inline(intro)}</p>')
+        for num, body in items:
+            total += 1
+            if num in used:
+                warn(f'{base}: exercise {num} appears more than once')
+            used.add(num)
+            prob = [f'<div class="prob" id="ex{num}">',
+                    f'  <div class="prob-head"><span class="pn">Exercise {num}</span></div>',
+                    f'  <div class="prob-body">{fragment(body, figures=False)}</div>']
+            if num in solutions and solutions[num].strip():
+                prob.append(f'  <details><summary>Show solution</summary>\n    <div class="sol">{fragment(solutions[num], figures=False)}</div>\n  </details>')
+            else:
+                warn(f'{base}: exercise {num} has no solution')
+            prob.append('</div>')
+            parts.append('\n'.join(prob))
+    for num in sorted(set(solutions) - used):
         warn(f'{base}: solution {num} has no exercise')
-    count = {1: 'One problem', 2: 'Two problems', 3: 'Three problems', 4: 'Four problems'}.get(len(items), f'{len(items)} problems')
+    if not total:
+        return ''
+    count = {1: 'One problem', 2: 'Two problems', 3: 'Three problems', 4: 'Four problems'}.get(total, f'{total} problems')
+    grouped = ', grouped by section' if any(h for h, _ in groups[1:]) else ''
     head = ('<section class="section" id="exercises">\n<div class="measure">\n<div class="sec-no">Exercises</div>\n'
-            f'<h2>Exercises</h2>\n<p>{count} on this chapter. Work each one before opening its solution.</p>\n'
+            f'<h2>Exercises</h2>\n<p>{count} on this chapter{grouped}. Work each one before opening its solution; '
+            'every solution is worked in full.</p>\n'
             '<div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>\n')
     return head + '\n\n'.join(parts) + '\n</div>\n</section>'
 
@@ -912,7 +945,7 @@ def chapter_page(seq: list[dict], i: int, examples: list[dict]) -> str:
         warn(f'{entry["file"]}: no lecture sections found')
     mine = [ex for ex in examples if ex['chapter'] == ch['no']]
     labs = [lab_section(lab, f'lab{k + 1}' if len(ch['labs']) > 1 else 'lab') for k, lab in enumerate(ch['labs'])]
-    ex_html = exercises(ch)
+    ex_html = exercises(ch, {sec['id'] for sec in sections})
     nch = len(SD.CHAPTERS)
 
     toc = [f'<li><a href="#{s["id"]}"><span class="n">§{s["sec"]}</span><span>{s["title"]}</span></a></li>' for s in sections]
