@@ -45,7 +45,7 @@ chNN-<topic>.html                one page per chapter (generated; do not edit)
 worked-examples.html             the exam-review page (generated)
 figures.html                     every figure on one page (generated)
 assets/course.css, course.js     the stylesheet and script shared by every page
-assets/config.js                 site settings (the optional Desmos key lives here)
+assets/config.js                 site settings (the Desmos key lives here)
 assets/graphs.js                 the live-graph versions of some figures
 assets/katex/                    KaTeX, which typesets the formulas on the pages
 assets/labs/                     what each lab's code printed and plotted
@@ -87,11 +87,11 @@ python3 tools/build_site.py      # rebuild index.html and the chapter pages
 | `tools/site_data.py` | Not a script: the chapter introductions, which lab belongs to which chapter, and which statements are set off in boxes. |
 | `tools/extract_math.py` | Lists every formula in the Markdown files, for checking them with a TeX engine. |
 
-## Live Graphs (Optional)
+## Live Graphs
 
-Eleven of the figures have a live version with sliders, drawn by [Desmos](https://www.desmos.com/): move the right-hand sides and watch the two lines of the row picture move, change the entries of a matrix and watch the parallelogram whose area is its determinant, turn a vector until it lines up with its image and so find an eigenvector. They are switched off until the site has a Desmos API key of its own: get one at <https://www.desmos.com/my-api>, paste it into [`assets/config.js`](assets/config.js), and an "Explore this graph live" button appears under each of those figures. The graphs themselves are listed in [`assets/graphs.js`](assets/graphs.js) and are easy to add to.
+Eleven of the figures have a live version with sliders, drawn by [Desmos](https://www.desmos.com/): move the right-hand sides and watch the two lines of the row picture move, change the entries of a matrix and watch the parallelogram whose area is its determinant, turn a vector until it lines up with its image and so find an eigenvector. An "Explore this graph live" button under each of those figures swaps the drawing for the live graph, and brings the drawing back. This needs a Desmos API key, which is set in [`assets/config.js`](assets/config.js). The key there belongs to this site. If you make a copy of the site, get a key of your own at <https://www.desmos.com/my-api> and put it there instead; with no key the buttons do not appear, and the drawn figures stand by themselves. The graphs themselves are listed in [`assets/graphs.js`](assets/graphs.js) and are easy to add to.
 
-To try a key before saving it, add `?desmos=YOUR_KEY` to the address of any page. Adding `&livecheck=1` as well on `figures.html` opens every live graph in turn and lists, at the top of the page, any expression Desmos could not draw.
+To try another key without saving it, add `?desmos=YOUR_KEY` to the address of any page. Adding `?livecheck=1` to the address of `figures.html` opens every live graph in turn and lists, at the top of the page, any expression Desmos could not draw.
 
 ## Publishing with GitHub Pages
 

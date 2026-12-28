@@ -1,5 +1,11 @@
 # Changelog
 
+## Live graphs switched on
+
+The site now has a Desmos API key of its own, set in `assets/config.js`. An "Explore this graph live" button appears under each of the 11 figures that have a live version. Pressing it swaps the drawing for a Desmos graph with sliders; pressing it again brings the drawing back.
+
+A Desmos key travels in the address of the Desmos script whenever a visitor opens a live graph, so anyone can read it there. It is not a password, and it is meant to sit in the page. If you copy the site, please get a key of your own at <https://www.desmos.com/my-api>.
+
 ## Exercise solutions set out in full
 
 The solutions to the exercises were written the way a printed answer key writes them: a line or two each, with the steps packed together. They are now set out with room to read, like the solutions of the Calculus course. Each solution goes one step at a time. Every computation stands on a line of its own, each row operation is shown with the matrix it produces, and a sentence between the steps says what is being done and why. Most solutions also gained a check of the answer.
