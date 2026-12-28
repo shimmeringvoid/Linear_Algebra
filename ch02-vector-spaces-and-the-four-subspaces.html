@@ -377,10 +377,336 @@ Fundamental Theorem of Linear Algebra (Dimensions &amp; Orthogonality) verified!
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution; every solution is worked in full.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>Vector Spaces, Subspaces, Span, Independence <span class="amp">&amp;</span> Basis</h3>
+  <p class="exmeta"><a href="#s2-1">§2.1</a> · Exercises 1–10</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
+  <div class="prob-body"><p>Which of these subsets of <span class="nb"><span class="tex">\mathbb{R}^2</span></span> are subspaces? For each one that is not, name a requirement that fails.</p>
+<ul class="parts">
+<li>
+<p>(a) All vectors <span class="nb"><span class="tex">(x, y)</span></span> with <span class="nb"><span class="tex">x = 2y</span>.</span></p>
+</li>
+<li>
+<p>(b) All vectors <span class="nb"><span class="tex">(x, y)</span></span> with <span class="nb"><span class="tex">x + 2y = 1</span>.</span></p>
+</li>
+<li>
+<p>(c) All vectors <span class="nb"><span class="tex">(x, y)</span></span> with <span class="nb"><span class="tex">xy = 0</span>.</span></p>
+</li>
+<li>
+<p>(d) All vectors <span class="nb"><span class="tex">(x, y)</span></span> with <span class="nb"><span class="tex">x^2 + y^2 \le 1</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>A subset of <span class="nb"><span class="tex">\mathbb{R}^2</span></span> is a subspace when it meets three requirements. It contains the zero vector. The sum of any two of its vectors stays in it. And every multiple of any of its vectors stays in it.</p>
+<p><strong>(a)</strong> <em>A subspace.</em> The set is the line <span class="nb"><span class="tex">x = 2y</span>,</span> which passes through the origin.</p>
+<p>It contains the zero vector, since <span class="nb"><span class="tex">0 = 2(0)</span>.</span></p>
+<p>If <span class="nb"><span class="tex">(x_1, y_1)</span></span> and <span class="nb"><span class="tex">(x_2, y_2)</span></span> are on the line, then so is their sum:</p>
+<div class="eq"><div class="tex display">x_1 + x_2 = 2y_1 + 2y_2 = 2(y_1 + y_2)</div></div>
+<p>And every multiple <span class="nb"><span class="tex">(kx, ky)</span></span> of a vector on the line is on the line:</p>
+<div class="eq"><div class="tex display">kx = k(2y) = 2(ky)</div></div>
+<p><strong>(b)</strong> <em>Not a subspace.</em> The zero vector does not satisfy the equation:</p>
+<div class="eq"><div class="tex display">0 + 2(0) = 0 \neq 1</div></div>
+<p>A subspace must contain the zero vector. This set is a line that misses the origin, so it is not a subspace.</p>
+<p><strong>(c)</strong> <em>Not a subspace.</em> The equation <span class="nb"><span class="tex">xy = 0</span></span> says that <span class="nb"><span class="tex">x = 0</span></span> or <span class="nb"><span class="tex">y = 0</span>,</span> so the set is the two coordinate axes taken together.</p>
+<p>It contains the zero vector, and a multiple of a vector on an axis is on the same axis. But the set is not closed under addition. The vectors <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(0, 1)</span></span> are in it, and their sum is</p>
+<div class="eq"><div class="tex display">(1, 0) + (0, 1) = (1, 1)</div></div>
+<p>which is not in it, because <span class="nb"><span class="tex">1 \cdot 1 = 1 \neq 0</span>.</span></p>
+<p><strong>(d)</strong> <em>Not a subspace.</em> The set is the disk of radius <span class="nb"><span class="tex">1</span></span> centered at the origin. It contains the zero vector, but it is not closed under multiplication by numbers. The vector <span class="nb"><span class="tex">(1, 0)</span></span> is in the disk. Twice that vector is <span class="nb"><span class="tex">(2, 0)</span>,</span> and</p>
+<div class="eq"><div class="tex display">2^2 + 0^2 = 4 \gt 1</div></div>
+<p>so <span class="nb"><span class="tex">(2, 0)</span></span> is not in the disk.</p>
+<p>A subspace that contains a nonzero vector contains the whole line through it, so a subspace can never be a bounded set, apart from the origin taken alone.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex2">
+  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Describe the span of each set of vectors in <span class="nb"><span class="tex">\mathbb{R}^3</span></span> geometrically: is it a point, a line, a plane, or all of <span class="nb"><span class="tex">\mathbb{R}^3</span>?</span></p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">(1, 2, 3)</span></span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">(1, 0, 0)</span></span> and <span class="nb"><span class="tex">(0, 1, 0)</span></span></p>
+</li>
+<li>
+<p>(c) <span class="nb"><span class="tex">(1, 1, 0)</span></span> and <span class="nb"><span class="tex">(2, 2, 0)</span></span></p>
+</li>
+<li>
+<p>(d) <span class="nb"><span class="tex">(1, 0, 0)</span>,</span> <span class="nb"><span class="tex">(0, 1, 0)</span></span> and <span class="nb"><span class="tex">(1, 1, 0)</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>The span of a set of vectors is the set of all their combinations.</p>
+<p><strong>(a)</strong> <em>A line.</em> The combinations of a single nonzero vector are its multiples <span class="nb"><span class="tex">c\,(1, 2, 3)</span>.</span> They fill the line through the origin in the direction of <span class="nb"><span class="tex">(1, 2, 3)</span>.</span></p>
+<p><strong>(b)</strong> <em>A plane.</em> The combinations are</p>
+<div class="eq"><div class="tex display">a\,(1, 0, 0) + b\,(0, 1, 0) = (a, b, 0)</div></div>
+<p>Every vector whose third component is zero arises this way, and no other vector does. The span is the <span class="nb"><span class="tex">xy</span></span>-plane, <span class="nb"><span class="tex">z = 0</span>.</span></p>
+<p><strong>(c)</strong> <em>A line.</em> The second vector is twice the first:</p>
+<div class="eq"><div class="tex display">(2, 2, 0) = 2\,(1, 1, 0)</div></div>
+<p>So it adds nothing new. Every combination is a multiple of <span class="nb"><span class="tex">(1, 1, 0)</span>:</span></p>
+<div class="eq"><div class="tex display">a\,(1, 1, 0) + b\,(2, 2, 0) = (a + 2b)\,(1, 1, 0)</div></div>
+<p>The span is the line through the origin in the direction of <span class="nb"><span class="tex">(1, 1, 0)</span>.</span> Two vectors span a plane only when they are independent.</p>
+<p><strong>(d)</strong> <em>A plane.</em> The third vector is the sum of the first two:</p>
+<div class="eq"><div class="tex display">(1, 1, 0) = (1, 0, 0) + (0, 1, 0)</div></div>
+<p>So it already lies in the span of the first two, and adding it does not make the span grow. The span is the <span class="nb"><span class="tex">xy</span></span>-plane again, as in part (b). Three vectors span all of <span class="nb"><span class="tex">\mathbb{R}^3</span></span> only when they are independent.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">\mathbf{v}_1 = (1, 1, 0)</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2 = (0, 1, 1)</span>.</span> Decide whether each vector is in the span of <span class="nb"><span class="tex">\mathbf{v}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2</span>.</span> If it is, write it as a combination of them.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">\mathbf{b} = (2, 5, 3)</span></span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">\mathbf{c} = (1, 1, 1)</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The general combination.</strong> With coefficients <span class="nb"><span class="tex">s</span></span> and <span class="nb"><span class="tex">t</span>,</span> a combination of <span class="nb"><span class="tex">\mathbf{v}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2</span></span> is</p>
+<div class="eq"><div class="tex display">s\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} + t\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} s \\ s + t \\ t \end{bmatrix}</div></div>
+<p>So a vector is in the span exactly when its middle component is the sum of the other two.</p>
+<p><strong>(a)</strong> <em>In the span.</em> The first and third components of <span class="nb"><span class="tex">\mathbf{b} = (2, 5, 3)</span></span> force <span class="nb"><span class="tex">s = 2</span></span> and <span class="nb"><span class="tex">t = 3</span>.</span> The middle component then has to be <span class="nb"><span class="tex">s + t = 5</span>,</span> and it is. So</p>
+<div class="eq"><div class="tex display">\mathbf{b} = 2\mathbf{v}_1 + 3\mathbf{v}_2</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">2\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 5 \\ 3 \end{bmatrix}</div></div>
+<p><strong>(b)</strong> <em>Not in the span.</em> The first and third components of <span class="nb"><span class="tex">\mathbf{c} = (1, 1, 1)</span></span> force <span class="nb"><span class="tex">s = 1</span></span> and <span class="nb"><span class="tex">t = 1</span>.</span> The middle component would then have to be <span class="nb"><span class="tex">s + t = 2</span>,</span> but it is <span class="nb"><span class="tex">1</span>.</span> The three equations cannot all hold, so <span class="nb"><span class="tex">\mathbf{c}</span></span> is not a combination of <span class="nb"><span class="tex">\mathbf{v}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2</span>.</span></p>
+<p>Geometrically, the span is the plane <span class="nb"><span class="tex">y = x + z</span></span> in <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span> The vector <span class="nb"><span class="tex">\mathbf{b}</span></span> lies in that plane, and <span class="nb"><span class="tex">\mathbf{c}</span></span> does not.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>Show that the vectors <span class="nb"><span class="tex">(1, 2, 3)</span>,</span> <span class="nb"><span class="tex">(4, 5, 6)</span></span> and <span class="nb"><span class="tex">(7, 8, 9)</span></span> are linearly dependent, and find a combination of them, with coefficients not all zero, that gives the zero vector.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Set up.</strong> Put the three vectors into the columns of a matrix:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 4 &amp; 7 \\ 2 &amp; 5 &amp; 8 \\ 3 &amp; 6 &amp; 9 \end{bmatrix}</div></div>
+<p>A combination of the vectors with coefficients <span class="nb"><span class="tex">c_1</span>,</span> <span class="nb"><span class="tex">c_2</span>,</span> <span class="nb"><span class="tex">c_3</span></span> is the product <span class="nb"><span class="tex">A\mathbf{c}</span>.</span> So the vectors are dependent exactly when <span class="nb"><span class="tex">A\mathbf{c} = \mathbf{0}</span></span> has a solution other than <span class="nb"><span class="tex">\mathbf{c} = \mathbf{0}</span>.</span></p>
+<p><strong>Eliminate.</strong> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2, and <span class="nb"><span class="tex">3</span></span> times row 1 from row 3. Then subtract <span class="nb"><span class="tex">2</span></span> times the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;\longrightarrow \begin{bmatrix} 1 &amp; 4 &amp; 7 \\ 0 &amp; -3 &amp; -6 \\ 0 &amp; -6 &amp; -12 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 4 &amp; 7 \\ 0 &amp; -3 &amp; -6 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Count the pivots.</strong> There are only two pivots, <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">-3</span>,</span> so the third column is a free column. A free column means that <span class="nb"><span class="tex">A\mathbf{c} = \mathbf{0}</span></span> has nonzero solutions. The three vectors are dependent.</p>
+<p><strong>Find a combination.</strong> Set the free variable <span class="nb"><span class="tex">c_3 = 1</span></span> and solve from the bottom up. Row 2 gives</p>
+<div class="eq"><div class="tex display">-3c_2 - 6 = 0 \qquad\Longrightarrow\qquad c_2 = -2</div></div>
+<p>Row 1 gives</p>
+<div class="eq"><div class="tex display">c_1 + 4(-2) + 7 = 0 \qquad\Longrightarrow\qquad c_1 = 1</div></div>
+<p>So one combination that gives the zero vector is</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} - 2\begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} + \begin{bmatrix} 7 \\ 8 \\ 9 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}</div></div>
+<p><em>Check, one component at a time.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+1 - 8 + 7 &amp;= 0 \\
+2 - 10 + 8 &amp;= 0 \\
+3 - 12 + 9 &amp;= 0
+\end{aligned}</div></div>
+<p>Read another way, the combination says that the middle vector is the average of the other two.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>For which values of <span class="nb"><span class="tex">t</span></span> are the vectors <span class="nb"><span class="tex">(1, 1, 0)</span>,</span> <span class="nb"><span class="tex">(1, 2, 1)</span></span> and <span class="nb"><span class="tex">(0, 1, t)</span></span> linearly independent?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Set up.</strong> Put the three vectors into the columns of a matrix. They are independent exactly when elimination finds three pivots.</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; t \end{bmatrix}</div></div>
+<p><strong>Eliminate.</strong> Subtract row 1 from row 2. Then subtract the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;\longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; t \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; t - 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Read off the answer.</strong> The first two pivots are <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">1</span>.</span> The third diagonal entry is <span class="nb"><span class="tex">t - 1</span>,</span> and it is a pivot only when it is not zero. So the vectors are independent exactly when</p>
+<div class="eq"><div class="tex display">t \neq 1</div></div>
+<p><strong>The exceptional case.</strong> When <span class="nb"><span class="tex">t = 1</span>,</span> the third vector is the second minus the first:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} - \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}</div></div>
+<p>Then the three vectors lie in one plane. For every other value of <span class="nb"><span class="tex">t</span></span> the third vector leaves that plane, and the three vectors are a basis for <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p>Find a basis for the plane <span class="nb"><span class="tex">x - 2y + 3z = 0</span></span> in <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span> What is its dimension?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Solve the equation for one variable.</strong> The plane is the set of solutions of one equation in three unknowns, so two of the unknowns are free. Solve for <span class="nb"><span class="tex">x</span>:</span></p>
+<div class="eq"><div class="tex display">x = 2y - 3z</div></div>
+<p><strong>Write the general solution.</strong> With <span class="nb"><span class="tex">y</span></span> and <span class="nb"><span class="tex">z</span></span> free,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\begin{bmatrix} x \\ y \\ z \end{bmatrix} &amp;= \begin{bmatrix} 2y - 3z \\ y \\ z \end{bmatrix} \\[6pt]
+&amp;= y\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} + z\begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>A basis.</strong> Every vector of the plane is a combination of the two vectors in the last line, so they span the plane. They are independent, because neither is a multiple of the other. So they are a basis:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}, \qquad \begin{bmatrix} -3 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p><strong>The dimension</strong> of the plane is <span class="nb"><span class="tex">2</span>,</span> the number of vectors in a basis.</p>
+<p><em>Check.</em> Each basis vector satisfies <span class="nb"><span class="tex">x - 2y + 3z = 0</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2 - 2(1) + 3(0) &amp;= 0 \\
+-3 - 2(0) + 3(1) &amp;= 0
+\end{aligned}</div></div>
+<p>The plane is the null space of the <span class="nb"><span class="tex">1 \times 3</span></span> matrix</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; -2 &amp; 3 \end{bmatrix}</div></div>
+<p>and these two vectors are its special solutions. Other bases are possible: any two independent vectors of the plane will do.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
+  <div class="prob-body"><p>The vectors <span class="nb"><span class="tex">\mathbf{w}_1 = (1, 1)</span></span> and <span class="nb"><span class="tex">\mathbf{w}_2 = (2, -1)</span></span> form a basis for <span class="nb"><span class="tex">\mathbb{R}^2</span>.</span> Find the coordinates of <span class="nb"><span class="tex">\mathbf{v} = (7, 4)</span></span> with respect to this basis.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Set up.</strong> The coordinates are the numbers <span class="nb"><span class="tex">c_1</span></span> and <span class="nb"><span class="tex">c_2</span></span> with</p>
+<div class="eq"><div class="tex display">c_1\begin{bmatrix} 1 \\ 1 \end{bmatrix} + c_2\begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 7 \\ 4 \end{bmatrix}</div></div>
+<p>Row by row, this is the system</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+c_1 + 2c_2 &amp;= 7 \\
+c_1 - c_2 &amp;= 4
+\end{aligned}</div></div>
+<p><strong>Solve.</strong> Subtract the second equation from the first:</p>
+<div class="eq"><div class="tex display">3c_2 = 3 \qquad\Longrightarrow\qquad c_2 = 1</div></div>
+<p>Then the second equation gives</p>
+<div class="eq"><div class="tex display">c_1 = 4 + 1 = 5</div></div>
+<p><strong>Answer.</strong> The coordinates of <span class="nb"><span class="tex">\mathbf{v}</span></span> with respect to this basis are <span class="nb"><span class="tex">(5, 1)</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{v} = 5\mathbf{w}_1 + \mathbf{w}_2</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">5\begin{bmatrix} 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 7 \\ 4 \end{bmatrix}</div></div>
+<p>The same vector has the coordinates <span class="nb"><span class="tex">(7, 4)</span></span> in the standard basis and <span class="nb"><span class="tex">(5, 1)</span></span> in this one. The vector has not changed. Only the description of it has.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) Any three vectors in <span class="nb"><span class="tex">\mathbb{R}^2</span></span> are linearly dependent.</p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">\mathbf{v}_1</span>,</span> <span class="nb"><span class="tex">\mathbf{v}_2</span>,</span> <span class="nb"><span class="tex">\mathbf{v}_3</span></span> are linearly dependent, then <span class="nb"><span class="tex">\mathbf{v}_3</span></span> is a combination of <span class="nb"><span class="tex">\mathbf{v}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2</span>.</span></p>
+</li>
+<li>
+<p>(c) A basis for <span class="nb"><span class="tex">\mathbb{R}^3</span></span> can contain the zero vector.</p>
+</li>
+<li>
+<p>(d) Three vectors that span <span class="nb"><span class="tex">\mathbb{R}^3</span></span> are a basis for <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>True.</em> Put the three vectors into the columns of a <span class="nb"><span class="tex">2 \times 3</span></span> matrix <span class="nb"><span class="tex">A</span>.</span> It has two rows, so it has at most two pivots, and at least one of its three columns is a free column. Then <span class="nb"><span class="tex">A\mathbf{c} = \mathbf{0}</span></span> has a nonzero solution <span class="nb"><span class="tex">\mathbf{c}</span>.</span> Its entries are the coefficients of a combination of the three vectors that gives zero, and they are not all zero.</p>
+<p>The same count shows that more than <span class="nb"><span class="tex">n</span></span> vectors in <span class="nb"><span class="tex">\mathbb{R}^n</span></span> are always dependent.</p>
+<p><strong>(b)</strong> <em>False.</em> Dependence says that <em>some</em> vector of the set is a combination of the others. It does not say that every vector is. Take</p>
+<div class="eq"><div class="tex display">\mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad \mathbf{v}_2 = \begin{bmatrix} 2 \\ 0 \end{bmatrix}, \quad \mathbf{v}_3 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</div></div>
+<p>These are dependent, because</p>
+<div class="eq"><div class="tex display">2\mathbf{v}_1 - \mathbf{v}_2 + 0\,\mathbf{v}_3 = \mathbf{0}</div></div>
+<p>But every combination of <span class="nb"><span class="tex">\mathbf{v}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2</span></span> has second component zero, so <span class="nb"><span class="tex">\mathbf{v}_3</span></span> is not one of them.</p>
+<p><strong>(c)</strong> <em>False.</em> Every set that contains the zero vector is dependent. Give the zero vector the coefficient <span class="nb"><span class="tex">1</span></span> and every other vector the coefficient <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">1 \cdot \mathbf{0} + 0\,\mathbf{v}_2 + 0\,\mathbf{v}_3 = \mathbf{0}</div></div>
+<p>The coefficients are not all zero, and the combination is zero. A basis must be independent, so it cannot contain the zero vector.</p>
+<p><strong>(d)</strong> <em>True.</em> Put the three vectors into the columns of a <span class="nb"><span class="tex">3 \times 3</span></span> matrix <span class="nb"><span class="tex">A</span>.</span> They span <span class="nb"><span class="tex">\mathbb{R}^3</span>,</span> so the column space of <span class="nb"><span class="tex">A</span></span> has dimension <span class="nb"><span class="tex">3</span>,</span> and the rank of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">3</span>.</span> Three pivots in three columns leave no free column, so <span class="nb"><span class="tex">A\mathbf{c} = \mathbf{0}</span></span> only when <span class="nb"><span class="tex">\mathbf{c} = \mathbf{0}</span>.</span> The vectors are independent, and independent vectors that span are a basis.</p>
+<p>In <span class="nb"><span class="tex">\mathbb{R}^n</span>,</span> any <span class="nb"><span class="tex">n</span></span> vectors that span are independent, and any <span class="nb"><span class="tex">n</span></span> independent vectors span. With exactly <span class="nb"><span class="tex">n</span></span> vectors, each property brings the other with it.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p><em>(A space of matrices.)</em> Show that the symmetric <span class="nb"><span class="tex">2 \times 2</span></span> matrices form a subspace of the vector space of all <span class="nb"><span class="tex">2 \times 2</span></span> matrices. Find a basis for it. What is its dimension?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>A symmetric <span class="nb"><span class="tex">2 \times 2</span></span> matrix has equal entries off the diagonal:</p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}</div></div>
+<p><strong>It is a subspace.</strong> A matrix <span class="nb"><span class="tex">S</span></span> is symmetric when <span class="nb"><span class="tex">S^T = S</span>.</span> Check the three requirements with that test.</p>
+<p><em>The zero matrix</em> is symmetric.</p>
+<p><em>Sums.</em> If <span class="nb"><span class="tex">S</span></span> and <span class="nb"><span class="tex">T</span></span> are symmetric, then</p>
+<div class="eq"><div class="tex display">(S + T)^T = S^T + T^T = S + T</div></div>
+<p>so <span class="nb"><span class="tex">S + T</span></span> is symmetric.</p>
+<p><em>Multiples.</em> If <span class="nb"><span class="tex">S</span></span> is symmetric and <span class="nb"><span class="tex">k</span></span> is a number, then</p>
+<div class="eq"><div class="tex display">(kS)^T = k\,S^T = kS</div></div>
+<p>so <span class="nb"><span class="tex">kS</span></span> is symmetric.</p>
+<p><strong>A basis.</strong> Split the general symmetric matrix according to its three free entries:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix} &amp;= a\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} + b\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \\[6pt]
+&amp;\quad + c\begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The three matrices on the right span the symmetric matrices. They are independent, because the combination is the zero matrix only when <span class="nb"><span class="tex">a = b = c = 0</span>.</span> So they are a basis:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}, \quad \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}, \quad \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>The dimension</strong> is <span class="nb"><span class="tex">3</span>.</span></p>
+<p>The space of all <span class="nb"><span class="tex">2 \times 2</span></span> matrices has dimension <span class="nb"><span class="tex">4</span>,</span> one for each entry. Symmetry imposes one condition, that the two entries off the diagonal agree, and that removes one dimension.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
+  <div class="prob-body"><p><em>(A space of polynomials.)</em> Show that <span class="nb"><span class="tex">1 + t</span>,</span> <span class="nb"><span class="tex">t + t^2</span></span> and <span class="nb"><span class="tex">1 + t^2</span></span> form a basis for the polynomials of degree at most two. Then write <span class="nb"><span class="tex">p(t) = 3 + 4t + 5t^2</span></span> as a combination of them.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Turn the polynomials into vectors.</strong> A polynomial <span class="nb"><span class="tex">a_0 + a_1 t + a_2 t^2</span></span> is determined by its three coefficients, so the polynomials of degree at most two form a space of dimension <span class="nb"><span class="tex">3</span>,</span> with the basis <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">t</span>,</span> <span class="nb"><span class="tex">t^2</span>.</span> Listing the coefficients in that order, the three given polynomials become</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+1 + t \;&amp;\longleftrightarrow\; (1, 1, 0) \\
+t + t^2 \;&amp;\longleftrightarrow\; (0, 1, 1) \\
+1 + t^2 \;&amp;\longleftrightarrow\; (1, 0, 1)
+\end{aligned}</div></div>
+<p><strong>They are a basis.</strong> Three vectors in a space of dimension <span class="nb"><span class="tex">3</span></span> are a basis as soon as they are independent. Put them into the columns of a matrix and eliminate. Subtract row 1 from row 2, then subtract the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix} &amp;\longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 1 &amp; 1 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>There are three pivots, <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">2</span>.</span> So the three polynomials are independent, and they are a basis.</p>
+<p><strong>Write <span class="nb"><span class="tex">p</span></span> in this basis.</strong> We need numbers <span class="nb"><span class="tex">a</span>,</span> <span class="nb"><span class="tex">b</span>,</span> <span class="nb"><span class="tex">c</span></span> with</p>
+<div class="eq"><div class="tex display">a(1 + t) + b(t + t^2) + c(1 + t^2) = p(t)</div></div>
+<p>Collect the powers of <span class="nb"><span class="tex">t</span></span> on the left side:</p>
+<div class="eq"><div class="tex display">(a + c) + (a + b)\,t + (b + c)\,t^2</div></div>
+<p>Matching these coefficients with those of <span class="nb"><span class="tex">p(t) = 3 + 4t + 5t^2</span></span> gives three equations:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+a + c &amp;= 3 \\
+a + b &amp;= 4 \\
+b + c &amp;= 5
+\end{aligned}</div></div>
+<p><strong>Solve.</strong> Add all three equations. Each unknown appears twice, so <span class="nb"><span class="tex">2(a + b + c) = 12</span>,</span> and</p>
+<div class="eq"><div class="tex display">a + b + c = 6</div></div>
+<p>Subtract each of the three equations from this one in turn:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+b &amp;= 6 - 3 = 3 \\
+c &amp;= 6 - 4 = 2 \\
+a &amp;= 6 - 5 = 1
+\end{aligned}</div></div>
+<p><strong>Answer.</strong></p>
+<div class="eq"><div class="tex display">p(t) = (1 + t) + 3(t + t^2) + 2(1 + t^2)</div></div>
+<p><em>Check.</em> Expand the right side:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;1 + t + 3t + 3t^2 + 2 + 2t^2 \\
+&amp;\qquad= 3 + 4t + 5t^2
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Strang’s Four Fundamental Subspaces</h3>
+  <p class="exmeta"><a href="#s2-2">§2.2</a> · Exercises 11–20</p>
+</div>
+
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
   <div class="prob-body"><p>For</p>
 <div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 &amp; 2 &amp; 2 \\ 2 &amp; 4 &amp; 6 &amp; 8 \\ 3 &amp; 6 &amp; 8 &amp; 10 \end{bmatrix}</div></div>
 <p>find the rank <span class="nb"><span class="tex">r</span></span> and bases for <span class="nb"><span class="tex">\text{Col}(A)</span>,</span> <span class="nb"><span class="tex">\text{Null}(A)</span>,</span> <span class="nb"><span class="tex">\text{Row}(A)</span>,</span> and <span class="nb"><span class="tex">\text{Null}(A^T)</span>.</span></p>
@@ -424,21 +750,284 @@ x_2 = 0,\ x_4 = 1: &amp;\qquad \mathbf{s}_2 = \begin{bmatrix} 2 \\ 0 \\ -2 \\ 1 
   </details>
 </div>
 
-<div class="prob" id="ex2">
-  <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>Verify the Rank-Nullity Theorem for <span class="nb"><span class="tex">A</span>.</span></p>
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p>Verify the Rank-Nullity Theorem for the matrix <span class="nb"><span class="tex">A</span></span> of Exercise 11.</p>
 </div>
   <details><summary>Show solution</summary>
     <div class="sol"><p>The Rank-Nullity Theorem says that for a matrix with <span class="nb"><span class="tex">n</span></span> columns,</p>
 <div class="eq"><div class="tex display">\text{rank}(A) + \text{nullity}(A) = n</div></div>
-<p><em>The rank.</em> From Exercise 1, <span class="nb"><span class="tex">A</span></span> has two pivots, so <span class="nb"><span class="tex">\text{rank}(A) = 2</span>.</span></p>
-<p><em>The nullity.</em> This is the dimension of the null space. Exercise 1 found a basis of two special solutions, one for each free column, so <span class="nb"><span class="tex">\text{nullity}(A) = 2</span>.</span></p>
+<p><em>The rank.</em> From Exercise 11, <span class="nb"><span class="tex">A</span></span> has two pivots, so <span class="nb"><span class="tex">\text{rank}(A) = 2</span>.</span></p>
+<p><em>The nullity.</em> This is the dimension of the null space. Exercise 11 found a basis of two special solutions, one for each free column, so <span class="nb"><span class="tex">\text{nullity}(A) = 2</span>.</span></p>
 <p><em>The number of columns.</em> <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">3 \times 4</span>,</span> so <span class="nb"><span class="tex">n = 4</span>.</span></p>
 <p><em>Verify.</em></p>
 <div class="eq"><div class="tex display">2 + 2 = 4</div></div>
 <p>The theorem holds. In terms of columns, it says that each of the four columns is either a pivot column or a free column: two of each.</p>
 <p>The same count works for the rows. The left null space has dimension <span class="nb"><span class="tex">1</span>,</span> and</p>
 <div class="eq"><div class="tex display">\text{rank}(A) + \dim \text{Null}(A^T) = 2 + 1 = 3 = m</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
+  <div class="prob-body"><p>Find the special solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>,</span> and describe the null space, for</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 3 &amp; 1 &amp; 4 \\ 2 &amp; 6 &amp; 3 &amp; 9 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: reduce <span class="nb"><span class="tex">A</span>.</span></strong> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2. Then subtract the new row 2 from row 1, which clears the entry above the second pivot:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;\longrightarrow \begin{bmatrix} 1 &amp; 3 &amp; 1 &amp; 4 \\ 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 1 &amp; 3 &amp; 0 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 1 \end{bmatrix} = R
+\end{aligned}</div></div>
+<p><strong>Step 2: pivot variables and free variables.</strong> The pivots are in columns 1 and 3, so <span class="nb"><span class="tex">x_1</span></span> and <span class="nb"><span class="tex">x_3</span></span> are the pivot variables. Columns 2 and 4 have no pivot, so <span class="nb"><span class="tex">x_2</span></span> and <span class="nb"><span class="tex">x_4</span></span> are free.</p>
+<p>The equations <span class="nb"><span class="tex">R\mathbf{x} = \mathbf{0}</span></span> give the pivot variables in terms of the free ones:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= -3x_2 - 3x_4 \\
+x_3 &amp;= -x_4
+\end{aligned}</div></div>
+<p><strong>Step 3: the special solutions.</strong> Set one free variable to <span class="nb"><span class="tex">1</span></span> and the other to <span class="nb"><span class="tex">0</span>,</span> each in turn.</p>
+<p>With <span class="nb"><span class="tex">x_2 = 1</span></span> and <span class="nb"><span class="tex">x_4 = 0</span>,</span> the equations give <span class="nb"><span class="tex">x_1 = -3</span></span> and <span class="nb"><span class="tex">x_3 = 0</span>.</span></p>
+<p>With <span class="nb"><span class="tex">x_2 = 0</span></span> and <span class="nb"><span class="tex">x_4 = 1</span>,</span> they give <span class="nb"><span class="tex">x_1 = -3</span></span> and <span class="nb"><span class="tex">x_3 = -1</span>.</span></p>
+<div class="eq"><div class="tex display">\mathbf{s}_1 = \begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \qquad \mathbf{s}_2 = \begin{bmatrix} -3 \\ 0 \\ -1 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 4: the null space.</strong> Every solution of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> is a combination of the special solutions, with the free variables as the coefficients:</p>
+<div class="eq"><div class="tex display">\mathbf{x} = x_2\,\mathbf{s}_1 + x_4\,\mathbf{s}_2</div></div>
+<p>So <span class="nb"><span class="tex">\text{Null}(A)</span></span> is a plane through the origin inside <span class="nb"><span class="tex">\mathbb{R}^4</span>.</span> Its dimension is <span class="nb"><span class="tex">n - r = 4 - 2 = 2</span>,</span> one for each free column.</p>
+<p><em>Check.</em> Multiply <span class="nb"><span class="tex">A</span></span> by each special solution:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A\mathbf{s}_1 &amp;= \begin{bmatrix} -3 + 3 \\ -6 + 6 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \\[6pt]
+A\mathbf{s}_2 &amp;= \begin{bmatrix} -3 - 1 + 4 \\ -6 - 3 + 9 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
+  <div class="prob-body"><p>For the matrix <span class="nb"><span class="tex">A</span></span> of Exercise 13, find the complete solution of</p>
+<div class="eq"><div class="tex display">A\mathbf{x} = \begin{bmatrix} 5 \\ 12 \end{bmatrix}</div></div>
+<p>in the form <span class="nb"><span class="tex">\mathbf{x} = \mathbf{x}_p + \mathbf{x}_n</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: reduce the augmented matrix.</strong> Carry the right-hand side along through the same two row operations as in Exercise 13. The augmented matrix is</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 1 &amp; 4 &amp; 5 \\ 2 &amp; 6 &amp; 3 &amp; 9 &amp; 12 \end{array}\right]</div></div>
+<p>Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 1 &amp; 4 &amp; 5 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 2 \end{array}\right]</div></div>
+<p>Subtract the new row 2 from row 1:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{cccc|c} 1 &amp; 3 &amp; 0 &amp; 3 &amp; 3 \\ 0 &amp; 0 &amp; 1 &amp; 1 &amp; 2 \end{array}\right]</div></div>
+<p><strong>Step 2: a particular solution.</strong> Set both free variables to zero, <span class="nb"><span class="tex">x_2 = x_4 = 0</span>.</span> The two rows then read <span class="nb"><span class="tex">x_1 = 3</span></span> and <span class="nb"><span class="tex">x_3 = 2</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{x}_p = \begin{bmatrix} 3 \\ 0 \\ 2 \\ 0 \end{bmatrix}</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">A\mathbf{x}_p = \begin{bmatrix} 3 + 2 \\ 6 + 6 \end{bmatrix} = \begin{bmatrix} 5 \\ 12 \end{bmatrix}</div></div>
+<p><strong>Step 3: add the null space.</strong> If <span class="nb"><span class="tex">\mathbf{x}_n</span></span> is any vector of the null space, then</p>
+<div class="eq"><div class="tex display">A(\mathbf{x}_p + \mathbf{x}_n) = \mathbf{b} + \mathbf{0} = \mathbf{b}</div></div>
+<p>so <span class="nb"><span class="tex">\mathbf{x}_p + \mathbf{x}_n</span></span> is a solution too, and every solution arises this way. Exercise 13 found the null space, so the complete solution is</p>
+<div class="eq"><div class="tex display">\mathbf{x} = \begin{bmatrix} 3 \\ 0 \\ 2 \\ 0 \end{bmatrix} + x_2\begin{bmatrix} -3 \\ 1 \\ 0 \\ 0 \end{bmatrix} + x_4\begin{bmatrix} -3 \\ 0 \\ -1 \\ 1 \end{bmatrix}</div></div>
+<p>The first vector is one particular solution, and the other two terms sweep out the null space. Geometrically, the solutions form a plane in <span class="nb"><span class="tex">\mathbb{R}^4</span></span> that does not pass through the origin: it is the null space, shifted by <span class="nb"><span class="tex">\mathbf{x}_p</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 1 &amp; 2 &amp; 3 \\ 2 &amp; 3 &amp; 5 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Find the condition on <span class="nb"><span class="tex">\mathbf{b} = (b_1, b_2, b_3)</span></span> under which <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> can be solved.</p>
+</li>
+<li>
+<p>(b) Use the condition to write down a basis for the left null space <span class="nb"><span class="tex">\text{Null}(A^T)</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Eliminate with a general right-hand side.</em> Carry <span class="nb"><span class="tex">b_1</span>,</span> <span class="nb"><span class="tex">b_2</span>,</span> <span class="nb"><span class="tex">b_3</span></span> along in the augmented matrix:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; b_1 \\ 1 &amp; 2 &amp; 3 &amp; b_2 \\ 2 &amp; 3 &amp; 5 &amp; b_3 \end{array}\right]</div></div>
+<p>Subtract row 1 from row 2, and <span class="nb"><span class="tex">2</span></span> times row 1 from row 3:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; b_1 \\ 0 &amp; 1 &amp; 1 &amp; b_2 - b_1 \\ 0 &amp; 1 &amp; 1 &amp; b_3 - 2b_1 \end{array}\right]</div></div>
+<p>Subtract the new row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\left[\begin{array}{ccc|c} 1 &amp; 1 &amp; 2 &amp; b_1 \\ 0 &amp; 1 &amp; 1 &amp; b_2 - b_1 \\ 0 &amp; 0 &amp; 0 &amp; b_3 - b_2 - b_1 \end{array}\right]</div></div>
+<p><em>Read the last row.</em> It says <span class="nb"><span class="tex">0 = b_3 - b_2 - b_1</span>.</span> The system can be solved exactly when that is true:</p>
+<div class="eq"><div class="tex display">b_3 = b_1 + b_2</div></div>
+<p>This makes sense. Row 3 of <span class="nb"><span class="tex">A</span></span> is the sum of rows 1 and 2, so the third equation can hold only if its right-hand side is the sum of the other two.</p>
+<p>The condition describes the column space of <span class="nb"><span class="tex">A</span>:</span> it is the plane <span class="nb"><span class="tex">b_3 = b_1 + b_2</span></span> in <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></p>
+<p><strong>(b)</strong> <em>From the condition to the left null space.</em> The elimination shows which combination of the rows of <span class="nb"><span class="tex">A</span></span> is the zero row:</p>
+<div class="eq"><div class="tex display">\text{row } 3 - \text{row } 2 - \text{row } 1 = \mathbf{0}</div></div>
+<p>The coefficients of that combination, listed in the order of the rows, form a vector <span class="nb"><span class="tex">\mathbf{y}</span></span> with <span class="nb"><span class="tex">\mathbf{y}^T A = \mathbf{0}^T</span>,</span> which is the same as <span class="nb"><span class="tex">A^T\mathbf{y} = \mathbf{0}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{y} = \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}</div></div>
+<p><em>It is a basis.</em> The matrix has two pivots, so <span class="nb"><span class="tex">r = 2</span>,</span> and the left null space has dimension <span class="nb"><span class="tex">m - r = 3 - 2 = 1</span>.</span> One nonzero vector of it is a basis.</p>
+<p><em>Check.</em> Take minus row 1, minus row 2, plus row 3, one column at a time:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+-1 - 1 + 2 &amp;= 0 \\
+-1 - 2 + 3 &amp;= 0 \\
+-2 - 3 + 5 &amp;= 0
+\end{aligned}</div></div>
+<p>The condition of part (a) is this same vector at work: <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> can be solved exactly when <span class="nb"><span class="tex">\mathbf{y}^T\mathbf{b} = -b_1 - b_2 + b_3</span></span> is zero.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p>A matrix <span class="nb"><span class="tex">A</span></span> has <span class="nb"><span class="tex">m</span></span> rows, <span class="nb"><span class="tex">n</span></span> columns and rank <span class="nb"><span class="tex">r</span>.</span> In each case, say how many solutions <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> can have, and give the dimension of the null space.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">m = 3</span>,</span> <span class="nb"><span class="tex">n = 3</span>,</span> <span class="nb"><span class="tex">r = 3</span></span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">m = 3</span>,</span> <span class="nb"><span class="tex">n = 5</span>,</span> <span class="nb"><span class="tex">r = 3</span></span></p>
+</li>
+<li>
+<p>(c) <span class="nb"><span class="tex">m = 5</span>,</span> <span class="nb"><span class="tex">n = 3</span>,</span> <span class="nb"><span class="tex">r = 3</span></span></p>
+</li>
+<li>
+<p>(d) <span class="nb"><span class="tex">m = 4</span>,</span> <span class="nb"><span class="tex">n = 4</span>,</span> <span class="nb"><span class="tex">r = 2</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Two facts settle every case.</p>
+<p><em>Uniqueness</em> is decided by the null space, whose dimension is <span class="nb"><span class="tex">n - r</span>.</span> A solution is the only one exactly when <span class="nb"><span class="tex">n - r = 0</span>.</span></p>
+<p><em>Existence</em> is decided by the column space, which has dimension <span class="nb"><span class="tex">r</span></span> inside <span class="nb"><span class="tex">\mathbb{R}^m</span>.</span> Every right-hand side <span class="nb"><span class="tex">\mathbf{b}</span></span> can be reached exactly when <span class="nb"><span class="tex">r = m</span>.</span></p>
+<p><strong>(a)</strong> Here <span class="nb"><span class="tex">r = m = n = 3</span>.</span> <em>Exactly one solution for every <span class="nb"><span class="tex">\mathbf{b}</span>.</span></em> The null space has dimension <span class="nb"><span class="tex">3 - 3 = 0</span>.</span> The matrix is square with a full set of pivots, so it is invertible.</p>
+<p><strong>(b)</strong> Here <span class="nb"><span class="tex">r = m = 3</span></span> and <span class="nb"><span class="tex">n = 5</span>.</span> <em>Infinitely many solutions for every <span class="nb"><span class="tex">\mathbf{b}</span>.</span></em> Every row has a pivot, so every <span class="nb"><span class="tex">\mathbf{b}</span></span> can be reached. The null space has dimension <span class="nb"><span class="tex">5 - 3 = 2</span>,</span> so each solution comes with a whole plane of others.</p>
+<p><strong>(c)</strong> Here <span class="nb"><span class="tex">r = n = 3</span></span> and <span class="nb"><span class="tex">m = 5</span>.</span> <em>No solution, or exactly one.</em> The null space has dimension <span class="nb"><span class="tex">3 - 3 = 0</span>,</span> so a solution is the only one whenever there is one. But the column space is only a three-dimensional subspace of <span class="nb"><span class="tex">\mathbb{R}^5</span>,</span> so most right-hand sides cannot be reached.</p>
+<p><strong>(d)</strong> Here <span class="nb"><span class="tex">r = 2</span></span> and <span class="nb"><span class="tex">m = n = 4</span>.</span> <em>No solution, or infinitely many.</em> The column space has dimension <span class="nb"><span class="tex">2</span></span> inside <span class="nb"><span class="tex">\mathbb{R}^4</span>,</span> so some right-hand sides cannot be reached. The null space has dimension <span class="nb"><span class="tex">4 - 2 = 2</span>,</span> so a solution never comes alone.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
+  <div class="prob-body"><p><em>(Build a matrix.)</em> Construct a <span class="nb"><span class="tex">3 \times 3</span></span> matrix whose column space contains <span class="nb"><span class="tex">(1, 1, 0)</span></span> and <span class="nb"><span class="tex">(0, 1, 1)</span></span> and whose null space contains <span class="nb"><span class="tex">(1, 1, 1)</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Plan.</strong> Use the two given vectors as the first two columns. Then the column space certainly contains them. Choose the third column so that <span class="nb"><span class="tex">(1, 1, 1)</span></span> is in the null space.</p>
+<p><strong>The condition on the null space.</strong> Multiplying a matrix by <span class="nb"><span class="tex">(1, 1, 1)</span></span> adds up its columns. So if the columns of <span class="nb"><span class="tex">A</span></span> are <span class="nb"><span class="tex">\mathbf{a}_1</span>,</span> <span class="nb"><span class="tex">\mathbf{a}_2</span>,</span> <span class="nb"><span class="tex">\mathbf{a}_3</span>,</span> the vector <span class="nb"><span class="tex">(1, 1, 1)</span></span> is in the null space exactly when</p>
+<div class="eq"><div class="tex display">\mathbf{a}_1 + \mathbf{a}_2 + \mathbf{a}_3 = \mathbf{0}</div></div>
+<p><strong>Solve for the third column.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{a}_3 &amp;= -\mathbf{a}_1 - \mathbf{a}_2 \\[4pt]
+&amp;= -\begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} - \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -1 \\ -2 \\ -1 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>The matrix.</strong></p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 1 &amp; 1 &amp; -2 \\ 0 &amp; 1 &amp; -1 \end{bmatrix}</div></div>
+<p><em>Check the column space.</em> The vectors <span class="nb"><span class="tex">(1, 1, 0)</span></span> and <span class="nb"><span class="tex">(0, 1, 1)</span></span> are columns 1 and 2 of <span class="nb"><span class="tex">A</span>,</span> so they are in <span class="nb"><span class="tex">\text{Col}(A)</span>.</span></p>
+<p><em>Check the null space.</em> Add across each row:</p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 + 0 - 1 \\ 1 + 1 - 2 \\ 0 + 1 - 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}</div></div>
+<p><strong>Other answers.</strong> The matrix is not the only one. For example, doubling the first column and taking <span class="nb"><span class="tex">\mathbf{a}_3 = -2\mathbf{a}_1 - \mathbf{a}_2</span></span> gives another matrix with both properties.</p>
+<p>What cannot change is the rank. The column space contains two independent vectors, so <span class="nb"><span class="tex">r \ge 2</span>.</span> The null space contains a nonzero vector, so <span class="nb"><span class="tex">r \le 2</span>.</span> Every answer has rank exactly <span class="nb"><span class="tex">2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p>Can the column space of a square matrix be equal to its null space?</p>
+<ul class="parts">
+<li>
+<p>(a) Explain why this is impossible for a <span class="nb"><span class="tex">3 \times 3</span></span> matrix.</p>
+</li>
+<li>
+<p>(b) Find a <span class="nb"><span class="tex">4 \times 4</span></span> matrix for which it happens.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Count dimensions.</em> For a <span class="nb"><span class="tex">3 \times 3</span></span> matrix of rank <span class="nb"><span class="tex">r</span>,</span></p>
+<div class="eq"><div class="tex display">\dim \text{Col}(A) = r, \qquad \dim \text{Null}(A) = 3 - r</div></div>
+<p>If the two subspaces were equal, they would have the same dimension:</p>
+<div class="eq"><div class="tex display">r = 3 - r \qquad\Longrightarrow\qquad r = \tfrac{3}{2}</div></div>
+<p>A rank is a whole number, so this cannot happen. The same count rules out every square matrix of odd size.</p>
+<p><strong>(b)</strong> <em>What is needed.</em> For a <span class="nb"><span class="tex">4 \times 4</span></span> matrix the same count gives <span class="nb"><span class="tex">r = 4 - r</span>,</span> so <span class="nb"><span class="tex">r = 2</span>.</span> The column space and the null space must both be planes in <span class="nb"><span class="tex">\mathbb{R}^4</span>,</span> and they must be the same plane.</p>
+<p><em>An example.</em> Let the first two columns be zero, and let columns 3 and 4 be the first two standard basis vectors:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<p><em>Its column space.</em> The columns are <span class="nb"><span class="tex">\mathbf{0}</span>,</span> <span class="nb"><span class="tex">\mathbf{0}</span>,</span> <span class="nb"><span class="tex">\mathbf{e}_1</span>,</span> <span class="nb"><span class="tex">\mathbf{e}_2</span>.</span> So the column space is spanned by <span class="nb"><span class="tex">\mathbf{e}_1 = (1, 0, 0, 0)</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2 = (0, 1, 0, 0)</span>.</span></p>
+<p><em>Its null space.</em> The equations <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> are</p>
+<div class="eq"><div class="tex display">x_3 = 0, \qquad x_4 = 0</div></div>
+<p>with <span class="nb"><span class="tex">x_1</span></span> and <span class="nb"><span class="tex">x_2</span></span> free. So the null space consists of the vectors <span class="nb"><span class="tex">(x_1, x_2, 0, 0)</span>,</span> and that is the span of <span class="nb"><span class="tex">\mathbf{e}_1</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2</span></span> again.</p>
+<p>The two subspaces are equal.</p>
+<p><em>Why it works.</em> Every column of this matrix lies in its null space, and that says exactly that <span class="nb"><span class="tex">A</span></span> times <span class="nb"><span class="tex">A</span></span> is the zero matrix:</p>
+<div class="eq"><div class="tex display">A^2 = 0</div></div>
+<p>A <span class="nb"><span class="tex">4 \times 4</span></span> matrix of rank <span class="nb"><span class="tex">2</span></span> with <span class="nb"><span class="tex">A^2 = 0</span></span> always has its column space equal to its null space: the column space sits inside the null space, and both have dimension <span class="nb"><span class="tex">2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p><em>(Balancing a chemical equation.)</em> When methane burns, it combines with oxygen to form carbon dioxide and water:</p>
+<div class="eq"><div class="tex display">x_1\,\text{CH}_4 + x_2\,\text{O}_2 \;\longrightarrow\; x_3\,\text{CO}_2 + x_4\,\text{H}_2\text{O}</div></div>
+<p>Write the conservation of carbon, hydrogen and oxygen atoms as a system <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>,</span> and find the smallest whole numbers that balance the equation.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: one equation for each element.</strong> Count the atoms of each element on the two sides of the reaction.</p>
+<p><em>Carbon.</em> There is one atom in each <span class="nb"><span class="tex">\text{CH}_4</span></span> and one in each <span class="nb"><span class="tex">\text{CO}_2</span>.</span></p>
+<p><em>Hydrogen.</em> There are four atoms in each <span class="nb"><span class="tex">\text{CH}_4</span></span> and two in each <span class="nb"><span class="tex">\text{H}_2\text{O}</span>.</span></p>
+<p><em>Oxygen.</em> There are two atoms in each <span class="nb"><span class="tex">\text{O}_2</span>.</span> On the other side there are two in each <span class="nb"><span class="tex">\text{CO}_2</span></span> and one in each <span class="nb"><span class="tex">\text{H}_2\text{O}</span>.</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= x_3 \\
+4x_1 &amp;= 2x_4 \\
+2x_2 &amp;= 2x_3 + x_4
+\end{aligned}</div></div>
+<p><strong>Step 2: write the equations as <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>.</span></strong> Move every term to the left side:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 0 &amp; -1 &amp; 0 \\ 4 &amp; 0 &amp; 0 &amp; -2 \\ 0 &amp; 2 &amp; -2 &amp; -1 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}</div></div>
+<p>Balancing the reaction means finding a vector in the null space of <span class="nb"><span class="tex">A</span></span> whose entries are positive whole numbers.</p>
+<p><strong>Step 3: solve.</strong> There are three equations and four unknowns, so at least one variable is free. Take <span class="nb"><span class="tex">x_4</span></span> as the free variable. The second equation gives <span class="nb"><span class="tex">x_1</span>,</span> the first then gives <span class="nb"><span class="tex">x_3</span>,</span> and the third gives <span class="nb"><span class="tex">x_2</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= \tfrac{1}{2}x_4 \\[2pt]
+x_3 &amp;= x_1 = \tfrac{1}{2}x_4 \\[2pt]
+x_2 &amp;= x_3 + \tfrac{1}{2}x_4 = x_4
+\end{aligned}</div></div>
+<p>So the null space is a line:</p>
+<div class="eq"><div class="tex display">\mathbf{x} = x_4\begin{bmatrix} 1/2 \\ 1 \\ 1/2 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 4: choose the smallest whole numbers.</strong> Take <span class="nb"><span class="tex">x_4 = 2</span>,</span> which clears the fractions:</p>
+<div class="eq"><div class="tex display">\mathbf{x} = (1, 2, 1, 2)</div></div>
+<p>The balanced equation is</p>
+<div class="eq"><div class="tex display">\text{CH}_4 + 2\,\text{O}_2 \;\longrightarrow\; \text{CO}_2 + 2\,\text{H}_2\text{O}</div></div>
+<p><em>Check.</em> Carbon: <span class="nb"><span class="tex">1</span></span> atom on each side. Hydrogen: <span class="nb"><span class="tex">4</span></span> atoms on each side. Oxygen: <span class="nb"><span class="tex">2 \cdot 2 = 4</span></span> atoms on the left, and <span class="nb"><span class="tex">2 + 2 = 4</span></span> on the right.</p>
+<p>The null space is one-dimensional. That is why a reaction like this one balances in essentially one way: every solution is a multiple of this one.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p>The matrix <span class="nb"><span class="tex">A</span></span> below has the reduced row echelon form <span class="nb"><span class="tex">R</span>:</span></p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 6 \end{bmatrix}
+\qquad\text{and}\qquad
+R = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Show that <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">R</span></span> have the same row space and the same null space.</p>
+</li>
+<li>
+<p>(b) Show that <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">R</span></span> have different column spaces.</p>
+</li>
+<li>
+<p>(c) What do the two column spaces still have in common?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The row spaces.</em> The rows of <span class="nb"><span class="tex">A</span></span> are <span class="nb"><span class="tex">(1, 2)</span></span> and <span class="nb"><span class="tex">(3, 6) = 3\,(1, 2)</span>,</span> so the row space of <span class="nb"><span class="tex">A</span></span> is the line through <span class="nb"><span class="tex">(1, 2)</span>.</span> The rows of <span class="nb"><span class="tex">R</span></span> are <span class="nb"><span class="tex">(1, 2)</span></span> and <span class="nb"><span class="tex">(0, 0)</span>,</span> and they span the same line.</p>
+<p><em>The null spaces.</em> Both <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> and <span class="nb"><span class="tex">R\mathbf{x} = \mathbf{0}</span></span> come down to the single equation</p>
+<div class="eq"><div class="tex display">x_1 + 2x_2 = 0</div></div>
+<p>The second equation of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span></span> is three times the first, and the second equation of <span class="nb"><span class="tex">R\mathbf{x} = \mathbf{0}</span></span> is <span class="nb"><span class="tex">0 = 0</span>.</span> So both null spaces are the line through <span class="nb"><span class="tex">(-2, 1)</span>.</span></p>
+<p>This is no accident. A row operation replaces a row by a combination of rows, and it can be undone by another row operation. So row operations never change the row space, and they never change the solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>.</span></p>
+<p><strong>(b)</strong> <em>The column spaces.</em> The columns of <span class="nb"><span class="tex">A</span></span> are <span class="nb"><span class="tex">(1, 3)</span></span> and <span class="nb"><span class="tex">(2, 6) = 2\,(1, 3)</span>,</span> so <span class="nb"><span class="tex">\text{Col}(A)</span></span> is the line through <span class="nb"><span class="tex">(1, 3)</span>.</span> The columns of <span class="nb"><span class="tex">R</span></span> are <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(2, 0)</span>,</span> so <span class="nb"><span class="tex">\text{Col}(R)</span></span> is the line through <span class="nb"><span class="tex">(1, 0)</span>,</span> the horizontal axis.</p>
+<p>These are different lines. The vector <span class="nb"><span class="tex">(1, 3)</span></span> is in <span class="nb"><span class="tex">\text{Col}(A)</span></span> but not in <span class="nb"><span class="tex">\text{Col}(R)</span>,</span> since its second component is not zero.</p>
+<p><strong>(c)</strong> <em>What survives.</em> Two things carry over from <span class="nb"><span class="tex">A</span></span> to <span class="nb"><span class="tex">R</span>.</span></p>
+<p><em>The dimension.</em> Both column spaces are lines. Their dimension is <span class="nb"><span class="tex">1</span>,</span> the rank.</p>
+<p><em>The relations between the columns.</em> In both matrices, column 2 is twice column 1:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\begin{bmatrix} 2 \\ 6 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 3 \end{bmatrix} \quad\text{in } A \\[6pt]
+\begin{bmatrix} 2 \\ 0 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 0 \end{bmatrix} \quad\text{in } R
+\end{gathered}</div></div>
+<p>A relation between the columns is a vector of the null space, here <span class="nb"><span class="tex">(-2, 1)</span>,</span> and the null space did not change. In particular, the pivot columns stand in the same positions in <span class="nb"><span class="tex">A</span></span> and in <span class="nb"><span class="tex">R</span>.</span></p>
+<p>That is why a basis for <span class="nb"><span class="tex">\text{Col}(A)</span></span> is taken from the columns of <span class="nb"><span class="tex">A</span></span> itself, in the positions where <span class="nb"><span class="tex">R</span></span> has its pivots, and not from the columns of <span class="nb"><span class="tex">R</span>.</span></p>
 </div>
   </details>
 </div>
