@@ -321,10 +321,236 @@ plt.tight_layout(); plt.show()</code></pre>
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution; every solution is worked in full.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>The Spectral Theorem for Real Symmetric Matrices</h3>
+  <p class="exmeta"><a href="#s6-1">§6.1</a> · Exercises 1–6</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
+  <div class="prob-body"><p>Find an orthogonal matrix <span class="nb"><span class="tex">Q</span></span> and a diagonal matrix <span class="nb"><span class="tex">\Lambda</span></span> with <span class="nb"><span class="tex">A = Q\Lambda Q^T</span></span> for</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 4 &amp; 1 \\ 1 &amp; 4 \end{bmatrix}</div></div>
+<p>Check the answer by multiplying out.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the eigenvalues.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (4 - \lambda)^2 - 1 \\
+&amp;= \lambda^2 - 8\lambda + 15 \\
+&amp;= (\lambda - 5)(\lambda - 3)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\lambda_1 = 5</span></span> and <span class="nb"><span class="tex">\lambda_2 = 3</span>.</span> Both are real, as the Spectral Theorem promises.</p>
+<p><strong>Step 2: the eigenvectors.</strong> For <span class="nb"><span class="tex">\lambda_1 = 5</span>,</span></p>
+<div class="eq"><div class="tex display">A - 5I = \begin{bmatrix} -1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}</div></div>
+<p>gives <span class="nb"><span class="tex">v_1 = v_2</span>,</span> so an eigenvector is <span class="nb"><span class="tex">(1, 1)</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 3</span>,</span></p>
+<div class="eq"><div class="tex display">A - 3I = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}</div></div>
+<p>gives <span class="nb"><span class="tex">v_1 = -v_2</span>,</span> so an eigenvector is <span class="nb"><span class="tex">(1, -1)</span>.</span></p>
+<p>The two eigenvectors are perpendicular, as they must be for a symmetric matrix with different eigenvalues: <span class="nb"><span class="tex">(1)(1) + (1)(-1) = 0</span>.</span></p>
+<p><strong>Step 3: make them unit vectors.</strong> Each has length <span class="nb"><span class="tex">\sqrt{2}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad \mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><strong>Step 4: the matrices <span class="nb"><span class="tex">Q</span></span> and <span class="nb"><span class="tex">\Lambda</span>.</span></strong></p>
+<div class="eq"><div class="tex display">Q = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}, \qquad \Lambda = \begin{bmatrix} 5 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}</div></div>
+<p>The columns of <span class="nb"><span class="tex">Q</span></span> are orthonormal, so <span class="nb"><span class="tex">Q</span></span> is orthogonal and <span class="nb"><span class="tex">Q^{-1} = Q^T</span>.</span> No inverse has to be computed.</p>
+<p><strong>Step 5: check.</strong> The product <span class="nb"><span class="tex">Q\Lambda</span></span> multiplies the columns of <span class="nb"><span class="tex">Q</span></span> by <span class="nb"><span class="tex">5</span></span> and by <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">Q\Lambda = \frac{1}{\sqrt{2}}\begin{bmatrix} 5 &amp; 3 \\ 5 &amp; -3 \end{bmatrix}</div></div>
+<p>Multiply by <span class="nb"><span class="tex">Q^T</span>.</span> The two factors <span class="nb"><span class="tex">\tfrac{1}{\sqrt{2}}</span></span> combine to <span class="nb"><span class="tex">\tfrac{1}{2}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+Q\Lambda Q^T &amp;= \frac{1}{2}\begin{bmatrix} 5 &amp; 3 \\ 5 &amp; -3 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{2}\begin{bmatrix} 8 &amp; 2 \\ 2 &amp; 8 \end{bmatrix} = \begin{bmatrix} 4 &amp; 1 \\ 1 &amp; 4 \end{bmatrix}
+\end{aligned}</div></div>
+<p>That is <span class="nb"><span class="tex">A</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex2">
+  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">A</span></span> be the matrix of Exercise 1, with its eigenvalues <span class="nb"><span class="tex">\lambda_1, \lambda_2</span></span> and orthonormal eigenvectors <span class="nb"><span class="tex">\mathbf{q}_1, \mathbf{q}_2</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Write <span class="nb"><span class="tex">A</span></span> as the sum of projections <span class="nb"><span class="tex">\lambda_1\mathbf{q}_1\mathbf{q}_1^T + \lambda_2\mathbf{q}_2\mathbf{q}_2^T</span>.</span></p>
+</li>
+<li>
+<p>(b) Use the same two projection matrices to write down <span class="nb"><span class="tex">A^{-1}</span>,</span> and check it.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The two projections.</em> Exercise 1 found <span class="nb"><span class="tex">\mathbf{q}_1 = \tfrac{1}{\sqrt{2}}(1, 1)</span></span> and <span class="nb"><span class="tex">\mathbf{q}_2 = \tfrac{1}{\sqrt{2}}(1, -1)</span>.</span> A column times a row gives a matrix:</p>
+<div class="eq"><div class="tex display">\begin{gathered}
+\mathbf{q}_1\mathbf{q}_1^T = \frac{1}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} \\[8pt]
+\mathbf{q}_2\mathbf{q}_2^T = \frac{1}{2}\begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}
+\end{gathered}</div></div>
+<p>The first projects onto the line through <span class="nb"><span class="tex">(1, 1)</span>,</span> and the second onto the perpendicular line through <span class="nb"><span class="tex">(1, -1)</span>.</span></p>
+<p><em>The sum.</em> With <span class="nb"><span class="tex">\lambda_1 = 5</span></span> and <span class="nb"><span class="tex">\lambda_2 = 3</span>,</span></p>
+<div class="eq"><div class="tex display">A = \frac{5}{2}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} + \frac{3}{2}\begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}</div></div>
+<p><em>Check.</em> The diagonal entries are <span class="nb"><span class="tex">\tfrac{5}{2} + \tfrac{3}{2} = 4</span>,</span> and the other two are <span class="nb"><span class="tex">\tfrac{5}{2} - \tfrac{3}{2} = 1</span>.</span></p>
+<p>In words: <span class="nb"><span class="tex">A</span></span> splits a vector into its parts along the two perpendicular lines, multiplies the first part by <span class="nb"><span class="tex">5</span></span> and the second by <span class="nb"><span class="tex">3</span>,</span> and adds the results.</p>
+<p><strong>(b)</strong> <em>Invert each eigenvalue.</em> The inverse has to undo that: it divides the first part by <span class="nb"><span class="tex">5</span></span> and the second part by <span class="nb"><span class="tex">3</span>.</span> So it is the same sum with <span class="nb"><span class="tex">1/\lambda</span></span> in place of <span class="nb"><span class="tex">\lambda</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^{-1} &amp;= \frac{1}{5}\,\mathbf{q}_1\mathbf{q}_1^T + \frac{1}{3}\,\mathbf{q}_2\mathbf{q}_2^T \\[6pt]
+&amp;= \frac{1}{10}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} + \frac{1}{6}\begin{bmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>Add the two matrices. The diagonal entries are <span class="nb"><span class="tex">\tfrac{1}{10} + \tfrac{1}{6} = \tfrac{4}{15}</span>,</span> and the other two are <span class="nb"><span class="tex">\tfrac{1}{10} - \tfrac{1}{6} = -\tfrac{1}{15}</span>:</span></p>
+<div class="eq"><div class="tex display">A^{-1} = \frac{1}{15}\begin{bmatrix} 4 &amp; -1 \\ -1 &amp; 4 \end{bmatrix}</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+AA^{-1} &amp;= \frac{1}{15}\begin{bmatrix} 16 - 1 &amp; -4 + 4 \\ 4 - 4 &amp; -1 + 16 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The answer also agrees with the usual formula for the inverse of a <span class="nb"><span class="tex">2 \times 2</span></span> matrix: the determinant of <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">16 - 1 = 15</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>The symmetric matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{bmatrix}</div></div>
+<p>has the eigenvalues <span class="nb"><span class="tex">4</span>,</span> <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">1</span>.</span> Find an orthogonal matrix <span class="nb"><span class="tex">Q</span></span> whose columns are eigenvectors of <span class="nb"><span class="tex">A</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The eigenvector for <span class="nb"><span class="tex">\lambda = 4</span>.</span></strong> Each row of <span class="nb"><span class="tex">A</span></span> adds up to <span class="nb"><span class="tex">4</span>,</span> so <span class="nb"><span class="tex">A</span></span> sends <span class="nb"><span class="tex">(1, 1, 1)</span></span> to <span class="nb"><span class="tex">(4, 4, 4)</span>.</span> The eigenvector is <span class="nb"><span class="tex">(1, 1, 1)</span>,</span> of length <span class="nb"><span class="tex">\sqrt{3}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{q}_1 = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}</div></div>
+<p><strong>The eigenspace for <span class="nb"><span class="tex">\lambda = 1</span>.</span></strong> Every entry of <span class="nb"><span class="tex">A - I</span></span> is <span class="nb"><span class="tex">1</span>,</span> so its null space is the plane</p>
+<div class="eq"><div class="tex display">v_1 + v_2 + v_3 = 0</div></div>
+<p>Every nonzero vector of this plane is an eigenvector for <span class="nb"><span class="tex">\lambda = 1</span>.</span> The plane is perpendicular to <span class="nb"><span class="tex">(1, 1, 1)</span>,</span> so whatever we choose from it is perpendicular to <span class="nb"><span class="tex">\mathbf{q}_1</span></span> already.</p>
+<p><strong>Two perpendicular vectors in the plane.</strong> The special solutions <span class="nb"><span class="tex">(-1, 1, 0)</span></span> and <span class="nb"><span class="tex">(-1, 0, 1)</span></span> are a basis of the plane, but they are not perpendicular to each other: their dot product is <span class="nb"><span class="tex">1</span>.</span> So we choose with more care.</p>
+<p><em>The first.</em> Take <span class="nb"><span class="tex">(1, -1, 0)</span>,</span> of length <span class="nb"><span class="tex">\sqrt{2}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}</div></div>
+<p><em>The second.</em> Apply one step of Gram–Schmidt to another vector of the plane, say <span class="nb"><span class="tex">\mathbf{a} = (1, 0, -1)</span>.</span> Its component along <span class="nb"><span class="tex">\mathbf{q}_2</span></span> is <span class="nb"><span class="tex">\mathbf{q}_2^T\mathbf{a} = \tfrac{1}{\sqrt{2}}</span>.</span> Remove that component:</p>
+<div class="eq"><div class="tex display">\mathbf{w} = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix} - \frac{1}{2}\begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix}</div></div>
+<p>The vector <span class="nb"><span class="tex">(1, 1, -2)</span></span> has length <span class="nb"><span class="tex">\sqrt{6}</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{q}_3 = \frac{1}{\sqrt{6}}\begin{bmatrix} 1 \\ 1 \\ -2 \end{bmatrix}</div></div>
+<p>It is still in the plane, because <span class="nb"><span class="tex">1 + 1 - 2 = 0</span>,</span> so it is still an eigenvector for <span class="nb"><span class="tex">\lambda = 1</span>.</span></p>
+<p><strong>The matrix <span class="nb"><span class="tex">Q</span>.</span></strong> Its columns are <span class="nb"><span class="tex">\mathbf{q}_1</span>,</span> <span class="nb"><span class="tex">\mathbf{q}_2</span>,</span> <span class="nb"><span class="tex">\mathbf{q}_3</span>:</span></p>
+<div class="eq"><div class="tex display">Q = \begin{bmatrix} 1/\sqrt{3} &amp; 1/\sqrt{2} &amp; 1/\sqrt{6} \\ 1/\sqrt{3} &amp; -1/\sqrt{2} &amp; 1/\sqrt{6} \\ 1/\sqrt{3} &amp; 0 &amp; -2/\sqrt{6} \end{bmatrix}</div></div>
+<p>Then <span class="nb"><span class="tex">A = Q\Lambda Q^T</span>,</span> where <span class="nb"><span class="tex">\Lambda</span></span> is the diagonal matrix with the entries <span class="nb"><span class="tex">4</span>,</span> <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">1</span>.</span></p>
+<p><em>Check the three right angles.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 1, 1)\cdot(1, -1, 0) &amp;= 0 \\
+(1, 1, 1)\cdot(1, 1, -2) &amp;= 0 \\
+(1, -1, 0)\cdot(1, 1, -2) &amp;= 0
+\end{aligned}</div></div>
+<p><em>Check one eigenvector.</em> Multiplying <span class="nb"><span class="tex">A</span></span> by <span class="nb"><span class="tex">(1, 1, -2)</span></span> gives</p>
+<div class="eq"><div class="tex display">(2 + 1 - 2,\ \ 1 + 2 - 2,\ \ 1 + 1 - 4) = (1, 1, -2)</div></div>
+<p>which is <span class="nb"><span class="tex">1</span></span> times the vector.</p>
+<p><strong>The point.</strong> With a repeated eigenvalue, eigenvectors are not perpendicular automatically. But a symmetric matrix always allows a perpendicular choice inside each eigenspace. The answer is not unique: any orthonormal basis of the plane would serve as <span class="nb"><span class="tex">\mathbf{q}_2</span></span> and <span class="nb"><span class="tex">\mathbf{q}_3</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>Prove each statement.</p>
+<ul class="parts">
+<li>
+<p>(a) For every matrix <span class="nb"><span class="tex">A</span>,</span> square or not, the matrices <span class="nb"><span class="tex">A^TA</span></span> and <span class="nb"><span class="tex">AA^T</span></span> are symmetric.</p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">A</span></span> is symmetric and invertible, then <span class="nb"><span class="tex">A^{-1}</span></span> is symmetric.</p>
+</li>
+<li>
+<p>(c) If <span class="nb"><span class="tex">A</span></span> and <span class="nb"><span class="tex">B</span></span> are symmetric, then <span class="nb"><span class="tex">AB</span></span> is symmetric exactly when <span class="nb"><span class="tex">AB = BA</span>.</span> Give an example of two symmetric matrices whose product is not symmetric.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>A matrix <span class="nb"><span class="tex">M</span></span> is symmetric when <span class="nb"><span class="tex">M^T = M</span>.</span> All three proofs use the rules <span class="nb"><span class="tex">(AB)^T = B^TA^T</span></span> and <span class="nb"><span class="tex">(A^T)^T = A</span>.</span></p>
+<p><strong>(a)</strong> <em>Proof.</em> Take the transpose of each product:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(A^TA)^T &amp;= A^T(A^T)^T = A^TA \\
+(AA^T)^T &amp;= (A^T)^TA^T = AA^T
+\end{aligned}</div></div>
+<p>Each product equals its own transpose, so each is symmetric. Both are square, even when <span class="nb"><span class="tex">A</span></span> is not: if <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">m \times n</span>,</span> then <span class="nb"><span class="tex">A^TA</span></span> is <span class="nb"><span class="tex">n \times n</span></span> and <span class="nb"><span class="tex">AA^T</span></span> is <span class="nb"><span class="tex">m \times m</span>.</span></p>
+<p><strong>(b)</strong> <em>Proof.</em> Take the transpose of both sides of <span class="nb"><span class="tex">AA^{-1} = I</span>:</span></p>
+<div class="eq"><div class="tex display">(A^{-1})^TA^T = I</div></div>
+<p>Since <span class="nb"><span class="tex">A^T = A</span>,</span> this says <span class="nb"><span class="tex">(A^{-1})^TA = I</span>.</span> So <span class="nb"><span class="tex">(A^{-1})^T</span></span> is a matrix that multiplies <span class="nb"><span class="tex">A</span></span> to give the identity. That makes it the inverse of <span class="nb"><span class="tex">A</span>,</span> and a matrix has only one inverse:</p>
+<div class="eq"><div class="tex display">(A^{-1})^T = A^{-1}</div></div>
+<p><strong>(c)</strong> <em>Proof.</em> Take the transpose of the product, and use <span class="nb"><span class="tex">A^T = A</span></span> and <span class="nb"><span class="tex">B^T = B</span>:</span></p>
+<div class="eq"><div class="tex display">(AB)^T = B^TA^T = BA</div></div>
+<p>So <span class="nb"><span class="tex">AB</span></span> equals its own transpose exactly when <span class="nb"><span class="tex">AB = BA</span>.</span></p>
+<p><em>An example.</em> Both of these matrices are symmetric:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}, \qquad B = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</div></div>
+<p>Their products in the two orders are</p>
+<div class="eq"><div class="tex display">AB = \begin{bmatrix} 0 &amp; 1 \\ 2 &amp; 0 \end{bmatrix}, \qquad BA = \begin{bmatrix} 0 &amp; 2 \\ 1 &amp; 0 \end{bmatrix}</div></div>
+<p>The product <span class="nb"><span class="tex">AB</span></span> is not symmetric, and it differs from <span class="nb"><span class="tex">BA</span>,</span> which is its transpose, just as the proof says.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>Show directly, from the characteristic equation, that the symmetric matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}</div></div>
+<p>with real entries has real eigenvalues. When are its two eigenvalues equal?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The characteristic equation.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (a - \lambda)(c - \lambda) - b^2 \\
+&amp;= \lambda^2 - (a + c)\lambda + (ac - b^2)
+\end{aligned}</div></div>
+<p><strong>Its discriminant.</strong> A quadratic equation <span class="nb"><span class="tex">\lambda^2 + p\lambda + q = 0</span></span> has real roots exactly when <span class="nb"><span class="tex">p^2 - 4q \ge 0</span>.</span> Here that quantity is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;(a + c)^2 - 4(ac - b^2) \\
+&amp;\qquad= a^2 + 2ac + c^2 - 4ac + 4b^2 \\
+&amp;\qquad= a^2 - 2ac + c^2 + 4b^2 \\
+&amp;\qquad= (a - c)^2 + 4b^2
+\end{aligned}</div></div>
+<p>This is a sum of two squares, so it is never negative. The eigenvalues</p>
+<div class="eq"><div class="tex display">\lambda = \frac{(a + c) \pm \sqrt{(a - c)^2 + 4b^2}}{2}</div></div>
+<p>are real.</p>
+<p><strong>When they are equal.</strong> The two roots coincide exactly when the discriminant is zero. A sum of two squares is zero only when both squares are zero:</p>
+<div class="eq"><div class="tex display">a = c \qquad\text{and}\qquad b = 0</div></div>
+<p>Then <span class="nb"><span class="tex">A = aI</span>,</span> a multiple of the identity matrix. So a symmetric <span class="nb"><span class="tex">2 \times 2</span></span> matrix has a repeated eigenvalue only in that case, and then every nonzero vector is an eigenvector.</p>
+<p><strong>Where symmetry was used.</strong> If the two entries off the diagonal were different numbers <span class="nb"><span class="tex">b</span></span> and <span class="nb"><span class="tex">b'</span>,</span> the term <span class="nb"><span class="tex">4b^2</span></span> would become <span class="nb"><span class="tex">4bb'</span>,</span> which can be negative. The rotation matrix with the rows <span class="nb"><span class="tex">(0, -1)</span></span> and <span class="nb"><span class="tex">(1, 0)</span></span> has the discriminant <span class="nb"><span class="tex">-4</span>,</span> and its eigenvalues are <span class="nb"><span class="tex">i</span></span> and <span class="nb"><span class="tex">-i</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) A symmetric matrix with real entries can have an eigenvalue that is not a real number.</p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">Q</span></span> is an orthogonal matrix and <span class="nb"><span class="tex">\Lambda</span></span> is a real diagonal matrix, then <span class="nb"><span class="tex">Q\Lambda Q^T</span></span> is symmetric.</p>
+</li>
+<li>
+<p>(c) Every symmetric matrix is invertible.</p>
+</li>
+<li>
+<p>(d) Two eigenvectors of a symmetric matrix that belong to the same eigenvalue must be orthogonal.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>False.</em> By the Spectral Theorem, every eigenvalue of a real symmetric matrix is a real number. Exercise 5 shows why for a <span class="nb"><span class="tex">2 \times 2</span></span> matrix.</p>
+<p><strong>(b)</strong> <em>True.</em> Take the transpose, which reverses the order of the three factors. A diagonal matrix is its own transpose:</p>
+<div class="eq"><div class="tex display">(Q\Lambda Q^T)^T = (Q^T)^T\Lambda^TQ^T = Q\Lambda Q^T</div></div>
+<p>This is the Spectral Theorem read backward. The symmetric matrices are exactly the matrices that can be written in this form.</p>
+<p><strong>(c)</strong> <em>False.</em> The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}</div></div>
+<p>is symmetric and singular. Its determinant is <span class="nb"><span class="tex">0</span>,</span> and its eigenvalues are <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">0</span>.</span> Symmetry guarantees real eigenvalues. It does not keep them away from zero.</p>
+<p><strong>(d)</strong> <em>False.</em> The identity matrix is symmetric, and every nonzero vector is an eigenvector of it, for the eigenvalue <span class="nb"><span class="tex">1</span>.</span> The vectors <span class="nb"><span class="tex">(1, 0)</span></span> and <span class="nb"><span class="tex">(1, 1)</span></span> are two of them, and</p>
+<div class="eq"><div class="tex display">(1, 0)\cdot(1, 1) = 1 \neq 0</div></div>
+<p>What is true is this. Eigenvectors for <em>different</em> eigenvalues are orthogonal automatically. Inside one eigenspace, orthogonal eigenvectors can always be <em>chosen</em>, as in Exercise 3.</p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Positive Definite Matrices <span class="amp">&amp;</span> Quadratic Forms</h3>
+  <p class="exmeta"><a href="#s6-2">§6.2</a> · Exercises 7–13</p>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
   <div class="prob-body"><p>Determine whether</p>
 <div class="eq"><div class="tex display">S = \begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}</div></div>
 <p>is positive definite by finding its eigenvalues.</p>
@@ -354,8 +580,342 @@ plt.tight_layout(); plt.show()</code></pre>
   </details>
 </div>
 
-<div class="prob" id="ex2">
-  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>Test the matrix</p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 2 &amp; -1 &amp; 0 \\ -1 &amp; 2 &amp; -1 \\ 0 &amp; -1 &amp; 2 \end{bmatrix}</div></div>
+<p>for positive definiteness in two ways: by its leading principal minors, and by its pivots. How are the two sets of numbers related?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The leading principal minors</strong> are the determinants of the upper-left corners of <span class="nb"><span class="tex">S</span>,</span> of sizes <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+D_1 &amp;= 2 \\[4pt]
+D_2 &amp;= \begin{vmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{vmatrix} = 4 - 1 = 3 \\[6pt]
+D_3 &amp;= \det(S) = 2(3) + 1(-2) = 4
+\end{aligned}</div></div>
+<p>For <span class="nb"><span class="tex">D_3</span></span> the determinant was expanded along the first row: the entry <span class="nb"><span class="tex">2</span></span> multiplies the minor <span class="nb"><span class="tex">4 - 1 = 3</span>,</span> and the entry <span class="nb"><span class="tex">-1</span>,</span> with its sign reversed, multiplies the minor <span class="tex">(-1)(2) - (-1)(0) = -2.</span></p>
+<p>All three numbers are positive, so <span class="nb"><span class="tex">S</span></span> is positive definite.</p>
+<p><strong>The pivots.</strong> Add <span class="nb"><span class="tex">\tfrac{1}{2}</span></span> of row 1 to row 2. Then add <span class="nb"><span class="tex">\tfrac{2}{3}</span></span> of the new row 2 to row 3:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+S &amp;\longrightarrow \begin{bmatrix} 2 &amp; -1 &amp; 0 \\ 0 &amp; 3/2 &amp; -1 \\ 0 &amp; -1 &amp; 2 \end{bmatrix} \\[6pt]
+&amp;\longrightarrow \begin{bmatrix} 2 &amp; -1 &amp; 0 \\ 0 &amp; 3/2 &amp; -1 \\ 0 &amp; 0 &amp; 4/3 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The pivots are <span class="nb"><span class="tex">2</span>,</span> <span class="nb"><span class="tex">\tfrac{3}{2}</span></span> and <span class="nb"><span class="tex">\tfrac{4}{3}</span>.</span> All three are positive, so again <span class="nb"><span class="tex">S</span></span> is positive definite.</p>
+<p><strong>How the two are related.</strong> Each pivot is the ratio of a leading minor to the one before it:</p>
+<div class="eq"><div class="tex display">2 = \frac{D_1}{1}, \qquad \frac{3}{2} = \frac{D_2}{D_1}, \qquad \frac{4}{3} = \frac{D_3}{D_2}</div></div>
+<p>The reason is that elimination without row exchanges does not change the determinants of the upper-left corners, and for the triangular matrix at the end those determinants are products of pivots: <span class="nb"><span class="tex">D_k</span></span> is the product of the first <span class="nb"><span class="tex">k</span></span> pivots. So the minors are all positive exactly when the pivots are.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p>Write each quadratic form as <span class="nb"><span class="tex">\mathbf{x}^TS\mathbf{x}</span></span> with a symmetric matrix <span class="nb"><span class="tex">S</span>.</span> Then decide whether it is positive definite, positive semidefinite or indefinite.</p>
+<ul class="parts">
+<li>
+<p>(a) <span class="nb"><span class="tex">3x^2 + 4xy + 2y^2</span></span></p>
+</li>
+<li>
+<p>(b) <span class="nb"><span class="tex">x^2 + 6xy + y^2</span></span></p>
+</li>
+<li>
+<p>(c) <span class="nb"><span class="tex">x^2 - 4xy + 4y^2</span></span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>The quadratic form <span class="nb"><span class="tex">ax^2 + 2bxy + cy^2</span></span> has the symmetric matrix with <span class="nb"><span class="tex">a</span></span> and <span class="nb"><span class="tex">c</span></span> on the diagonal and <span class="nb"><span class="tex">b</span></span> in the other two places. Notice that <span class="nb"><span class="tex">b</span></span> is <em>half</em> the coefficient of <span class="nb"><span class="tex">xy</span>.</span></p>
+<p><strong>(a)</strong> <em>The matrix.</em></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 3 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}</div></div>
+<p><em>Positive definite.</em> The leading minors are <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">6 - 4 = 2</span>,</span> both positive.</p>
+<p>Completing the square shows the same thing:</p>
+<div class="eq"><div class="tex display">3x^2 + 4xy + 2y^2 = 3\left(x + \tfrac{2}{3}y\right)^2 + \tfrac{2}{3}\,y^2</div></div>
+<p>Both squares have positive coefficients, the pivots <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">\tfrac{2}{3}</span>.</span> So the form is positive everywhere except at <span class="nb"><span class="tex">x = y = 0</span>.</span></p>
+<p><strong>(b)</strong> <em>The matrix.</em></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 1 &amp; 3 \\ 3 &amp; 1 \end{bmatrix}</div></div>
+<p><em>Indefinite.</em> The determinant is <span class="nb"><span class="tex">1 - 9 = -8</span>.</span> It is the product of the two eigenvalues, so they have opposite signs; they are <span class="nb"><span class="tex">4</span></span> and <span class="nb"><span class="tex">-2</span>.</span> The form takes both signs:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{at } (1, 1): &amp;\quad 1 + 6 + 1 = 8 \\
+\text{at } (1, -1): &amp;\quad 1 - 6 + 1 = -4
+\end{aligned}</div></div>
+<p>Its graph is a saddle.</p>
+<p><strong>(c)</strong> <em>The matrix.</em></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 1 &amp; -2 \\ -2 &amp; 4 \end{bmatrix}</div></div>
+<p><em>Positive semidefinite.</em> The determinant is <span class="nb"><span class="tex">4 - 4 = 0</span></span> and the trace is <span class="nb"><span class="tex">5</span>,</span> so the eigenvalues are <span class="nb"><span class="tex">5</span></span> and <span class="nb"><span class="tex">0</span>.</span> The form is a perfect square:</p>
+<div class="eq"><div class="tex display">x^2 - 4xy + 4y^2 = (x - 2y)^2</div></div>
+<p>It is never negative, but it is zero along the whole line <span class="nb"><span class="tex">x = 2y</span>,</span> for example at <span class="nb"><span class="tex">(2, 1)</span>.</span> Its graph is a trough.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
+  <div class="prob-body"><p>For which values of <span class="nb"><span class="tex">c</span></span> is the matrix</p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 1 &amp; c \\ c &amp; 4 \end{bmatrix}</div></div>
+<p>positive definite? For which is it positive semidefinite, and for which is it indefinite?</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The two leading minors.</strong></p>
+<div class="eq"><div class="tex display">D_1 = 1, \qquad D_2 = 4 - c^2</div></div>
+<p><strong>Positive definite.</strong> Both minors must be positive. The first always is. The second is positive when <span class="nb"><span class="tex">c^2 \lt 4</span>,</span> that is, when</p>
+<div class="eq"><div class="tex display">-2 \lt c \lt 2</div></div>
+<p><strong>Positive semidefinite.</strong> When <span class="nb"><span class="tex">c = 2</span></span> or <span class="nb"><span class="tex">c = -2</span></span> the determinant is zero. The trace is <span class="nb"><span class="tex">5</span>,</span> so the eigenvalues are <span class="nb"><span class="tex">5</span></span> and <span class="nb"><span class="tex">0</span>:</span> none is negative, and one is zero. The quadratic form is then a perfect square,</p>
+<div class="eq"><div class="tex display">x^2 \pm 4xy + 4y^2 = (x \pm 2y)^2</div></div>
+<p>which is never negative but vanishes along a line.</p>
+<p><strong>Indefinite.</strong> When <span class="nb"><span class="tex">c \gt 2</span></span> or <span class="nb"><span class="tex">c \lt -2</span></span> the determinant is negative. The determinant is the product of the two eigenvalues, so they have opposite signs.</p>
+<p><strong>The picture.</strong> As <span class="nb"><span class="tex">|c|</span></span> grows from <span class="nb"><span class="tex">0</span>,</span> the bowl that is the graph of <span class="nb"><span class="tex">\mathbf{x}^TS\mathbf{x}</span></span> opens out in one direction. It flattens into a trough when <span class="nb"><span class="tex">|c| = 2</span>,</span> and beyond that it turns down into a saddle. The entry off the diagonal is limited by the diagonal: positive definiteness requires <span class="nb"><span class="tex">c^2 \lt (1)(4)</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Compute <span class="nb"><span class="tex">S = A^TA</span></span> and show that it is positive definite.</p>
+</li>
+<li>
+<p>(b) Write <span class="nb"><span class="tex">\mathbf{x}^TS\mathbf{x}</span></span> as a sum of three squares, and explain from that sum why it is positive for every nonzero <span class="nb"><span class="tex">\mathbf{x}</span>.</span></p>
+</li>
+<li>
+<p>(c) Let <span class="nb"><span class="tex">B</span></span> be the matrix whose two columns are <span class="nb"><span class="tex">(1, 1, 1)</span></span> and <span class="nb"><span class="tex">(2, 2, 2)</span>.</span> Is <span class="nb"><span class="tex">B^TB</span></span> positive definite?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Compute.</em> The entries of <span class="nb"><span class="tex">A^TA</span></span> are the dot products of the columns <span class="nb"><span class="tex">(1, 1, 1)</span></span> and <span class="nb"><span class="tex">(0, 1, 2)</span></span> of <span class="nb"><span class="tex">A</span>:</span></p>
+<div class="eq"><div class="tex display">S = A^TA = \begin{bmatrix} 3 &amp; 3 \\ 3 &amp; 5 \end{bmatrix}</div></div>
+<p><em>Test.</em> The leading minors are <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">15 - 9 = 6</span>.</span> Both are positive, so <span class="nb"><span class="tex">S</span></span> is positive definite.</p>
+<p><strong>(b)</strong> <em>The sum of squares.</em> Since <span class="nb"><span class="tex">S = A^TA</span>,</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{x}^TS\mathbf{x} &amp;= \mathbf{x}^TA^TA\mathbf{x} \\
+&amp;= (A\mathbf{x})^T(A\mathbf{x}) = \|A\mathbf{x}\|^2
+\end{aligned}</div></div>
+<p>For <span class="nb"><span class="tex">\mathbf{x} = (x, y)</span></span> the vector <span class="nb"><span class="tex">A\mathbf{x}</span></span> is <span class="nb"><span class="tex">(x,\ x + y,\ x + 2y)</span>,</span> so</p>
+<div class="eq"><div class="tex display">\mathbf{x}^TS\mathbf{x} = x^2 + (x + y)^2 + (x + 2y)^2</div></div>
+<p><em>Check by expanding.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;x^2 + (x^2 + 2xy + y^2) + (x^2 + 4xy + 4y^2) \\
+&amp;\qquad= 3x^2 + 6xy + 5y^2
+\end{aligned}</div></div>
+<p>That is the quadratic form of <span class="nb"><span class="tex">S</span>,</span> with <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">5</span></span> from the diagonal and twice the entry <span class="nb"><span class="tex">3</span></span> as the coefficient of <span class="nb"><span class="tex">xy</span>.</span></p>
+<p><em>Why it is positive.</em> A sum of squares is never negative. It is zero only when all three squares are zero, <span class="nb"><span class="tex">x = 0</span></span> and <span class="nb"><span class="tex">x + y = 0</span></span> and <span class="nb"><span class="tex">x + 2y = 0</span>,</span> and that forces <span class="nb"><span class="tex">x = y = 0</span>.</span> In the language of matrices: <span class="nb"><span class="tex">\|A\mathbf{x}\|^2 = 0</span></span> only when <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>,</span> and the independent columns of <span class="nb"><span class="tex">A</span></span> allow that only for <span class="nb"><span class="tex">\mathbf{x} = \mathbf{0}</span>.</span></p>
+<p><strong>(c)</strong> <em>No.</em> The dot products of the columns <span class="nb"><span class="tex">(1, 1, 1)</span></span> and <span class="nb"><span class="tex">(2, 2, 2)</span></span> give</p>
+<div class="eq"><div class="tex display">B^TB = \begin{bmatrix} 3 &amp; 6 \\ 6 &amp; 12 \end{bmatrix}</div></div>
+<p>Its determinant is <span class="nb"><span class="tex">36 - 36 = 0</span>,</span> so it is not positive definite. It is positive semidefinite. Since <span class="tex">B\mathbf{x} = (x + 2y)\,(1, 1, 1),</span></p>
+<div class="eq"><div class="tex display">\mathbf{x}^TB^TB\mathbf{x} = \|B\mathbf{x}\|^2 = 3(x + 2y)^2</div></div>
+<p>This is never negative, but it is zero for the nonzero vector <span class="nb"><span class="tex">(2, -1)</span>,</span> which lies in the null space of <span class="nb"><span class="tex">B</span>.</span> The columns of <span class="nb"><span class="tex">B</span></span> are dependent, and that is what goes wrong.</p>
+<p><strong>The rule.</strong> A matrix of the form <span class="nb"><span class="tex">A^TA</span></span> is always positive semidefinite. It is positive definite exactly when the columns of <span class="nb"><span class="tex">A</span></span> are independent.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p><em>(A test for a minimum.)</em> A critical point of a function of two variables is a minimum when the matrix of its second partial derivatives is positive definite there.</p>
+<ul class="parts">
+<li>
+<p>(a) Find the critical point of <span class="tex">f(x, y) = x^2 + xy + y^2 - 3x - 3y,</span> and show that it is a minimum.</p>
+</li>
+<li>
+<p>(b) Show that the critical point of <span class="nb"><span class="tex">g(x, y) = x^2 + 4xy + y^2</span></span> is not a minimum.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The critical point.</em> Set both first partial derivatives equal to zero:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+f_x &amp;= 2x + y - 3 = 0 \\
+f_y &amp;= x + 2y - 3 = 0
+\end{aligned}</div></div>
+<p>Subtract twice the second equation from the first. That gives <span class="nb"><span class="tex">-3y + 3 = 0</span>,</span> so <span class="nb"><span class="tex">y = 1</span>,</span> and then <span class="nb"><span class="tex">x = 3 - 2y = 1</span>.</span> The critical point is <span class="nb"><span class="tex">(1, 1)</span>.</span></p>
+<p><em>The matrix of second derivatives.</em> Its entries are <span class="nb"><span class="tex">f_{xx} = 2</span>,</span> <span class="nb"><span class="tex">f_{xy} = 1</span></span> and <span class="nb"><span class="tex">f_{yy} = 2</span>:</span></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}</div></div>
+<p><em>The test.</em> The leading minors are <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">4 - 1 = 3</span>.</span> Both are positive, so <span class="nb"><span class="tex">S</span></span> is positive definite, and the critical point is a minimum.</p>
+<p><em>The minimum value.</em></p>
+<div class="eq"><div class="tex display">f(1, 1) = 1 + 1 + 1 - 3 - 3 = -3</div></div>
+<p><strong>(b)</strong> <em>The critical point.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+g_x &amp;= 2x + 4y = 0 \\
+g_y &amp;= 4x + 2y = 0
+\end{aligned}</div></div>
+<p>The matrix of this system has the determinant <span class="nb"><span class="tex">4 - 16 = -12</span>,</span> which is not zero, so the only solution is <span class="nb"><span class="tex">(0, 0)</span>.</span></p>
+<p><em>The matrix of second derivatives.</em></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 2 &amp; 4 \\ 4 &amp; 2 \end{bmatrix}</div></div>
+<p><em>The test.</em> The determinant is <span class="nb"><span class="tex">4 - 16 = -12</span>,</span> which is negative. So the eigenvalues have opposite signs; they are <span class="nb"><span class="tex">6</span></span> and <span class="nb"><span class="tex">-2</span>.</span> The matrix is indefinite, not positive definite, and the critical point is not a minimum.</p>
+<p><em>Seen directly.</em> The value at the critical point is <span class="nb"><span class="tex">g(0, 0) = 0</span>,</span> and close to it the function takes both signs:</p>
+<div class="eq"><div class="tex display">g(t, t) = 6t^2 \gt 0, \qquad g(t, -t) = -2t^2 \lt 0</div></div>
+<p>for every <span class="nb"><span class="tex">t \neq 0</span>,</span> however small. The origin is a saddle point.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
+  <div class="prob-body"><p>Describe the curve <span class="nb"><span class="tex">5x^2 + 8xy + 5y^2 = 1</span>.</span> Give the directions of its axes and their half-lengths, and find the area that the curve encloses.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The matrix of the quadratic form.</strong> The coefficient of <span class="nb"><span class="tex">xy</span></span> is <span class="nb"><span class="tex">8</span>,</span> so the entries off the diagonal are <span class="nb"><span class="tex">4</span>:</span></p>
+<div class="eq"><div class="tex display">S = \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}</div></div>
+<p><strong>Its eigenvalues and eigenvectors.</strong> The trace is <span class="nb"><span class="tex">10</span></span> and the determinant is <span class="nb"><span class="tex">25 - 16 = 9</span>,</span> so</p>
+<div class="eq"><div class="tex display">\lambda^2 - 10\lambda + 9 = (\lambda - 9)(\lambda - 1) = 0</div></div>
+<p>For <span class="nb"><span class="tex">\lambda_1 = 9</span>,</span> both rows of <span class="nb"><span class="tex">S - 9I</span></span> say <span class="nb"><span class="tex">v_1 = v_2</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 1</span>,</span> both rows of <span class="nb"><span class="tex">S - I</span></span> say <span class="nb"><span class="tex">v_1 = -v_2</span>.</span> The unit eigenvectors are</p>
+<div class="eq"><div class="tex display">\mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad \mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><strong>The equation in the new coordinates.</strong> Let <span class="nb"><span class="tex">y_1</span></span> and <span class="nb"><span class="tex">y_2</span></span> be the coordinates of a point along <span class="nb"><span class="tex">\mathbf{q}_1</span></span> and <span class="nb"><span class="tex">\mathbf{q}_2</span>.</span> In those coordinates <span class="nb"><span class="tex">\mathbf{x}^TS\mathbf{x} = \lambda_1y_1^2 + \lambda_2y_2^2</span>,</span> so the curve is</p>
+<div class="eq"><div class="tex display">9y_1^2 + y_2^2 = 1</div></div>
+<p>This is an ellipse. Both eigenvalues are positive, which is to say that <span class="nb"><span class="tex">S</span></span> is positive definite.</p>
+<p><strong>The axes.</strong> Setting <span class="nb"><span class="tex">y_2 = 0</span></span> gives <span class="nb"><span class="tex">y_1 = \pm\tfrac{1}{3}</span>,</span> and setting <span class="nb"><span class="tex">y_1 = 0</span></span> gives <span class="nb"><span class="tex">y_2 = \pm 1</span>.</span></p>
+<p>The short axis lies along <span class="nb"><span class="tex">(1, 1)</span>,</span> with half-length <span class="nb"><span class="tex">\tfrac{1}{\sqrt{9}} = \tfrac{1}{3}</span>.</span></p>
+<p>The long axis lies along <span class="nb"><span class="tex">(1, -1)</span>,</span> with half-length <span class="nb"><span class="tex">\tfrac{1}{\sqrt{1}} = 1</span>.</span></p>
+<p>In general the half-lengths are <span class="nb"><span class="tex">1/\sqrt{\lambda}</span>,</span> so the large eigenvalue goes with the short axis.</p>
+<p><em>Check.</em> The end of the long axis is the point <span class="nb"><span class="tex">(\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}})</span>,</span> where <span class="nb"><span class="tex">x^2 = y^2 = \tfrac{1}{2}</span></span> and <span class="nb"><span class="tex">xy = -\tfrac{1}{2}</span>:</span></p>
+<div class="eq"><div class="tex display">5\left(\tfrac{1}{2}\right) + 8\left(-\tfrac{1}{2}\right) + 5\left(\tfrac{1}{2}\right) = 1</div></div>
+<p>The end of the short axis is the point <span class="nb"><span class="tex">\tfrac{1}{3\sqrt{2}}(1, 1)</span>,</span> where <span class="nb"><span class="tex">x^2 = y^2 = xy = \tfrac{1}{18}</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{5 + 8 + 5}{18} = 1</div></div>
+<p><strong>The area.</strong> An ellipse with the half-axes <span class="nb"><span class="tex">a</span></span> and <span class="nb"><span class="tex">b</span></span> encloses the area <span class="nb"><span class="tex">\pi ab</span>.</span> Here</p>
+<div class="eq"><div class="tex display">\text{area} = \pi \cdot \tfrac{1}{3} \cdot 1 = \frac{\pi}{3}</div></div>
+<p>This is <span class="nb"><span class="tex">\pi/\sqrt{\det(S)}</span>,</span> because the product of the two half-lengths is <span class="nb"><span class="tex">1/\sqrt{\lambda_1\lambda_2}</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Singular Value Decomposition (SVD)</h3>
+  <p class="exmeta"><a href="#s6-3">§6.3</a> · Exercises 14–20</p>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
+  <div class="prob-body"><p>Find the singular value decomposition <span class="nb"><span class="tex">A = U\Sigma V^T</span></span> of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 3 &amp; 0 \\ 4 &amp; 5 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the matrix <span class="nb"><span class="tex">A^TA</span>.</span></strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^TA &amp;= \begin{bmatrix} 3 &amp; 4 \\ 0 &amp; 5 \end{bmatrix}\begin{bmatrix} 3 &amp; 0 \\ 4 &amp; 5 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 25 &amp; 20 \\ 20 &amp; 25 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Step 2: its eigenvalues and eigenvectors.</strong> The trace is <span class="nb"><span class="tex">50</span></span> and the determinant is <span class="nb"><span class="tex">625 - 400 = 225</span>,</span> so</p>
+<div class="eq"><div class="tex display">\lambda^2 - 50\lambda + 225 = (\lambda - 45)(\lambda - 5) = 0</div></div>
+<p>For <span class="nb"><span class="tex">\lambda_1 = 45</span>,</span> both rows of <span class="nb"><span class="tex">A^TA - 45I</span></span> say <span class="nb"><span class="tex">v_1 = v_2</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 5</span>,</span> both rows of <span class="nb"><span class="tex">A^TA - 5I</span></span> say <span class="nb"><span class="tex">v_1 = -v_2</span>.</span> The unit eigenvectors, in the order of decreasing eigenvalue, are</p>
+<div class="eq"><div class="tex display">\mathbf{v}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}, \qquad \mathbf{v}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><strong>Step 3: the singular values</strong> are the square roots of those eigenvalues:</p>
+<div class="eq"><div class="tex display">\sigma_1 = \sqrt{45} = 3\sqrt{5}, \qquad \sigma_2 = \sqrt{5}</div></div>
+<p><strong>Step 4: the vectors <span class="nb"><span class="tex">\mathbf{u}_i = A\mathbf{v}_i/\sigma_i</span>.</span></strong> First multiply by <span class="nb"><span class="tex">A</span>:</span></p>
+<div class="eq"><div class="tex display">A\mathbf{v}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 3 \\ 9 \end{bmatrix}, \qquad A\mathbf{v}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 3 \\ -1 \end{bmatrix}</div></div>
+<p>Then divide by the singular values. Since <span class="nb"><span class="tex">\sqrt{2} \cdot 3\sqrt{5} = 3\sqrt{10}</span>,</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_1 = \frac{1}{3\sqrt{10}}\begin{bmatrix} 3 \\ 9 \end{bmatrix} = \frac{1}{\sqrt{10}}\begin{bmatrix} 1 \\ 3 \end{bmatrix}</div></div>
+<p>and since <span class="nb"><span class="tex">\sqrt{2} \cdot \sqrt{5} = \sqrt{10}</span>,</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_2 = \frac{1}{\sqrt{10}}\begin{bmatrix} 3 \\ -1 \end{bmatrix}</div></div>
+<p>They come out orthonormal with no further effort: <span class="nb"><span class="tex">(1)(3) + (3)(-1) = 0</span>,</span> and each of <span class="nb"><span class="tex">(1, 3)</span></span> and <span class="nb"><span class="tex">(3, -1)</span></span> has length <span class="nb"><span class="tex">\sqrt{10}</span>.</span></p>
+<p><strong>Step 5: assemble.</strong> The <span class="nb"><span class="tex">\mathbf{u}</span></span>'s are the columns of <span class="nb"><span class="tex">U</span>,</span> the singular values are on the diagonal of <span class="nb"><span class="tex">\Sigma</span>,</span> and the <span class="nb"><span class="tex">\mathbf{v}</span></span>'s are the columns of <span class="nb"><span class="tex">V</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{gathered}
+U = \frac{1}{\sqrt{10}}\begin{bmatrix} 1 &amp; 3 \\ 3 &amp; -1 \end{bmatrix} \\[8pt]
+\Sigma = \begin{bmatrix} 3\sqrt{5} &amp; 0 \\ 0 &amp; \sqrt{5} \end{bmatrix} \\[8pt]
+V = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}
+\end{gathered}</div></div>
+<p><strong>Step 6: check.</strong> Write <span class="nb"><span class="tex">A = U\Sigma V^T</span></span> as the sum <span class="nb"><span class="tex">\sigma_1\mathbf{u}_1\mathbf{v}_1^T + \sigma_2\mathbf{u}_2\mathbf{v}_2^T</span>.</span> Since <span class="nb"><span class="tex">\sqrt{10}\sqrt{2} = 2\sqrt{5}</span>,</span> the numbers in front of the two terms are</p>
+<div class="eq"><div class="tex display">\frac{3\sqrt{5}}{2\sqrt{5}} = \frac{3}{2}, \qquad \frac{\sqrt{5}}{2\sqrt{5}} = \frac{1}{2}</div></div>
+<p>The column <span class="nb"><span class="tex">(1, 3)</span></span> times the row <span class="nb"><span class="tex">(1, 1)</span>,</span> and the column <span class="nb"><span class="tex">(3, -1)</span></span> times the row <span class="nb"><span class="tex">(1, -1)</span>,</span> give</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;= \frac{3}{2}\begin{bmatrix} 1 &amp; 1 \\ 3 &amp; 3 \end{bmatrix} + \frac{1}{2}\begin{bmatrix} 3 &amp; -3 \\ -1 &amp; 1 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 3 &amp; 0 \\ 4 &amp; 5 \end{bmatrix}
+\end{aligned}</div></div>
+<p><em>Two more checks.</em> The product of the singular values is <span class="nb"><span class="tex">3\sqrt{5} \cdot \sqrt{5} = 15</span>,</span> which is <span class="nb"><span class="tex">|\det(A)|</span>.</span> And the sum of their squares is <span class="nb"><span class="tex">45 + 5 = 50</span>,</span> which is the sum of the squares of the entries of <span class="nb"><span class="tex">A</span>,</span> <span class="nb"><span class="tex">9 + 0 + 16 + 25</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; -3 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Find the eigenvalues and the singular values of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+<li>
+<p>(b) Write a singular value decomposition of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+<li>
+<p>(c) How are the singular values of a symmetric matrix related to its eigenvalues?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The eigenvalues.</em> The matrix is diagonal, so its eigenvalues are its diagonal entries, <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">-3</span>.</span></p>
+<p><em>The singular values</em> are the square roots of the eigenvalues of <span class="nb"><span class="tex">A^TA</span>:</span></p>
+<div class="eq"><div class="tex display">A^TA = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}</div></div>
+<p>Its eigenvalues are <span class="nb"><span class="tex">9</span></span> and <span class="nb"><span class="tex">4</span>.</span> Singular values are listed in decreasing order, and they are never negative:</p>
+<div class="eq"><div class="tex display">\sigma_1 = 3, \qquad \sigma_2 = 2</div></div>
+<p>So the eigenvalues are <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">-3</span>,</span> and the singular values are <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span>:</span> the absolute values of the eigenvalues, in order of size.</p>
+<p><strong>(b)</strong> <em>Follow the recipe.</em> The eigenvectors of <span class="nb"><span class="tex">A^TA</span>,</span> in the order of decreasing eigenvalue, are <span class="nb"><span class="tex">\mathbf{v}_1 = (0, 1)</span></span> for <span class="nb"><span class="tex">9</span></span> and <span class="nb"><span class="tex">\mathbf{v}_2 = (1, 0)</span></span> for <span class="nb"><span class="tex">4</span>.</span> Then</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u}_1 &amp;= \frac{A\mathbf{v}_1}{3} = \frac{1}{3}\begin{bmatrix} 0 \\ -3 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} \\[6pt]
+\mathbf{u}_2 &amp;= \frac{A\mathbf{v}_2}{2} = \frac{1}{2}\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+\end{aligned}</div></div>
+<p>So one singular value decomposition is</p>
+<div class="eq"><div class="tex display">A = \underbrace{\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}}_{U}\ \underbrace{\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}}_{\Sigma}\ \underbrace{\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}}_{V^T}</div></div>
+<p><em>Check.</em> Multiply the first two factors, and then the third:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+U\Sigma &amp;= \begin{bmatrix} 0 &amp; 2 \\ -3 &amp; 0 \end{bmatrix} \\[6pt]
+(U\Sigma)V^T &amp;= \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; -3 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The minus sign of the eigenvalue <span class="nb"><span class="tex">-3</span></span> cannot go into <span class="nb"><span class="tex">\Sigma</span>.</span> It has been absorbed into <span class="nb"><span class="tex">U</span>,</span> where <span class="nb"><span class="tex">\mathbf{u}_1 = -\mathbf{v}_1</span>.</span></p>
+<p><strong>(c)</strong> <em>Absolute values.</em> If <span class="nb"><span class="tex">A</span></span> is symmetric, then <span class="nb"><span class="tex">A^TA = A^2</span>,</span> and the eigenvalues of <span class="nb"><span class="tex">A^2</span></span> are the squares <span class="nb"><span class="tex">\lambda_i^2</span>.</span> So</p>
+<div class="eq"><div class="tex display">\sigma_i = \sqrt{\lambda_i^2} = |\lambda_i|</div></div>
+<p>The singular values of a symmetric matrix are the absolute values of its eigenvalues. They are equal to the eigenvalues exactly when no eigenvalue is negative, that is, when the matrix is positive semidefinite. For a matrix that is not symmetric there is no such simple relation.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p>The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \\ 2 &amp; 4 \end{bmatrix}</div></div>
+<p>has rank one.</p>
+<ul class="parts">
+<li>
+<p>(a) Write <span class="nb"><span class="tex">A</span></span> as <span class="nb"><span class="tex">\sigma_1\mathbf{u}_1\mathbf{v}_1^T</span></span> with unit vectors <span class="nb"><span class="tex">\mathbf{u}_1</span></span> and <span class="nb"><span class="tex">\mathbf{v}_1</span>.</span></p>
+</li>
+<li>
+<p>(b) Give an orthonormal basis for each of the four fundamental subspaces of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>See the pattern.</em> Both columns of <span class="nb"><span class="tex">A</span></span> are multiples of <span class="nb"><span class="tex">(1, 2, 2)</span>:</span> they are <span class="nb"><span class="tex">1</span></span> times it and <span class="nb"><span class="tex">2</span></span> times it. So <span class="nb"><span class="tex">A</span></span> is a column times a row:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}\begin{bmatrix} 1 &amp; 2 \end{bmatrix}</div></div>
+<p><em>Make the two vectors unit vectors.</em> Their lengths are <span class="nb"><span class="tex">\sqrt{1 + 4 + 4} = 3</span></span> and <span class="nb"><span class="tex">\sqrt{1 + 4} = \sqrt{5}</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_1 = \frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}, \qquad \mathbf{v}_1 = \frac{1}{\sqrt{5}}\begin{bmatrix} 1 \\ 2 \end{bmatrix}</div></div>
+<p>The two lengths that were divided out multiply to give the singular value:</p>
+<div class="eq"><div class="tex display">A = 3\sqrt{5}\;\mathbf{u}_1\mathbf{v}_1^T, \qquad \sigma_1 = 3\sqrt{5}</div></div>
+<p><em>Check.</em> The matrix <span class="nb"><span class="tex">A^TA</span></span> has the rows <span class="nb"><span class="tex">(9, 18)</span></span> and <span class="nb"><span class="tex">(18, 36)</span>.</span> Its trace is <span class="nb"><span class="tex">45</span></span> and its determinant is <span class="nb"><span class="tex">0</span>,</span> so its eigenvalues are <span class="nb"><span class="tex">45</span></span> and <span class="nb"><span class="tex">0</span>,</span> and <span class="nb"><span class="tex">\sqrt{45} = 3\sqrt{5}</span>.</span></p>
+<p><strong>(b)</strong> <em>The two subspaces of <span class="nb"><span class="tex">\mathbb{R}^2</span>.</span></em></p>
+<p>The row space is the line through <span class="nb"><span class="tex">\mathbf{v}_1 = \tfrac{1}{\sqrt{5}}(1, 2)</span>.</span></p>
+<p>The null space is the perpendicular line, through</p>
+<div class="eq"><div class="tex display">\mathbf{v}_2 = \frac{1}{\sqrt{5}}\begin{bmatrix} 2 \\ -1 \end{bmatrix}</div></div>
+<p>Indeed each row of <span class="nb"><span class="tex">A</span></span> is a multiple of <span class="nb"><span class="tex">(1, 2)</span>,</span> and <span class="nb"><span class="tex">(1)(2) + (2)(-1) = 0</span>.</span></p>
+<p><em>The two subspaces of <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span></em></p>
+<p>The column space is the line through <span class="nb"><span class="tex">\mathbf{u}_1 = \tfrac{1}{3}(1, 2, 2)</span>.</span></p>
+<p>The left null space is the plane perpendicular to that line, <span class="nb"><span class="tex">y_1 + 2y_2 + 2y_3 = 0</span>.</span> An orthonormal basis for it is</p>
+<div class="eq"><div class="tex display">\mathbf{u}_2 = \frac{1}{3}\begin{bmatrix} 2 \\ 1 \\ -2 \end{bmatrix}, \qquad \mathbf{u}_3 = \frac{1}{3}\begin{bmatrix} 2 \\ -2 \\ 1 \end{bmatrix}</div></div>
+<p><em>Check.</em> The three vectors <span class="nb"><span class="tex">(1, 2, 2)</span>,</span> <span class="nb"><span class="tex">(2, 1, -2)</span></span> and <span class="nb"><span class="tex">(2, -2, 1)</span></span> are mutually perpendicular, and each has length <span class="nb"><span class="tex">3</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1, 2, 2)\cdot(2, 1, -2) &amp;= 2 + 2 - 4 = 0 \\
+(1, 2, 2)\cdot(2, -2, 1) &amp;= 2 - 4 + 2 = 0 \\
+(2, 1, -2)\cdot(2, -2, 1) &amp;= 4 - 2 - 2 = 0
+\end{aligned}</div></div>
+<p><strong>The full decomposition.</strong> These vectors fill out the matrices of <span class="nb"><span class="tex">A = U\Sigma V^T</span>:</span> the columns of <span class="nb"><span class="tex">U</span></span> are <span class="nb"><span class="tex">\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3</span>,</span> the columns of <span class="nb"><span class="tex">V</span></span> are <span class="nb"><span class="tex">\mathbf{v}_1, \mathbf{v}_2</span>,</span> and <span class="nb"><span class="tex">\Sigma</span></span> is the <span class="nb"><span class="tex">3 \times 2</span></span> matrix whose only nonzero entry is <span class="nb"><span class="tex">3\sqrt{5}</span>,</span> in its top left corner.</p>
+<p>The dimensions fit: <span class="nb"><span class="tex">1 + 1 = 2</span></span> in <span class="nb"><span class="tex">\mathbb{R}^2</span>,</span> and <span class="nb"><span class="tex">1 + 2 = 3</span></span> in <span class="nb"><span class="tex">\mathbb{R}^3</span>.</span> Other choices of <span class="nb"><span class="tex">\mathbf{u}_2</span></span> and <span class="nb"><span class="tex">\mathbf{u}_3</span></span> are possible, since any orthonormal basis of the plane will do.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
   <div class="prob-body"><p>For a matrix <span class="nb"><span class="tex">A</span></span> with singular values <span class="nb"><span class="tex">\sigma_1 = 10,\ \sigma_2 = 3,\ \sigma_3 = 1</span>,</span> what is the Frobenius error <span class="nb"><span class="tex">\|A - A_1\|_F</span></span> of its best rank-<span class="nb"><span class="tex">1</span></span> approximation?</p>
 </div>
   <details><summary>Show solution</summary>
@@ -376,6 +936,115 @@ plt.tight_layout(); plt.show()</code></pre>
 <p><strong>How good is the approximation?</strong> Compare the error with the size of <span class="nb"><span class="tex">A</span></span> itself:</p>
 <div class="eq"><div class="tex display">\Vert A \Vert_F = \sqrt{10^2 + 3^2 + 1^2} = \sqrt{110} \approx 10.49</div></div>
 <p>The single piece <span class="nb"><span class="tex">A_1</span></span> leaves out about <span class="nb"><span class="tex">30\%</span></span> of the norm of <span class="nb"><span class="tex">A</span>,</span> since <span class="nb"><span class="tex">\sqrt{10/110} \approx 0.30</span>.</span> In terms of squares, it captures <span class="nb"><span class="tex">\dfrac{100}{110} \approx 91\%</span></span> of the sum <span class="nb"><span class="tex">\sigma_1^2 + \sigma_2^2 + \sigma_3^2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p>For the matrix <span class="nb"><span class="tex">A</span></span> of Exercise 14, find the best rank-one approximation <span class="nb"><span class="tex">A_1</span>,</span> and verify that the Frobenius error <span class="nb"><span class="tex">\|A - A_1\|_F</span></span> is equal to <span class="nb"><span class="tex">\sigma_2</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The best rank-one approximation</strong> keeps the first term of the sum <span class="tex">A = \sigma_1\mathbf{u}_1\mathbf{v}_1^T + \sigma_2\mathbf{u}_2\mathbf{v}_2^T.</span> That is the Eckart–Young–Mirsky theorem. Exercise 14 found the first term:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A_1 &amp;= \sigma_1\mathbf{u}_1\mathbf{v}_1^T = \frac{3}{2}\begin{bmatrix} 1 &amp; 1 \\ 3 &amp; 3 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 1.5 &amp; 1.5 \\ 4.5 &amp; 4.5 \end{bmatrix}
+\end{aligned}</div></div>
+<p>It has rank one, since its second row is <span class="nb"><span class="tex">3</span></span> times its first.</p>
+<p><strong>The error</strong> is the term that was dropped:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A - A_1 &amp;= \begin{bmatrix} 3 &amp; 0 \\ 4 &amp; 5 \end{bmatrix} - \begin{bmatrix} 1.5 &amp; 1.5 \\ 4.5 &amp; 4.5 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 1.5 &amp; -1.5 \\ -0.5 &amp; 0.5 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Its Frobenius norm</strong> is the square root of the sum of the squares of its entries:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\|A - A_1\|_F^2 &amp;= 1.5^2 + 1.5^2 + 0.5^2 + 0.5^2 \\
+&amp;= 2.25 + 2.25 + 0.25 + 0.25 \\
+&amp;= 5
+\end{aligned}</div></div>
+<p>so</p>
+<div class="eq"><div class="tex display">\|A - A_1\|_F = \sqrt{5} = \sigma_2</div></div>
+<p>as the theorem says.</p>
+<p><strong>The whole budget.</strong> The squares of the entries of <span class="nb"><span class="tex">A</span></span> add up to <span class="nb"><span class="tex">9 + 0 + 16 + 25 = 50</span>,</span> which is <span class="nb"><span class="tex">\sigma_1^2 + \sigma_2^2 = 45 + 5</span>.</span> The approximation <span class="nb"><span class="tex">A_1</span></span> accounts for <span class="nb"><span class="tex">45</span></span> of the <span class="nb"><span class="tex">50</span>,</span> and the error accounts for the remaining <span class="nb"><span class="tex">5</span>.</span> No matrix of rank one comes closer to <span class="nb"><span class="tex">A</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p><em>(Image compression.)</em> A grayscale image of <span class="nb"><span class="tex">600 \times 800</span></span> pixels is stored as a <span class="nb"><span class="tex">600 \times 800</span></span> matrix <span class="nb"><span class="tex">A</span></span> of brightness values.</p>
+<ul class="parts">
+<li>
+<p>(a) How many numbers does it take to store <span class="nb"><span class="tex">A</span>?</span></p>
+</li>
+<li>
+<p>(b) How many numbers does it take to store the rank-<span class="nb"><span class="tex">k</span></span> approximation <span class="tex">A_k = \sigma_1\mathbf{u}_1\mathbf{v}_1^T + \dots + \sigma_k\mathbf{u}_k\mathbf{v}_k^T</span>? Evaluate the count for <span class="nb"><span class="tex">k = 20</span>,</span> as a percentage of the answer to part (a).</p>
+</li>
+<li>
+<p>(c) Suppose the first <span class="nb"><span class="tex">20</span></span> singular values account for <span class="nb"><span class="tex">99\%</span></span> of the sum of all the <span class="nb"><span class="tex">\sigma_i^2</span>.</span> What is the relative error <span class="nb"><span class="tex">\|A - A_{20}\|_F / \|A\|_F</span>?</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>One number for each pixel.</em></p>
+<div class="eq"><div class="tex display">600 \times 800 = 480{,}000</div></div>
+<p><strong>(b)</strong> <em>Count what one term needs.</em> A term <span class="nb"><span class="tex">\sigma_i\mathbf{u}_i\mathbf{v}_i^T</span></span> is determined by one singular value, a vector <span class="nb"><span class="tex">\mathbf{u}_i</span></span> with <span class="nb"><span class="tex">600</span></span> components and a vector <span class="nb"><span class="tex">\mathbf{v}_i</span></span> with <span class="nb"><span class="tex">800</span></span> components:</p>
+<div class="eq"><div class="tex display">1 + 600 + 800 = 1401</div></div>
+<p>So the rank-<span class="nb"><span class="tex">k</span></span> approximation takes <span class="nb"><span class="tex">1401\,k</span></span> numbers. For <span class="nb"><span class="tex">k = 20</span></span> that is</p>
+<div class="eq"><div class="tex display">1401 \times 20 = 28{,}020</div></div>
+<p>As a fraction of the full image,</p>
+<div class="eq"><div class="tex display">\frac{28{,}020}{480{,}000} \approx 0.058</div></div>
+<p>which is about <span class="nb"><span class="tex">5.8\%</span>.</span></p>
+<p><strong>(c)</strong> <em>Use the two formulas for the Frobenius norm.</em> The square of <span class="nb"><span class="tex">\|A\|_F</span></span> is the sum of all the <span class="nb"><span class="tex">\sigma_i^2</span>.</span> By the Eckart–Young–Mirsky theorem, the square of the error <span class="nb"><span class="tex">\|A - A_{20}\|_F</span></span> is the sum of the <span class="nb"><span class="tex">\sigma_i^2</span></span> that were dropped, those with <span class="nb"><span class="tex">i \gt 20</span>.</span> If the first <span class="nb"><span class="tex">20</span></span> account for <span class="nb"><span class="tex">99\%</span></span> of the total, the rest account for <span class="nb"><span class="tex">1\%</span>:</span></p>
+<div class="eq"><div class="tex display">\frac{\|A - A_{20}\|_F^2}{\|A\|_F^2} = 0.01</div></div>
+<p>Take square roots:</p>
+<div class="eq"><div class="tex display">\frac{\|A - A_{20}\|_F}{\|A\|_F} = \sqrt{0.01} = 0.1</div></div>
+<p>The relative error is <span class="nb"><span class="tex">10\%</span>,</span> at less than <span class="nb"><span class="tex">6\%</span></span> of the storage.</p>
+<p>Notice the square root. Keeping <span class="nb"><span class="tex">99\%</span></span> of the sum of the squares does not mean an accuracy of <span class="nb"><span class="tex">99\%</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p><em>(The condition number.)</em> Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0.99 \\ 0.99 &amp; 1 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Find the singular values of <span class="nb"><span class="tex">A</span></span> and its condition number <span class="nb"><span class="tex">\sigma_1/\sigma_2</span>.</span></p>
+</li>
+<li>
+<p>(b) Solve <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> for <span class="nb"><span class="tex">\mathbf{b} = (1.99, 1.99)</span>,</span> and again for <span class="nb"><span class="tex">\mathbf{b}' = (2, 1.98)</span>.</span></p>
+</li>
+<li>
+<p>(c) Compare the relative change in <span class="nb"><span class="tex">\mathbf{b}</span></span> with the relative change in <span class="nb"><span class="tex">\mathbf{x}</span>.</span> How is their ratio related to the condition number?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The eigenvalues first.</em> The trace is <span class="nb"><span class="tex">2</span></span> and the determinant is <span class="nb"><span class="tex">1 - 0.9801 = 0.0199</span>,</span> so</p>
+<div class="eq"><div class="tex display">\lambda^2 - 2\lambda + 0.0199 = (\lambda - 1.99)(\lambda - 0.01) = 0</div></div>
+<p>The eigenvalue <span class="nb"><span class="tex">1.99</span></span> has the eigenvector <span class="nb"><span class="tex">(1, 1)</span>,</span> because each row of <span class="nb"><span class="tex">A</span></span> adds up to <span class="nb"><span class="tex">1.99</span>.</span> The eigenvalue <span class="nb"><span class="tex">0.01</span></span> has the eigenvector <span class="nb"><span class="tex">(1, -1)</span>,</span> because <span class="nb"><span class="tex">1 - 0.99 = 0.01</span>.</span></p>
+<p><em>The singular values.</em> The matrix is symmetric and its eigenvalues are positive, so its singular values are its eigenvalues:</p>
+<div class="eq"><div class="tex display">\sigma_1 = 1.99, \qquad \sigma_2 = 0.01</div></div>
+<p><em>The condition number.</em></p>
+<div class="eq"><div class="tex display">\frac{\sigma_1}{\sigma_2} = \frac{1.99}{0.01} = 199</div></div>
+<p>That is large. The matrix is close to the singular matrix whose entries are all <span class="nb"><span class="tex">1</span>.</span></p>
+<p><strong>(b)</strong> <em>The first right-hand side.</em> The vector <span class="nb"><span class="tex">\mathbf{b} = (1.99, 1.99)</span></span> is <span class="nb"><span class="tex">1.99</span></span> times the eigenvector <span class="nb"><span class="tex">(1, 1)</span>,</span> so the solution is that eigenvector:</p>
+<div class="eq"><div class="tex display">\mathbf{x} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</div></div>
+<p><em>The second.</em> The new right-hand side is <span class="tex">\mathbf{b}' = \mathbf{b} + (0.01, -0.01).</span> The added vector is <span class="nb"><span class="tex">0.01</span></span> times the other eigenvector <span class="nb"><span class="tex">(1, -1)</span>,</span> so it is <span class="nb"><span class="tex">A</span></span> times <span class="nb"><span class="tex">(1, -1)</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">\mathbf{x}' = \begin{bmatrix} 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}</div></div>
+<p><em>Check.</em> The matrix sends <span class="nb"><span class="tex">(2, 0)</span></span> to twice its first column, <span class="nb"><span class="tex">(2, 1.98)</span>.</span></p>
+<p><strong>(c)</strong> <em>The change in the data.</em> The right-hand side changed by <span class="nb"><span class="tex">(0.01, -0.01)</span>.</span> Relative to the size of <span class="nb"><span class="tex">\mathbf{b}</span>,</span></p>
+<div class="eq"><div class="tex display">\frac{\|\mathbf{b}' - \mathbf{b}\|}{\|\mathbf{b}\|} = \frac{0.01\sqrt{2}}{1.99\sqrt{2}} = \frac{0.01}{1.99} \approx 0.005</div></div>
+<p>That is half of one percent.</p>
+<p><em>The change in the solution.</em> The solution changed by <span class="nb"><span class="tex">(1, -1)</span>.</span> Relative to the size of <span class="nb"><span class="tex">\mathbf{x}</span>,</span></p>
+<div class="eq"><div class="tex display">\frac{\|\mathbf{x}' - \mathbf{x}\|}{\|\mathbf{x}\|} = \frac{\sqrt{2}}{\sqrt{2}} = 1</div></div>
+<p>That is one hundred percent.</p>
+<p><em>The ratio.</em></p>
+<div class="eq"><div class="tex display">1 \div \frac{0.01}{1.99} = 199</div></div>
+<p>It is exactly the condition number. A change of half a percent in the data changed the answer completely: the relative error was magnified <span class="nb"><span class="tex">199</span></span> times.</p>
+<p><em>Why exactly.</em> The vector <span class="nb"><span class="tex">\mathbf{b}</span></span> lies along the direction that <span class="nb"><span class="tex">A</span></span> stretches the most, by <span class="nb"><span class="tex">\sigma_1</span>,</span> so the solution is as short as it can be for a right-hand side of that size. The change in <span class="nb"><span class="tex">\mathbf{b}</span></span> lies along the direction that <span class="nb"><span class="tex">A</span></span> stretches the least, by <span class="nb"><span class="tex">\sigma_2</span>,</span> so solving magnifies it by <span class="nb"><span class="tex">1/\sigma_2</span>.</span> This is the worst case. The condition number is the largest factor by which a relative error in <span class="nb"><span class="tex">\mathbf{b}</span></span> can be magnified in <span class="nb"><span class="tex">\mathbf{x}</span>.</span></p>
 </div>
   </details>
 </div>
