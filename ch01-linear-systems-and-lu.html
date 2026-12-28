@@ -573,7 +573,7 @@ x + 2y &amp;= 3 \\
 \end{aligned}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>(a) Curable.</strong> The first equation has no <span class="nb"><span class="tex">x</span>,</span> so there is a zero where the first pivot should be. But the second equation does contain <span class="nb"><span class="tex">x</span>.</span> Exchange the two equations:</p>
+    <div class="sol"><p><strong>(a)</strong> <em>Curable.</em> The first equation has no <span class="nb"><span class="tex">x</span>,</span> so there is a zero where the first pivot should be. But the second equation does contain <span class="nb"><span class="tex">x</span>.</span> Exchange the two equations:</p>
 <div class="eq"><div class="tex display">\begin{aligned}
 3x + y &amp;= 5 \\
 2y &amp;= 4
@@ -581,10 +581,10 @@ x + 2y &amp;= 3 \\
 <p>Now the system is already triangular, with pivots <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span>.</span> Back substitution gives</p>
 <div class="eq"><div class="tex display">y = 2 \qquad\text{and}\qquad x = \frac{5 - 2}{3} = 1</div></div>
 <p>There is exactly one solution, <span class="nb"><span class="tex">(1, 2)</span>.</span></p>
-<p><strong>(b) Permanent, with no solution.</strong> Subtract <span class="nb"><span class="tex">2</span></span> times the first equation from the second:</p>
+<p><strong>(b)</strong> <em>Permanent, with no solution.</em> Subtract <span class="nb"><span class="tex">2</span></span> times the first equation from the second:</p>
 <div class="eq"><div class="tex display">0 = 7 - 6 = 1</div></div>
 <p>The second pivot position holds a zero, and there is no equation below to exchange with. The equation <span class="nb"><span class="tex">0 = 1</span></span> is impossible, so the system has <strong>no solution</strong>.</p>
-<p><strong>(c) Permanent, with infinitely many solutions.</strong> The same step now gives</p>
+<p><strong>(c)</strong> <em>Permanent, with infinitely many solutions.</em> The same step now gives</p>
 <div class="eq"><div class="tex display">0 = 6 - 6 = 0</div></div>
 <p>Again there is no second pivot, but this time the leftover equation is true. The second equation was twice the first and carries no new information. Choose <span class="nb"><span class="tex">y = t</span></span> freely; then</p>
 <div class="eq"><div class="tex display">x = 3 - 2t</div></div>
@@ -642,10 +642,10 @@ E_{32} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; -2 &a
 </div>
   <details><summary>Show solution</summary>
     <div class="sol"><p>Recall the rules. In <strong>row echelon form</strong>, any zero rows are at the bottom, and each pivot lies to the right of the pivot in the row above. <strong>Reduced</strong> row echelon form asks for two more things: every pivot equals <span class="nb"><span class="tex">1</span>,</span> and every other entry in a pivot column is <span class="nb"><span class="tex">0</span>.</span></p>
-<p><strong>(a) Reduced row echelon form.</strong> The pivots are the <span class="nb"><span class="tex">1</span></span> in column 1 and the <span class="nb"><span class="tex">1</span></span> in column 3. They step down to the right, the zero row is at the bottom, and each pivot is the only nonzero entry in its column.</p>
-<p><strong>(b) Row echelon form, but not reduced.</strong> The pivots are the <span class="nb"><span class="tex">2</span></span> and the <span class="nb"><span class="tex">5</span>,</span> which step down to the right, and the zero row is at the bottom. But the pivots are not <span class="nb"><span class="tex">1</span>,</span> and the entry <span class="nb"><span class="tex">3</span></span> above the pivot <span class="nb"><span class="tex">5</span></span> is not zero.</p>
-<p><strong>(c) Neither.</strong> The zero row sits above a nonzero row. Exchanging rows 2 and 3 would put it in reduced row echelon form.</p>
-<p><strong>(d) Neither.</strong> The pivot of row 1 is in column 2, and the pivot of row 2 is in column 1, to its left. The pivots step the wrong way. Exchanging the two rows would put it in reduced row echelon form.</p>
+<p><strong>(a)</strong> <em>Reduced row echelon form.</em> The pivots are the <span class="nb"><span class="tex">1</span></span> in column 1 and the <span class="nb"><span class="tex">1</span></span> in column 3. They step down to the right, the zero row is at the bottom, and each pivot is the only nonzero entry in its column.</p>
+<p><strong>(b)</strong> <em>Row echelon form, but not reduced.</em> The pivots are the <span class="nb"><span class="tex">2</span></span> and the <span class="nb"><span class="tex">5</span>,</span> which step down to the right, and the zero row is at the bottom. But the pivots are not <span class="nb"><span class="tex">1</span>,</span> and the entry <span class="nb"><span class="tex">3</span></span> above the pivot <span class="nb"><span class="tex">5</span></span> is not zero.</p>
+<p><strong>(c)</strong> <em>Neither.</em> The zero row sits above a nonzero row. Exchanging rows 2 and 3 would put it in reduced row echelon form.</p>
+<p><strong>(d)</strong> <em>Neither.</em> The pivot of row 1 is in column 2, and the pivot of row 2 is in column 1, to its left. The pivots step the wrong way. Exchanging the two rows would put it in reduced row echelon form.</p>
 </div>
   </details>
 </div>
@@ -731,16 +731,16 @@ z &amp;= 1
 </ul>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>(a) False.</strong> A counterexample is</p>
+    <div class="sol"><p><strong>(a)</strong> <em>False.</em> A counterexample is</p>
 <div class="eq"><div class="tex display">\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</div></div>
 <p>Both diagonal entries are zero, yet the matrix is invertible: exchanging its rows gives the identity, and it is its own inverse. A zero in a pivot position is cured by a row exchange. What makes a matrix singular is a missing pivot after exchanges, not a zero on the diagonal.</p>
-<p><strong>(b) True.</strong> Suppose <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span></span> are two different solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span>.</span> For any number <span class="nb"><span class="tex">t</span>,</span> take the point</p>
+<p><strong>(b)</strong> <em>True.</em> Suppose <span class="nb"><span class="tex">\mathbf{x}</span></span> and <span class="nb"><span class="tex">\mathbf{y}</span></span> are two different solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span>.</span> For any number <span class="nb"><span class="tex">t</span>,</span> take the point</p>
 <div class="eq"><div class="tex display">\mathbf{z} = \mathbf{x} + t\,(\mathbf{y} - \mathbf{x})</div></div>
 <p>on the line through them. It is a solution too:</p>
 <div class="eq"><div class="tex display">A\mathbf{z} = A\mathbf{x} + t\,(A\mathbf{y} - A\mathbf{x}) = \mathbf{b} + t\,(\mathbf{b} - \mathbf{b}) = \mathbf{b}</div></div>
 <p>Different values of <span class="nb"><span class="tex">t</span></span> give different points, so there are infinitely many solutions.</p>
-<p><strong>(c) False.</strong> The step can be undone by subtracting the same multiple again. So any numbers that satisfy the old pair of equations satisfy the new pair, and the other way round. The two systems have exactly the same solutions. This is why elimination is allowed in the first place.</p>
-<p><strong>(d) True.</strong> Each equation can supply at most one pivot, so there are fewer pivots than unknowns, and at least one unknown is a free variable. If the system has any solution at all, the free variable can take any value, which gives infinitely many solutions. Otherwise there are none. Exactly one is impossible.</p>
+<p><strong>(c)</strong> <em>False.</em> The step can be undone by subtracting the same multiple again. So any numbers that satisfy the old pair of equations satisfy the new pair, and the other way round. The two systems have exactly the same solutions. This is why elimination is allowed in the first place.</p>
+<p><strong>(d)</strong> <em>True.</em> Each equation can supply at most one pivot, so there are fewer pivots than unknowns, and at least one unknown is a free variable. If the system has any solution at all, the free variable can take any value, which gives infinitely many solutions. Otherwise there are none. Exactly one is impossible.</p>
 </div>
   </details>
 </div>

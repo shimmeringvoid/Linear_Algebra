@@ -1,5 +1,19 @@
 # Changelog
 
+## Twenty exercises in every chapter
+
+Each chapter had two exercises. Each now has twenty, 120 in all: the two it had and eighteen new ones. They are grouped by the sections of the lecture, and on a chapter page each group has a heading that links back to its section.
+
+The new exercises are of many kinds, so that each chapter is practiced from several sides: computations by hand, true-or-false questions that ask for a reason or a counterexample, short proofs, questions about the geometry, problems that ask for a matrix with given properties, find-the-error problems, problems with a parameter, and applications. Among the applications are mixing two feeds, fitting a parabola, balancing a chemical equation, the average as a least-squares answer, Hooke's law, reflections and rotations in computer graphics, the area of an ellipse, a recurrence solved by eigenvalues, a bike-sharing system, a population that grows, a test for a minimum, image compression and the condition number.
+
+Every exercise has a solution worked in full, set out like the earlier ones: one step to a paragraph, each computation on a line of its own, and a check at the end where there is one. The twelve earlier solutions are unchanged, apart from the numbers of the exercises they refer to.
+
+The twelve earlier exercises have new numbers, because the exercises now follow the order of the sections: 2 and 15 in Chapter 1, 11 and 12 in Chapter 2, 10 and 11 in Chapter 3, 1 and 13 in Chapter 4, 14 and 15 in Chapter 5, 7 and 17 in Chapter 6. Three of them gained a few words that name the exercise they continue.
+
+Every answer and every step was recomputed by computer algebra: 243 checks for the new exercises, besides the 71 for the earlier ones. All 724 displayed formulas of the exercises and their solutions fit a phone screen without scrolling sideways.
+
+`tools/build_site.py` now reads `## Section 1.2: Title` headings in an exercises file and lays the exercises out in those groups. It reports an exercise without a solution, a solution without an exercise, and a number that is used twice.
+
 ## Live graphs switched on
 
 The site now has a Desmos API key of its own, set in `assets/config.js`. An "Explore this graph live" button appears under each of the 11 figures that have a live version. Pressing it swaps the drawing for a Desmos graph with sliders; pressing it again brings the drawing back.

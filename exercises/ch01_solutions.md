@@ -256,7 +256,7 @@ x &= 8 - 2y - z = 8 - 4 - 3 = 1
 
 ### Exercise 8
 
-**(a) Curable.** The first equation has no $`x`$, so there is a zero where the first pivot should be. But the second equation does contain $`x`$. Exchange the two equations:
+**(a)** *Curable.* The first equation has no $`x`$, so there is a zero where the first pivot should be. But the second equation does contain $`x`$. Exchange the two equations:
 
 ```math
 \begin{aligned}
@@ -273,7 +273,7 @@ y = 2 \qquad\text{and}\qquad x = \frac{5 - 2}{3} = 1
 
 There is exactly one solution, $`(1, 2)`$.
 
-**(b) Permanent, with no solution.** Subtract $`2`$ times the first equation from the second:
+**(b)** *Permanent, with no solution.* Subtract $`2`$ times the first equation from the second:
 
 ```math
 0 = 7 - 6 = 1
@@ -281,7 +281,7 @@ There is exactly one solution, $`(1, 2)`$.
 
 The second pivot position holds a zero, and there is no equation below to exchange with. The equation $`0 = 1`$ is impossible, so the system has **no solution**.
 
-**(c) Permanent, with infinitely many solutions.** The same step now gives
+**(c)** *Permanent, with infinitely many solutions.* The same step now gives
 
 ```math
 0 = 6 - 6 = 0
@@ -347,13 +347,13 @@ That matrix is the $`L`$ of Section 1.3.
 
 Recall the rules. In **row echelon form**, any zero rows are at the bottom, and each pivot lies to the right of the pivot in the row above. **Reduced** row echelon form asks for two more things: every pivot equals $`1`$, and every other entry in a pivot column is $`0`$.
 
-**(a) Reduced row echelon form.** The pivots are the $`1`$ in column 1 and the $`1`$ in column 3. They step down to the right, the zero row is at the bottom, and each pivot is the only nonzero entry in its column.
+**(a)** *Reduced row echelon form.* The pivots are the $`1`$ in column 1 and the $`1`$ in column 3. They step down to the right, the zero row is at the bottom, and each pivot is the only nonzero entry in its column.
 
-**(b) Row echelon form, but not reduced.** The pivots are the $`2`$ and the $`5`$, which step down to the right, and the zero row is at the bottom. But the pivots are not $`1`$, and the entry $`3`$ above the pivot $`5`$ is not zero.
+**(b)** *Row echelon form, but not reduced.* The pivots are the $`2`$ and the $`5`$, which step down to the right, and the zero row is at the bottom. But the pivots are not $`1`$, and the entry $`3`$ above the pivot $`5`$ is not zero.
 
-**(c) Neither.** The zero row sits above a nonzero row. Exchanging rows 2 and 3 would put it in reduced row echelon form.
+**(c)** *Neither.* The zero row sits above a nonzero row. Exchanging rows 2 and 3 would put it in reduced row echelon form.
 
-**(d) Neither.** The pivot of row 1 is in column 2, and the pivot of row 2 is in column 1, to its left. The pivots step the wrong way. Exchanging the two rows would put it in reduced row echelon form.
+**(d)** *Neither.* The pivot of row 1 is in column 2, and the pivot of row 2 is in column 1, to its left. The pivots step the wrong way. Exchanging the two rows would put it in reduced row echelon form.
 
 ### Exercise 11
 
@@ -458,7 +458,7 @@ That is the first row of the identity. The other two rows work out the same way,
 
 ### Exercise 13
 
-**(a) False.** A counterexample is
+**(a)** *False.* A counterexample is
 
 ```math
 \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
@@ -466,7 +466,7 @@ That is the first row of the identity. The other two rows work out the same way,
 
 Both diagonal entries are zero, yet the matrix is invertible: exchanging its rows gives the identity, and it is its own inverse. A zero in a pivot position is cured by a row exchange. What makes a matrix singular is a missing pivot after exchanges, not a zero on the diagonal.
 
-**(b) True.** Suppose $`\mathbf{x}`$ and $`\mathbf{y}`$ are two different solutions of $`A\mathbf{x} = \mathbf{b}`$. For any number $`t`$, take the point
+**(b)** *True.* Suppose $`\mathbf{x}`$ and $`\mathbf{y}`$ are two different solutions of $`A\mathbf{x} = \mathbf{b}`$. For any number $`t`$, take the point
 
 ```math
 \mathbf{z} = \mathbf{x} + t\,(\mathbf{y} - \mathbf{x})
@@ -480,9 +480,9 @@ A\mathbf{z} = A\mathbf{x} + t\,(A\mathbf{y} - A\mathbf{x}) = \mathbf{b} + t\,(\m
 
 Different values of $`t`$ give different points, so there are infinitely many solutions.
 
-**(c) False.** The step can be undone by subtracting the same multiple again. So any numbers that satisfy the old pair of equations satisfy the new pair, and the other way round. The two systems have exactly the same solutions. This is why elimination is allowed in the first place.
+**(c)** *False.* The step can be undone by subtracting the same multiple again. So any numbers that satisfy the old pair of equations satisfy the new pair, and the other way round. The two systems have exactly the same solutions. This is why elimination is allowed in the first place.
 
-**(d) True.** Each equation can supply at most one pivot, so there are fewer pivots than unknowns, and at least one unknown is a free variable. If the system has any solution at all, the free variable can take any value, which gives infinitely many solutions. Otherwise there are none. Exactly one is impossible.
+**(d)** *True.* Each equation can supply at most one pivot, so there are fewer pivots than unknowns, and at least one unknown is a free variable. If the system has any solution at all, the free variable can take any value, which gives infinitely many solutions. Otherwise there are none. Exactly one is impossible.
 
 ### Exercise 14
 
