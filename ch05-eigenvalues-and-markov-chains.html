@@ -311,10 +311,518 @@ plt.legend(); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class="out"
 <div class="measure">
 <div class="sec-no">Exercises</div>
 <h2>Exercises</h2>
-<p>Two problems on this chapter. Work each one before opening its solution; every solution is worked in full.</p>
+<p>20 problems on this chapter, grouped by section. Work each one before opening its solution; every solution is worked in full.</p>
 <div class="solbar"><button type="button" aria-pressed="false">Show every solution</button></div>
+<div class="exgroup">
+  <h3>The Eigenvalue Problem</h3>
+  <p class="exmeta"><a href="#s5-1">§5.1</a> · Exercises 1–7</p>
+</div>
+
 <div class="prob" id="ex1">
   <div class="prob-head"><span class="pn">Exercise 1</span></div>
+  <div class="prob-body"><p>Find the eigenvalues and eigenvectors of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 3 \\ 4 &amp; 1 \end{bmatrix}</div></div>
+<p>Check the eigenvalues against the trace and the determinant.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the characteristic equation.</strong> Subtract <span class="nb"><span class="tex">\lambda</span></span> from the diagonal entries and take the determinant:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= \begin{vmatrix} 2 - \lambda &amp; 3 \\ 4 &amp; 1 - \lambda \end{vmatrix} \\[6pt]
+&amp;= (2 - \lambda)(1 - \lambda) - 12 \\
+&amp;= \lambda^2 - 3\lambda - 10 \\
+&amp;= (\lambda - 5)(\lambda + 2)
+\end{aligned}</div></div>
+<p>The eigenvalues are <span class="nb"><span class="tex">\lambda_1 = 5</span></span> and <span class="nb"><span class="tex">\lambda_2 = -2</span>.</span></p>
+<p><strong>Step 2: the eigenvector for <span class="nb"><span class="tex">\lambda_1 = 5</span>.</span></strong> Solve <span class="nb"><span class="tex">(A - 5I)\mathbf{v} = \mathbf{0}</span>:</span></p>
+<div class="eq"><div class="tex display">A - 5I = \begin{bmatrix} -3 &amp; 3 \\ 4 &amp; -4 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">v_1 = v_2</span>.</span> So</p>
+<div class="eq"><div class="tex display">\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</div></div>
+<p><strong>Step 3: the eigenvector for <span class="nb"><span class="tex">\lambda_2 = -2</span>.</span></strong> Solve <span class="nb"><span class="tex">(A + 2I)\mathbf{v} = \mathbf{0}</span>:</span></p>
+<div class="eq"><div class="tex display">A + 2I = \begin{bmatrix} 4 &amp; 3 \\ 4 &amp; 3 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">4v_1 + 3v_2 = 0</span>.</span> So</p>
+<div class="eq"><div class="tex display">\mathbf{v}_2 = \begin{bmatrix} 3 \\ -4 \end{bmatrix}</div></div>
+<p>Any nonzero multiple of an eigenvector is an eigenvector for the same eigenvalue. These are the simplest choices.</p>
+<p><em>Check the eigenvectors.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A\mathbf{v}_1 &amp;= \begin{bmatrix} 2 + 3 \\ 4 + 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 5 \end{bmatrix} = 5\,\mathbf{v}_1 \\[6pt]
+A\mathbf{v}_2 &amp;= \begin{bmatrix} 6 - 12 \\ 12 - 4 \end{bmatrix} = \begin{bmatrix} -6 \\ 8 \end{bmatrix} = -2\,\mathbf{v}_2
+\end{aligned}</div></div>
+<p><em>Check the eigenvalues.</em> They add up to the trace, and they multiply to the determinant:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+5 + (-2) &amp;= 3 = 2 + 1 \\
+(5)(-2) &amp;= -10 = (2)(1) - (3)(4)
+\end{aligned}</div></div>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex2">
+  <div class="prob-head"><span class="pn">Exercise 2</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 3 &amp; 1 \\ 2 &amp; 2 \end{bmatrix}</div></div>
+<p>Which of the vectors <span class="nb"><span class="tex">(1, 1)</span>,</span> <span class="nb"><span class="tex">(2, 1)</span>,</span> <span class="nb"><span class="tex">(1, -2)</span></span> and <span class="nb"><span class="tex">(0, 0)</span></span> are eigenvectors of <span class="nb"><span class="tex">A</span>?</span> Give the eigenvalue of each one that is.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The test.</strong> A nonzero vector <span class="nb"><span class="tex">\mathbf{v}</span></span> is an eigenvector when <span class="nb"><span class="tex">A\mathbf{v}</span></span> is a multiple of <span class="nb"><span class="tex">\mathbf{v}</span>.</span> So multiply each vector by <span class="nb"><span class="tex">A</span></span> and look at the result.</p>
+<p><em>The vector <span class="nb"><span class="tex">(1, 1)</span>.</span></em></p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 4 \\ 4 \end{bmatrix} = 4\begin{bmatrix} 1 \\ 1 \end{bmatrix}</div></div>
+<p>It is an eigenvector, with the eigenvalue <span class="nb"><span class="tex">4</span>.</span></p>
+<p><em>The vector <span class="nb"><span class="tex">(2, 1)</span>.</span></em></p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ 6 \end{bmatrix}</div></div>
+<p>In a multiple of <span class="nb"><span class="tex">(2, 1)</span></span> the first component is twice the second, and <span class="nb"><span class="tex">7</span></span> is not twice <span class="nb"><span class="tex">6</span>.</span> It is not an eigenvector.</p>
+<p><em>The vector <span class="nb"><span class="tex">(1, -2)</span>.</span></em></p>
+<div class="eq"><div class="tex display">A\begin{bmatrix} 1 \\ -2 \end{bmatrix} = \begin{bmatrix} 3 - 2 \\ 2 - 4 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}</div></div>
+<p>It is an eigenvector, with the eigenvalue <span class="nb"><span class="tex">1</span>.</span> The matrix leaves it exactly where it is.</p>
+<p><em>The vector <span class="nb"><span class="tex">(0, 0)</span>.</span></em> It satisfies <span class="nb"><span class="tex">A\mathbf{0} = \lambda\mathbf{0}</span></span> for every number <span class="nb"><span class="tex">\lambda</span>,</span> which tells us nothing. The definition excludes it: an eigenvector must be nonzero.</p>
+<p><em>Check.</em> A <span class="nb"><span class="tex">2 \times 2</span></span> matrix has two eigenvalues, so <span class="nb"><span class="tex">4</span></span> and <span class="nb"><span class="tex">1</span></span> are all of them. They add up to <span class="nb"><span class="tex">5</span>,</span> the trace <span class="nb"><span class="tex">3 + 2</span>,</span> and they multiply to <span class="nb"><span class="tex">4</span>,</span> the determinant <span class="nb"><span class="tex">6 - 2</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex3">
+  <div class="prob-head"><span class="pn">Exercise 3</span></div>
+  <div class="prob-body"><p>Find the eigenvalues of the triangular matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; 3 &amp; 1 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}</div></div>
+<p>and an eigenvector for each of them.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The eigenvalues.</strong> For a triangular matrix, <span class="nb"><span class="tex">A - \lambda I</span></span> is triangular as well, and its determinant is the product of its diagonal entries:</p>
+<div class="eq"><div class="tex display">\det(A - \lambda I) = (2 - \lambda)(3 - \lambda)(5 - \lambda)</div></div>
+<p>So the eigenvalues are the diagonal entries of <span class="nb"><span class="tex">A</span>:</span> <span class="nb"><span class="tex">2</span>,</span> <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">5</span>.</span></p>
+<p><strong>The eigenvector for <span class="nb"><span class="tex">\lambda = 2</span>.</span></strong></p>
+<div class="eq"><div class="tex display">A - 2I = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}</div></div>
+<p>The three rows say <span class="nb"><span class="tex">v_2 = 0</span>,</span> then <span class="nb"><span class="tex">v_2 + v_3 = 0</span>,</span> then <span class="nb"><span class="tex">3v_3 = 0</span>.</span> So <span class="nb"><span class="tex">v_2 = v_3 = 0</span>,</span> and <span class="nb"><span class="tex">v_1</span></span> is free:</p>
+<div class="eq"><div class="tex display">\mathbf{v} = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}</div></div>
+<p><strong>The eigenvector for <span class="nb"><span class="tex">\lambda = 3</span>.</span></strong></p>
+<div class="eq"><div class="tex display">A - 3I = \begin{bmatrix} -1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}</div></div>
+<p>The last two rows give <span class="nb"><span class="tex">v_3 = 0</span>.</span> The first row gives <span class="nb"><span class="tex">v_1 = v_2</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{v} = \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}</div></div>
+<p><strong>The eigenvector for <span class="nb"><span class="tex">\lambda = 5</span>.</span></strong></p>
+<div class="eq"><div class="tex display">A - 5I = \begin{bmatrix} -3 &amp; 1 &amp; 0 \\ 0 &amp; -2 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<p>Now <span class="nb"><span class="tex">v_3</span></span> is free. The second row gives <span class="nb"><span class="tex">v_3 = 2v_2</span>,</span> and the first gives <span class="nb"><span class="tex">v_2 = 3v_1</span>.</span> Taking <span class="nb"><span class="tex">v_1 = 1</span>,</span></p>
+<div class="eq"><div class="tex display">\mathbf{v} = \begin{bmatrix} 1 \\ 3 \\ 6 \end{bmatrix}</div></div>
+<p><em>Check the last one.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A\begin{bmatrix} 1 \\ 3 \\ 6 \end{bmatrix} &amp;= \begin{bmatrix} 2 + 3 \\ 9 + 6 \\ 30 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 5 \\ 15 \\ 30 \end{bmatrix} = 5\begin{bmatrix} 1 \\ 3 \\ 6 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The three eigenvalues are different, so the three eigenvectors are independent.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex4">
+  <div class="prob-head"><span class="pn">Exercise 4</span></div>
+  <div class="prob-body"><p>Let</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Show that <span class="nb"><span class="tex">\lambda = 1</span></span> is an eigenvalue of <span class="nb"><span class="tex">A</span>,</span> and find a basis for its eigenspace. (Look at <span class="nb"><span class="tex">A - I</span>.)</span></p>
+</li>
+<li>
+<p>(b) Use the trace to find the remaining eigenvalue, and find an eigenvector for it.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Look at <span class="nb"><span class="tex">A - I</span>.</span></em> Subtracting <span class="nb"><span class="tex">1</span></span> from each diagonal entry leaves the matrix whose entries are all <span class="nb"><span class="tex">1</span>:</span></p>
+<div class="eq"><div class="tex display">A - I = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}</div></div>
+<p>Its three rows are equal, so it is singular. That makes <span class="nb"><span class="tex">\lambda = 1</span></span> an eigenvalue.</p>
+<p><em>The eigenspace</em> is the null space of <span class="nb"><span class="tex">A - I</span>.</span> All three rows give the same equation,</p>
+<div class="eq"><div class="tex display">v_1 + v_2 + v_3 = 0</div></div>
+<p>with <span class="nb"><span class="tex">v_2</span></span> and <span class="nb"><span class="tex">v_3</span></span> free. The two special solutions are a basis:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} -1 \\ 1 \\ 0 \end{bmatrix}, \qquad \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix}</div></div>
+<p>The eigenspace is a plane. The eigenvalue <span class="nb"><span class="tex">1</span></span> has two independent eigenvectors, so it counts twice.</p>
+<p><strong>(b)</strong> <em>Use the trace.</em> The three eigenvalues add up to the trace, which is <span class="nb"><span class="tex">2 + 2 + 2 = 6</span>.</span> Two of them are <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">1</span>,</span> so the third is</p>
+<div class="eq"><div class="tex display">\lambda = 6 - 1 - 1 = 4</div></div>
+<p><em>Its eigenvector.</em></p>
+<div class="eq"><div class="tex display">A - 4I = \begin{bmatrix} -2 &amp; 1 &amp; 1 \\ 1 &amp; -2 &amp; 1 \\ 1 &amp; 1 &amp; -2 \end{bmatrix}</div></div>
+<p>Each row adds up to zero, so the vector <span class="nb"><span class="tex">(1, 1, 1)</span></span> is in the null space:</p>
+<div class="eq"><div class="tex display">\mathbf{v} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}</div></div>
+<p><em>Check.</em> Each row of <span class="nb"><span class="tex">A</span></span> adds up to <span class="nb"><span class="tex">4</span>,</span> so <span class="nb"><span class="tex">A</span></span> sends <span class="nb"><span class="tex">(1, 1, 1)</span></span> to <span class="nb"><span class="tex">(4, 4, 4)</span>,</span> which is <span class="nb"><span class="tex">4</span></span> times <span class="nb"><span class="tex">(1, 1, 1)</span>.</span></p>
+<p><em>A second check.</em> The product of the eigenvalues should be the determinant. Expanding along the first row,</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A) &amp;= 2(4 - 1) - 1(2 - 1) + 1(1 - 2) \\
+&amp;= 6 - 1 - 1 = 4
+\end{aligned}</div></div>
+<p>and <span class="nb"><span class="tex">(1)(1)(4) = 4</span></span> as well.</p>
+<p><strong>What the answer shows.</strong> The eigenvector <span class="nb"><span class="tex">(1, 1, 1)</span></span> is perpendicular to the plane <span class="nb"><span class="tex">v_1 + v_2 + v_3 = 0</span></span> that holds the other eigenvectors. That is no accident. The matrix is symmetric, and Chapter 6 shows that a symmetric matrix always has perpendicular eigenvectors.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex5">
+  <div class="prob-head"><span class="pn">Exercise 5</span></div>
+  <div class="prob-body"><p>A <span class="nb"><span class="tex">3 \times 3</span></span> matrix <span class="nb"><span class="tex">A</span></span> has the eigenvalues <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">-3</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Find <span class="nb"><span class="tex">\det(A)</span></span> and <span class="nb"><span class="tex">\operatorname{tr}(A)</span>.</span></p>
+</li>
+<li>
+<p>(b) Find the eigenvalues of <span class="nb"><span class="tex">A^2</span>.</span></p>
+</li>
+<li>
+<p>(c) Find the eigenvalues of <span class="nb"><span class="tex">A^{-1}</span>.</span></p>
+</li>
+<li>
+<p>(d) Find the eigenvalues of <span class="nb"><span class="tex">A + 4I</span>.</span></p>
+</li>
+<li>
+<p>(e) Is <span class="nb"><span class="tex">A + 3I</span></span> invertible?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The determinant is the product of the eigenvalues, and the trace is their sum.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A) &amp;= (1)(2)(-3) = -6 \\
+\operatorname{tr}(A) &amp;= 1 + 2 - 3 = 0
+\end{aligned}</div></div>
+<p><strong>(b)</strong> <em>Square each eigenvalue.</em> If <span class="nb"><span class="tex">A\mathbf{v} = \lambda\mathbf{v}</span>,</span> then</p>
+<div class="eq"><div class="tex display">A^2\mathbf{v} = A(\lambda\mathbf{v}) = \lambda\,A\mathbf{v} = \lambda^2\mathbf{v}</div></div>
+<p>So <span class="nb"><span class="tex">A^2</span></span> has the same eigenvectors, with the eigenvalues <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">4</span></span> and <span class="nb"><span class="tex">9</span>.</span></p>
+<p><strong>(c)</strong> <em>Take reciprocals.</em> Multiply <span class="nb"><span class="tex">A\mathbf{v} = \lambda\mathbf{v}</span></span> by <span class="nb"><span class="tex">A^{-1}</span>,</span> and then divide by <span class="nb"><span class="tex">\lambda</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{v} = \lambda\,A^{-1}\mathbf{v} \qquad\Longrightarrow\qquad A^{-1}\mathbf{v} = \frac{1}{\lambda}\,\mathbf{v}</div></div>
+<p>So <span class="nb"><span class="tex">A^{-1}</span></span> has the eigenvalues <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">\tfrac{1}{2}</span></span> and <span class="nb"><span class="tex">-\tfrac{1}{3}</span>.</span> No eigenvalue of <span class="nb"><span class="tex">A</span></span> is zero, so <span class="nb"><span class="tex">A</span></span> is invertible and the division is allowed.</p>
+<p><strong>(d)</strong> <em>Add <span class="nb"><span class="tex">4</span></span> to each eigenvalue.</em></p>
+<div class="eq"><div class="tex display">(A + 4I)\mathbf{v} = A\mathbf{v} + 4\mathbf{v} = (\lambda + 4)\mathbf{v}</div></div>
+<p>So <span class="nb"><span class="tex">A + 4I</span></span> has the eigenvalues <span class="nb"><span class="tex">5</span>,</span> <span class="nb"><span class="tex">6</span></span> and <span class="nb"><span class="tex">1</span>.</span></p>
+<p><strong>(e)</strong> <em>No.</em> By the same rule, <span class="nb"><span class="tex">A + 3I</span></span> has the eigenvalues <span class="nb"><span class="tex">4</span>,</span> <span class="nb"><span class="tex">5</span></span> and <span class="nb"><span class="tex">-3 + 3 = 0</span>.</span> A matrix with the eigenvalue <span class="nb"><span class="tex">0</span></span> is singular, because there is a nonzero vector <span class="nb"><span class="tex">\mathbf{v}</span></span> with <span class="nb"><span class="tex">(A + 3I)\mathbf{v} = \mathbf{0}</span>.</span> Its determinant is the product <span class="nb"><span class="tex">(4)(5)(0) = 0</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex6">
+  <div class="prob-head"><span class="pn">Exercise 6</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">P</span></span> be the matrix that projects every vector of <span class="nb"><span class="tex">\mathbb{R}^3</span></span> onto the plane <span class="nb"><span class="tex">x + y + z = 0</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Without computing <span class="nb"><span class="tex">P</span>,</span> find its eigenvalues and describe its eigenspaces.</p>
+</li>
+<li>
+<p>(b) What are <span class="nb"><span class="tex">\operatorname{tr}(P)</span></span> and <span class="nb"><span class="tex">\det(P)</span>?</span></p>
+</li>
+<li>
+<p>(c) The matrix <span class="nb"><span class="tex">2P - I</span></span> reflects <span class="nb"><span class="tex">\mathbb{R}^3</span></span> across the plane. Find its eigenvalues and its determinant.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Think about what the projection does to each vector.</em></p>
+<p>A vector that lies in the plane is left alone, <span class="nb"><span class="tex">P\mathbf{v} = \mathbf{v}</span>.</span> So every nonzero vector of the plane is an eigenvector with the eigenvalue <span class="nb"><span class="tex">1</span>.</span> The plane has dimension <span class="nb"><span class="tex">2</span>,</span> so the eigenvalue <span class="nb"><span class="tex">1</span></span> counts twice, and its eigenspace is the plane itself.</p>
+<p>A vector perpendicular to the plane is sent to zero, <span class="nb"><span class="tex">P\mathbf{v} = \mathbf{0} = 0\,\mathbf{v}</span>.</span> The perpendicular direction is that of the normal vector <span class="nb"><span class="tex">(1, 1, 1)</span>.</span> So <span class="nb"><span class="tex">0</span></span> is an eigenvalue, and its eigenspace is the line through <span class="nb"><span class="tex">(1, 1, 1)</span>.</span></p>
+<p>That makes three eigenvalues for a <span class="nb"><span class="tex">3 \times 3</span></span> matrix, so there are no others:</p>
+<div class="eq"><div class="tex display">\lambda = 1, \ 1, \ 0</div></div>
+<p><strong>(b)</strong> <em>Sum and product.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\operatorname{tr}(P) &amp;= 1 + 1 + 0 = 2 \\
+\det(P) &amp;= (1)(1)(0) = 0
+\end{aligned}</div></div>
+<p>The determinant is zero because a projection flattens space onto a plane, and that cannot be undone. The trace of a projection matrix is always the dimension of the subspace it projects onto.</p>
+<p><em>Check with the matrix itself.</em> The projection onto this plane is the identity minus the projection onto the line through <span class="nb"><span class="tex">(1, 1, 1)</span>:</span></p>
+<div class="eq"><div class="tex display">P = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 &amp; -1 \\ -1 &amp; 2 &amp; -1 \\ -1 &amp; -1 &amp; 2 \end{bmatrix}</div></div>
+<p>Its diagonal entries add up to <span class="nb"><span class="tex">\tfrac{6}{3} = 2</span>.</span></p>
+<p><strong>(c)</strong> <em>Use the eigenvalues of <span class="nb"><span class="tex">P</span>.</span></em> If <span class="nb"><span class="tex">P\mathbf{v} = \lambda\mathbf{v}</span>,</span> then</p>
+<div class="eq"><div class="tex display">(2P - I)\mathbf{v} = 2\lambda\mathbf{v} - \mathbf{v} = (2\lambda - 1)\mathbf{v}</div></div>
+<p>So the eigenvalues of the reflection are <span class="nb"><span class="tex">2(1) - 1 = 1</span>,</span> twice, and <span class="nb"><span class="tex">2(0) - 1 = -1</span>:</span></p>
+<div class="eq"><div class="tex display">\lambda = 1, \ 1, \ -1</div></div>
+<p>This is what a mirror does. Vectors in the plane of the mirror stay where they are, and the perpendicular direction is reversed.</p>
+<p><em>The determinant</em> is the product of the eigenvalues, <span class="nb"><span class="tex">(1)(1)(-1) = -1</span>.</span> A reflection does not change volumes, and it turns space inside out.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex7">
+  <div class="prob-head"><span class="pn">Exercise 7</span></div>
+  <div class="prob-body"><p><em>(Find the error.)</em> A student is asked for the eigenvalues of</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}</div></div>
+<p>The student subtracts <span class="nb"><span class="tex">3</span></span> times row 1 from row 2, obtains the triangular matrix</p>
+<div class="eq"><div class="tex display">U = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -2 \end{bmatrix}</div></div>
+<p>and reports the eigenvalues <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">-2</span>,</span> “the diagonal entries”.</p>
+<ul class="parts">
+<li>
+<p>(a) Show that neither <span class="nb"><span class="tex">1</span></span> nor <span class="nb"><span class="tex">-2</span></span> is an eigenvalue of <span class="nb"><span class="tex">A</span>,</span> and find the true eigenvalues.</p>
+</li>
+<li>
+<p>(b) What went wrong?</p>
+</li>
+<li>
+<p>(c) What do the student’s two numbers have in common with the true eigenvalues?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>Test the two numbers.</em> A number <span class="nb"><span class="tex">\lambda</span></span> is an eigenvalue of <span class="nb"><span class="tex">A</span></span> exactly when <span class="nb"><span class="tex">\det(A - \lambda I) = 0</span>.</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - I) &amp;= \begin{vmatrix} 0 &amp; 2 \\ 3 &amp; 3 \end{vmatrix} = -6 \\[6pt]
+\det(A + 2I) &amp;= \begin{vmatrix} 3 &amp; 2 \\ 3 &amp; 6 \end{vmatrix} = 12
+\end{aligned}</div></div>
+<p>Neither determinant is zero, so neither <span class="nb"><span class="tex">1</span></span> nor <span class="nb"><span class="tex">-2</span></span> is an eigenvalue of <span class="nb"><span class="tex">A</span>.</span></p>
+<p><em>The true eigenvalues.</em> The characteristic equation is</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (1 - \lambda)(4 - \lambda) - 6 \\
+&amp;= \lambda^2 - 5\lambda - 2 = 0
+\end{aligned}</div></div>
+<p>and the quadratic formula gives</p>
+<div class="eq"><div class="tex display">\lambda = \frac{5 \pm \sqrt{25 + 8}}{2} = \frac{5 \pm \sqrt{33}}{2}</div></div>
+<p>These are approximately <span class="nb"><span class="tex">5.37</span></span> and <span class="nb"><span class="tex">-0.37</span>.</span></p>
+<p><strong>(b)</strong> <em>Row operations change the eigenvalues.</em> The numbers <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">-2</span></span> are the eigenvalues of <span class="nb"><span class="tex">U</span>,</span> because <span class="nb"><span class="tex">U</span></span> is triangular. But <span class="nb"><span class="tex">U</span></span> is a different matrix from <span class="nb"><span class="tex">A</span>.</span></p>
+<p>Elimination keeps the solutions of <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{0}</span>,</span> and it keeps the row space. It does not keep the equation <span class="nb"><span class="tex">A\mathbf{v} = \lambda\mathbf{v}</span>,</span> in which the matrix stands on one side only. Eigenvalues have to come from the characteristic equation of <span class="nb"><span class="tex">A</span></span> itself.</p>
+<p><strong>(c)</strong> <em>The product.</em> The diagonal entries of <span class="nb"><span class="tex">U</span></span> are the pivots of <span class="nb"><span class="tex">A</span>.</span> No rows were exchanged, so their product is the determinant of <span class="nb"><span class="tex">A</span>.</span> The product of the eigenvalues is the determinant as well:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(1)(-2) &amp;= -2 \\[4pt]
+\frac{5 + \sqrt{33}}{2} \cdot \frac{5 - \sqrt{33}}{2} &amp;= \frac{25 - 33}{4} = -2
+\end{aligned}</div></div>
+<p>Both equal <span class="nb"><span class="tex">\det(A) = 4 - 6 = -2</span>.</span> The sums are different, though. The pivots add up to <span class="nb"><span class="tex">-1</span>,</span> and the eigenvalues add up to the trace, <span class="nb"><span class="tex">5</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Diagonalization <span class="amp">&amp;</span> Matrix Powers</h3>
+  <p class="exmeta"><a href="#s5-2">§5.2</a> · Exercises 8–13</p>
+</div>
+
+<div class="prob" id="ex8">
+  <div class="prob-head"><span class="pn">Exercise 8</span></div>
+  <div class="prob-body"><p>Diagonalize the matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 2 \end{bmatrix}</div></div>
+<p>That is, find <span class="nb"><span class="tex">P</span></span> and <span class="nb"><span class="tex">D</span></span> with <span class="nb"><span class="tex">A = PDP^{-1}</span>.</span> Check the answer by multiplying out.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the eigenvalues.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (1 - \lambda)(2 - \lambda) - 6 \\
+&amp;= \lambda^2 - 3\lambda - 4 \\
+&amp;= (\lambda - 4)(\lambda + 1)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\lambda_1 = 4</span></span> and <span class="nb"><span class="tex">\lambda_2 = -1</span>.</span></p>
+<p><strong>Step 2: the eigenvectors.</strong> For <span class="nb"><span class="tex">\lambda_1 = 4</span>,</span></p>
+<div class="eq"><div class="tex display">A - 4I = \begin{bmatrix} -3 &amp; 2 \\ 3 &amp; -2 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">3v_1 = 2v_2</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_1 = (2, 3)</span>.</span></p>
+<p>For <span class="nb"><span class="tex">\lambda_2 = -1</span>,</span></p>
+<div class="eq"><div class="tex display">A + I = \begin{bmatrix} 2 &amp; 2 \\ 3 &amp; 3 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">v_1 + v_2 = 0</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_2 = (1, -1)</span>.</span></p>
+<p><strong>Step 3: build <span class="nb"><span class="tex">P</span></span> and <span class="nb"><span class="tex">D</span>.</span></strong> The eigenvectors go into the columns of <span class="nb"><span class="tex">P</span>,</span> and the eigenvalues go on the diagonal of <span class="nb"><span class="tex">D</span></span> in the same order:</p>
+<div class="eq"><div class="tex display">P = \begin{bmatrix} 2 &amp; 1 \\ 3 &amp; -1 \end{bmatrix}, \qquad D = \begin{bmatrix} 4 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}</div></div>
+<p><strong>Step 4: the inverse of <span class="nb"><span class="tex">P</span>.</span></strong> The determinant of <span class="nb"><span class="tex">P</span></span> is <span class="nb"><span class="tex">-2 - 3 = -5</span>,</span> so</p>
+<div class="eq"><div class="tex display">P^{-1} = \frac{1}{-5}\begin{bmatrix} -1 &amp; -1 \\ -3 &amp; 2 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} 1 &amp; 1 \\ 3 &amp; -2 \end{bmatrix}</div></div>
+<p><strong>Step 5: check.</strong> Multiplying <span class="nb"><span class="tex">P</span></span> by <span class="nb"><span class="tex">D</span></span> multiplies the columns of <span class="nb"><span class="tex">P</span></span> by <span class="nb"><span class="tex">4</span></span> and by <span class="nb"><span class="tex">-1</span>:</span></p>
+<div class="eq"><div class="tex display">PD = \begin{bmatrix} 8 &amp; -1 \\ 12 &amp; 1 \end{bmatrix}</div></div>
+<p>Then</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+PDP^{-1} &amp;= \frac{1}{5}\begin{bmatrix} 8 &amp; -1 \\ 12 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 \\ 3 &amp; -2 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{5}\begin{bmatrix} 8 - 3 &amp; 8 + 2 \\ 12 + 3 &amp; 12 - 2 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{5}\begin{bmatrix} 5 &amp; 10 \\ 15 &amp; 10 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>which is <span class="nb"><span class="tex">A</span>.</span></p>
+<p><strong>Other answers.</strong> The eigenvectors can be scaled, and the two columns of <span class="nb"><span class="tex">P</span></span> can be listed in the other order, provided the diagonal of <span class="nb"><span class="tex">D</span></span> is reordered to match. Each such choice gives a correct diagonalization.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex9">
+  <div class="prob-head"><span class="pn">Exercise 9</span></div>
+  <div class="prob-body"><p>Use the diagonalization of Exercise 8 to find a formula for <span class="nb"><span class="tex">A^k</span>.</span> Then compute <span class="nb"><span class="tex">A^4</span></span> from the formula, and check it by squaring <span class="nb"><span class="tex">A^2</span>.</span></p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>Step 1: the rule <span class="nb"><span class="tex">A^k = PD^kP^{-1}</span>.</span></strong> In a power of <span class="nb"><span class="tex">A = PDP^{-1}</span>,</span> every inner pair <span class="nb"><span class="tex">P^{-1}P</span></span> cancels, so only <span class="nb"><span class="tex">D</span></span> is raised to the power. And a power of a diagonal matrix is found one entry at a time:</p>
+<div class="eq"><div class="tex display">D^k = \begin{bmatrix} 4^k &amp; 0 \\ 0 &amp; (-1)^k \end{bmatrix}</div></div>
+<p><strong>Step 2: multiply out.</strong> The product <span class="nb"><span class="tex">PD^k</span></span> multiplies the columns of <span class="nb"><span class="tex">P</span></span> by <span class="nb"><span class="tex">4^k</span></span> and by <span class="nb"><span class="tex">(-1)^k</span>:</span></p>
+<div class="eq"><div class="tex display">PD^k = \begin{bmatrix} 2 \cdot 4^k &amp; (-1)^k \\ 3 \cdot 4^k &amp; -(-1)^k \end{bmatrix}</div></div>
+<p>Multiplying on the right by the matrix <span class="nb"><span class="tex">P^{-1}</span></span> of Exercise 8, whose rows are <span class="nb"><span class="tex">\tfrac{1}{5}(1, 1)</span></span> and <span class="nb"><span class="tex">\tfrac{1}{5}(3, -2)</span>,</span> gives the four entries of <span class="nb"><span class="tex">A^k</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\text{row 1:}\quad &amp; \tfrac{1}{5}\big(2 \cdot 4^k + 3(-1)^k\big), \\
+&amp; \tfrac{1}{5}\big(2 \cdot 4^k - 2(-1)^k\big) \\[6pt]
+\text{row 2:}\quad &amp; \tfrac{1}{5}\big(3 \cdot 4^k - 3(-1)^k\big), \\
+&amp; \tfrac{1}{5}\big(3 \cdot 4^k + 2(-1)^k\big)
+\end{aligned}</div></div>
+<p><strong>Step 3: collect the two powers.</strong> Gather the terms with <span class="nb"><span class="tex">4^k</span></span> into one matrix and the terms with <span class="nb"><span class="tex">(-1)^k</span></span> into another:</p>
+<div class="eq"><div class="tex display">A^k = \frac{4^k}{5}\begin{bmatrix} 2 &amp; 2 \\ 3 &amp; 3 \end{bmatrix} + \frac{(-1)^k}{5}\begin{bmatrix} 3 &amp; -2 \\ -3 &amp; 2 \end{bmatrix}</div></div>
+<p><em>Check for <span class="nb"><span class="tex">k = 1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^1 &amp;= \frac{4}{5}\begin{bmatrix} 2 &amp; 2 \\ 3 &amp; 3 \end{bmatrix} - \frac{1}{5}\begin{bmatrix} 3 &amp; -2 \\ -3 &amp; 2 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{5}\begin{bmatrix} 5 &amp; 10 \\ 15 &amp; 10 \end{bmatrix} = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>That is <span class="nb"><span class="tex">A</span>.</span></p>
+<p><strong>Step 4: the fourth power.</strong> With <span class="nb"><span class="tex">k = 4</span>,</span> the powers are <span class="nb"><span class="tex">4^4 = 256</span></span> and <span class="nb"><span class="tex">(-1)^4 = 1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A^4 &amp;= \frac{256}{5}\begin{bmatrix} 2 &amp; 2 \\ 3 &amp; 3 \end{bmatrix} + \frac{1}{5}\begin{bmatrix} 3 &amp; -2 \\ -3 &amp; 2 \end{bmatrix} \\[6pt]
+&amp;= \frac{1}{5}\begin{bmatrix} 515 &amp; 510 \\ 765 &amp; 770 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 103 &amp; 102 \\ 153 &amp; 154 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Step 5: check by squaring.</strong> First <span class="nb"><span class="tex">A^2</span>:</span></p>
+<div class="eq"><div class="tex display">A^2 = \begin{bmatrix} 1 + 6 &amp; 2 + 4 \\ 3 + 6 &amp; 6 + 4 \end{bmatrix} = \begin{bmatrix} 7 &amp; 6 \\ 9 &amp; 10 \end{bmatrix}</div></div>
+<p>Then its square:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(A^2)^2 &amp;= \begin{bmatrix} 49 + 54 &amp; 42 + 60 \\ 63 + 90 &amp; 54 + 100 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 103 &amp; 102 \\ 153 &amp; 154 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The two answers agree.</p>
+<p><strong>What the formula shows.</strong> For large <span class="nb"><span class="tex">k</span></span> the term with <span class="nb"><span class="tex">4^k</span></span> dominates. Each further multiplication by <span class="nb"><span class="tex">A</span></span> then multiplies every entry by about <span class="nb"><span class="tex">4</span>,</span> the larger eigenvalue.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex10">
+  <div class="prob-head"><span class="pn">Exercise 10</span></div>
+  <div class="prob-body"><p>Decide whether each matrix can be diagonalized using real numbers. Explain.</p>
+<div class="eq"><div class="tex display">\text{(a)}\quad \begin{bmatrix} 3 &amp; 1 \\ 0 &amp; 3 \end{bmatrix}
+\qquad\quad
+\text{(b)}\quad \begin{bmatrix} 3 &amp; 1 \\ 0 &amp; 2 \end{bmatrix}</div></div>
+<div class="eq"><div class="tex display">\text{(c)}\quad \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}
+\qquad\quad
+\text{(d)}\quad \begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>A real <span class="nb"><span class="tex">2 \times 2</span></span> matrix can be diagonalized with real numbers exactly when it has two independent real eigenvectors.</p>
+<p><strong>(a)</strong> <em>No.</em> The matrix is triangular, so its eigenvalues are <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">3</span>:</span> one eigenvalue, repeated. Its eigenvectors solve <span class="nb"><span class="tex">(A - 3I)\mathbf{v} = \mathbf{0}</span>,</span> and</p>
+<div class="eq"><div class="tex display">A - 3I = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}</div></div>
+<p>This says only that <span class="nb"><span class="tex">v_2 = 0</span>.</span> The eigenvectors are the multiples of <span class="nb"><span class="tex">(1, 0)</span>.</span> That is one line, where two independent directions are needed. There are not enough eigenvectors to fill the columns of an invertible matrix <span class="nb"><span class="tex">P</span>.</span></p>
+<p><strong>(b)</strong> <em>Yes.</em> The eigenvalues <span class="nb"><span class="tex">3</span></span> and <span class="nb"><span class="tex">2</span></span> are different, and eigenvectors that belong to different eigenvalues are independent. They are <span class="nb"><span class="tex">(1, 0)</span></span> for <span class="nb"><span class="tex">\lambda = 3</span></span> and <span class="nb"><span class="tex">(1, -1)</span></span> for <span class="nb"><span class="tex">\lambda = 2</span>,</span> so one diagonalization is</p>
+<div class="eq"><div class="tex display">P = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}, \qquad D = \begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}</div></div>
+<p><strong>(c)</strong> <em>Yes.</em> The matrix is <span class="nb"><span class="tex">3I</span>,</span> which is diagonal already: take <span class="nb"><span class="tex">P = I</span></span> and <span class="nb"><span class="tex">D = 3I</span>.</span> It has the same repeated eigenvalue as the matrix of part (a). But now <span class="nb"><span class="tex">A - 3I</span></span> is the zero matrix, so every nonzero vector is an eigenvector, and two independent ones are easy to find.</p>
+<p>Parts (a) and (c) show that a repeated eigenvalue settles nothing by itself. What matters is the number of independent eigenvectors.</p>
+<p><strong>(d)</strong> <em>Not with real numbers.</em> The characteristic equation is</p>
+<div class="eq"><div class="tex display">\det(A - \lambda I) = \begin{vmatrix} -\lambda &amp; 1 \\ -1 &amp; -\lambda \end{vmatrix} = \lambda^2 + 1 = 0</div></div>
+<p>It has no real solution. Its roots are <span class="nb"><span class="tex">\lambda = i</span></span> and <span class="nb"><span class="tex">\lambda = -i</span>.</span></p>
+<p>Geometrically, the matrix turns the plane through <span class="nb"><span class="tex">90^\circ</span></span> clockwise. It moves every nonzero vector off its own line, so no real vector can be an eigenvector. If complex numbers are allowed, the two different eigenvalues <span class="nb"><span class="tex">i</span></span> and <span class="nb"><span class="tex">-i</span></span> do give a diagonalization.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex11">
+  <div class="prob-head"><span class="pn">Exercise 11</span></div>
+  <div class="prob-body"><p>True or false? Give a reason or a counterexample.</p>
+<ul class="parts">
+<li>
+<p>(a) Every invertible matrix can be diagonalized.</p>
+</li>
+<li>
+<p>(b) Every matrix that can be diagonalized is invertible.</p>
+</li>
+<li>
+<p>(c) If <span class="nb"><span class="tex">A</span></span> can be diagonalized, then so can <span class="nb"><span class="tex">A^2</span>.</span></p>
+</li>
+<li>
+<p>(d) A <span class="nb"><span class="tex">3 \times 3</span></span> matrix with the eigenvalues <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">2</span></span> and <span class="nb"><span class="tex">3</span></span> can be diagonalized.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>False.</em> Invertibility asks whether <span class="nb"><span class="tex">0</span></span> is an eigenvalue. Diagonalizability asks whether there are enough eigenvectors. These are different questions. The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}</div></div>
+<p>is invertible, since <span class="nb"><span class="tex">\det(A) = 1</span>.</span> But its only eigenvalue is <span class="nb"><span class="tex">1</span>,</span> and <span class="nb"><span class="tex">(A - I)\mathbf{v} = \mathbf{0}</span></span> says that <span class="nb"><span class="tex">v_2 = 0</span>.</span> Its eigenvectors fill only the line through <span class="nb"><span class="tex">(1, 0)</span>,</span> so it cannot be diagonalized.</p>
+<p><strong>(b)</strong> <em>False.</em> The matrix</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}</div></div>
+<p>is diagonal already, so it can certainly be diagonalized. But <span class="nb"><span class="tex">0</span></span> is one of its eigenvalues and its determinant is <span class="nb"><span class="tex">0</span>,</span> so it is not invertible.</p>
+<p><strong>(c)</strong> <em>True.</em> If <span class="nb"><span class="tex">A = PDP^{-1}</span>,</span> then</p>
+<div class="eq"><div class="tex display">A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}</div></div>
+<p>and <span class="nb"><span class="tex">D^2</span></span> is diagonal. The same matrix <span class="nb"><span class="tex">P</span></span> diagonalizes <span class="nb"><span class="tex">A^2</span>.</span> The eigenvectors are unchanged, and the eigenvalues are squared.</p>
+<p><strong>(d)</strong> <em>True.</em> The three eigenvalues are different, and eigenvectors that belong to different eigenvalues are independent. So the matrix has three independent eigenvectors, which is exactly what a <span class="nb"><span class="tex">3 \times 3</span></span> matrix needs.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex12">
+  <div class="prob-head"><span class="pn">Exercise 12</span></div>
+  <div class="prob-body"><p>Construct a <span class="nb"><span class="tex">2 \times 2</span></span> matrix that has the eigenvalue <span class="nb"><span class="tex">2</span></span> with eigenvector <span class="nb"><span class="tex">(1, 1)</span></span> and the eigenvalue <span class="nb"><span class="tex">5</span></span> with eigenvector <span class="nb"><span class="tex">(1, 2)</span>.</span> Check the answer.</p>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>The idea.</strong> Run the diagonalization backward. If the eigenvectors are the columns of <span class="nb"><span class="tex">P</span></span> and the eigenvalues are on the diagonal of <span class="nb"><span class="tex">D</span>,</span> then the matrix is <span class="nb"><span class="tex">A = PDP^{-1}</span>.</span></p>
+<p><strong>Step 1: the matrices <span class="nb"><span class="tex">P</span>,</span> <span class="nb"><span class="tex">D</span></span> and <span class="nb"><span class="tex">P^{-1}</span>.</span></strong></p>
+<div class="eq"><div class="tex display">P = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}, \qquad D = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}</div></div>
+<p>The determinant of <span class="nb"><span class="tex">P</span></span> is <span class="nb"><span class="tex">2 - 1 = 1</span>,</span> so</p>
+<div class="eq"><div class="tex display">P^{-1} = \begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Step 2: multiply.</strong> The product <span class="nb"><span class="tex">PD</span></span> multiplies the columns of <span class="nb"><span class="tex">P</span></span> by <span class="nb"><span class="tex">2</span></span> and by <span class="nb"><span class="tex">5</span>:</span></p>
+<div class="eq"><div class="tex display">PD = \begin{bmatrix} 2 &amp; 5 \\ 2 &amp; 10 \end{bmatrix}</div></div>
+<p>Then</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A &amp;= \begin{bmatrix} 2 &amp; 5 \\ 2 &amp; 10 \end{bmatrix}\begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 4 - 5 &amp; -2 + 5 \\ 4 - 10 &amp; -2 + 10 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} -1 &amp; 3 \\ -6 &amp; 8 \end{bmatrix}
+\end{aligned}</div></div>
+<p><strong>Step 3: check.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+A\begin{bmatrix} 1 \\ 1 \end{bmatrix} &amp;= \begin{bmatrix} -1 + 3 \\ -6 + 8 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix} \\[6pt]
+A\begin{bmatrix} 1 \\ 2 \end{bmatrix} &amp;= \begin{bmatrix} -1 + 6 \\ -6 + 16 \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix}
+\end{aligned}</div></div>
+<p>The first result is <span class="nb"><span class="tex">2</span></span> times <span class="nb"><span class="tex">(1, 1)</span>,</span> and the second is <span class="nb"><span class="tex">5</span></span> times <span class="nb"><span class="tex">(1, 2)</span>.</span></p>
+<p>Also the trace is <span class="nb"><span class="tex">-1 + 8 = 7 = 2 + 5</span>,</span> and the determinant is <span class="nb"><span class="tex">-8 + 18 = 10 = (2)(5)</span>.</span></p>
+<p><strong>The answer is unique.</strong> A matrix is determined by what it does to a basis, and the two eigenvectors are a basis of the plane.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex13">
+  <div class="prob-head"><span class="pn">Exercise 13</span></div>
+  <div class="prob-body"><p>A sequence is defined by <span class="nb"><span class="tex">G_0 = 0</span>,</span> <span class="nb"><span class="tex">G_1 = 1</span></span> and the rule <span class="nb"><span class="tex">G_{k+2} = G_{k+1} + 2G_k</span>.</span> It begins <span class="nb"><span class="tex">0, 1, 1, 3, 5, 11, 21</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Write the rule as <span class="nb"><span class="tex">\mathbf{u}_{k+1} = A\mathbf{u}_k</span></span> for the vectors <span class="nb"><span class="tex">\mathbf{u}_k = (G_{k+1}, G_k)</span>.</span></p>
+</li>
+<li>
+<p>(b) Find the eigenvalues and eigenvectors of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+<li>
+<p>(c) Find a formula for <span class="nb"><span class="tex">G_k</span>,</span> and check it against the terms listed above.</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The matrix.</em> The vector <span class="nb"><span class="tex">\mathbf{u}_{k+1} = (G_{k+2}, G_{k+1})</span></span> has to be computed from <span class="nb"><span class="tex">\mathbf{u}_k = (G_{k+1}, G_k)</span>.</span> Its first component uses the rule of the sequence, and its second component just copies:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+G_{k+2} &amp;= 1 \cdot G_{k+1} + 2 \cdot G_k \\
+G_{k+1} &amp;= 1 \cdot G_{k+1} + 0 \cdot G_k
+\end{aligned}</div></div>
+<p>The coefficients are the entries of the matrix:</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{bmatrix}</div></div>
+<p>The starting vector is <span class="nb"><span class="tex">\mathbf{u}_0 = (G_1, G_0) = (1, 0)</span>.</span></p>
+<p><strong>(b)</strong> <em>The eigenvalues.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (1 - \lambda)(-\lambda) - 2 \\
+&amp;= \lambda^2 - \lambda - 2 \\
+&amp;= (\lambda - 2)(\lambda + 1)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\lambda_1 = 2</span></span> and <span class="nb"><span class="tex">\lambda_2 = -1</span>.</span></p>
+<p><em>The eigenvectors.</em> For <span class="nb"><span class="tex">\lambda_1 = 2</span>,</span></p>
+<div class="eq"><div class="tex display">A - 2I = \begin{bmatrix} -1 &amp; 2 \\ 1 &amp; -2 \end{bmatrix}</div></div>
+<p>gives <span class="nb"><span class="tex">v_1 = 2v_2</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_1 = (2, 1)</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = -1</span>,</span></p>
+<div class="eq"><div class="tex display">A + I = \begin{bmatrix} 2 &amp; 2 \\ 1 &amp; 1 \end{bmatrix}</div></div>
+<p>gives <span class="nb"><span class="tex">v_1 = -v_2</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_2 = (1, -1)</span>.</span></p>
+<p><strong>(c)</strong> <em>Step 1: write <span class="nb"><span class="tex">\mathbf{u}_0</span></span> in terms of the eigenvectors.</em> We need <span class="tex">c_1(2, 1) + c_2(1, -1) = (1, 0):</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2c_1 + c_2 &amp;= 1 \\
+c_1 - c_2 &amp;= 0
+\end{aligned}</div></div>
+<p>The second equation gives <span class="nb"><span class="tex">c_1 = c_2</span>,</span> and then the first gives <span class="nb"><span class="tex">3c_1 = 1</span>.</span> So <span class="nb"><span class="tex">c_1 = c_2 = \tfrac{1}{3}</span>.</span></p>
+<p><em>Step 2: multiply each eigenvector by the power of its eigenvalue.</em></p>
+<div class="eq"><div class="tex display">\mathbf{u}_k = \frac{2^k}{3}\begin{bmatrix} 2 \\ 1 \end{bmatrix} + \frac{(-1)^k}{3}\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><em>Step 3: read off <span class="nb"><span class="tex">G_k</span>.</span></em> It is the second component of <span class="nb"><span class="tex">\mathbf{u}_k</span>:</span></p>
+<div class="eq"><div class="tex display">G_k = \frac{2^k - (-1)^k}{3}</div></div>
+<p><em>Check.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+G_0 &amp;= \tfrac{1}{3}(1 - 1) = 0 \\
+G_1 &amp;= \tfrac{1}{3}(2 + 1) = 1 \\
+G_2 &amp;= \tfrac{1}{3}(4 - 1) = 1 \\
+G_3 &amp;= \tfrac{1}{3}(8 + 1) = 3 \\
+G_4 &amp;= \tfrac{1}{3}(16 - 1) = 5 \\
+G_5 &amp;= \tfrac{1}{3}(32 + 1) = 11 \\
+G_6 &amp;= \tfrac{1}{3}(64 - 1) = 21
+\end{aligned}</div></div>
+<p>These are the terms listed in the exercise.</p>
+<p><strong>What the formula shows.</strong> The numbers roughly double at each step, because the larger eigenvalue is <span class="nb"><span class="tex">2</span>.</span> The other eigenvalue, <span class="nb"><span class="tex">-1</span>,</span> contributes only the small correction <span class="nb"><span class="tex">\pm\tfrac{1}{3}</span>,</span> which is exactly what is needed to turn <span class="nb"><span class="tex">2^k/3</span></span> into a whole number.</p>
+</div>
+  </details>
+</div>
+
+<div class="exgroup">
+  <h3>Discrete Dynamical Systems <span class="amp">&amp;</span> Markov Chains</h3>
+  <p class="exmeta"><a href="#s5-3">§5.3</a> · Exercises 14–20</p>
+</div>
+
+<div class="prob" id="ex14">
+  <div class="prob-head"><span class="pn">Exercise 14</span></div>
   <div class="prob-body"><p>Find the eigenvalues and steady-state probability vector <span class="nb"><span class="tex">\mathbf{q}</span></span> of the Markov matrix</p>
 <div class="eq"><div class="tex display">M = \begin{bmatrix} 0.8 &amp; 0.3 \\ 0.2 &amp; 0.7 \end{bmatrix}</div></div>
 </div>
@@ -359,12 +867,12 @@ M\mathbf{q} &amp;= \begin{bmatrix} (0.8)(0.6) + (0.3)(0.4) \\ (0.2)(0.6) + (0.7)
   </details>
 </div>
 
-<div class="prob" id="ex2">
-  <div class="prob-head"><span class="pn">Exercise 2</span></div>
-  <div class="prob-body"><p>Using <span class="nb"><span class="tex">M = PDP^{-1}</span>,</span> explain why <span class="nb"><span class="tex">M^k \mathbf{u}_0 \to \mathbf{q}</span></span> as <span class="nb"><span class="tex">k \to \infty</span>.</span></p>
+<div class="prob" id="ex15">
+  <div class="prob-head"><span class="pn">Exercise 15</span></div>
+  <div class="prob-body"><p>For the Markov matrix <span class="nb"><span class="tex">M</span></span> of Exercise 14, use <span class="nb"><span class="tex">M = PDP^{-1}</span></span> to explain why <span class="nb"><span class="tex">M^k \mathbf{u}_0 \to \mathbf{q}</span></span> as <span class="nb"><span class="tex">k \to \infty</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><strong>The second eigenvector.</strong> Exercise 1 found <span class="nb"><span class="tex">\lambda_1 = 1</span></span> with eigenvector <span class="nb"><span class="tex">\mathbf{q}</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 0.5</span>,</span> solve <span class="nb"><span class="tex">(M - 0.5\,I)\,\mathbf{v}_2 = \mathbf{0}</span>:</span></p>
+    <div class="sol"><p><strong>The second eigenvector.</strong> Exercise 14 found <span class="nb"><span class="tex">\lambda_1 = 1</span></span> with eigenvector <span class="nb"><span class="tex">\mathbf{q}</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 0.5</span>,</span> solve <span class="nb"><span class="tex">(M - 0.5\,I)\,\mathbf{v}_2 = \mathbf{0}</span>:</span></p>
 <div class="eq"><div class="tex display">\begin{bmatrix} 0.3 &amp; 0.3 \\ 0.2 &amp; 0.2 \end{bmatrix}
 \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}
 =
@@ -386,6 +894,208 @@ M\mathbf{q} &amp;= \begin{bmatrix} (0.8)(0.6) + (0.3)(0.4) \\ (0.2)(0.6) + (0.7)
 <p><strong>Conclusion.</strong> For every starting probability vector,</p>
 <div class="eq"><div class="tex display">M^k\mathbf{u}_0 \to \mathbf{q} = \begin{bmatrix} 0.6 \\ 0.4 \end{bmatrix}</div></div>
 <p>The steady state does not depend on where the chain starts. The eigenvalue <span class="nb"><span class="tex">0.5</span></span> sets the speed: the distance from the steady state is halved at every step.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex16">
+  <div class="prob-head"><span class="pn">Exercise 16</span></div>
+  <div class="prob-body"><p>For each matrix <span class="nb"><span class="tex">A</span>,</span> describe the long-term behavior of <span class="nb"><span class="tex">\mathbf{u}_{k+1} = A\mathbf{u}_k</span>.</span> Does <span class="nb"><span class="tex">\mathbf{u}_k</span></span> approach zero from every starting point, approach a steady state, grow without bound, or do none of these?</p>
+<div class="eq"><div class="tex display">\text{(a)}\quad \begin{bmatrix} 0.5 &amp; 0.2 \\ 0 &amp; 0.9 \end{bmatrix}
+\qquad\quad
+\text{(b)}\quad \begin{bmatrix} 1.1 &amp; 0 \\ 0.3 &amp; 0.4 \end{bmatrix}</div></div>
+<div class="eq"><div class="tex display">\text{(c)}\quad \begin{bmatrix} 0.6 &amp; 0.4 \\ 0.4 &amp; 0.6 \end{bmatrix}
+\qquad\quad
+\text{(d)}\quad \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</div></div>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>The solution of <span class="nb"><span class="tex">\mathbf{u}_{k+1} = A\mathbf{u}_k</span></span> is <span class="tex">\mathbf{u}_k = c_1\lambda_1^k\mathbf{v}_1 + c_2\lambda_2^k\mathbf{v}_2,</span> so the sizes of the eigenvalues decide everything.</p>
+<p><strong>(a)</strong> <em>Approaches zero.</em> The matrix is triangular, so its eigenvalues are its diagonal entries, <span class="nb"><span class="tex">0.5</span></span> and <span class="nb"><span class="tex">0.9</span>.</span> Both are smaller than <span class="nb"><span class="tex">1</span></span> in absolute value, so both terms die away. From every starting point <span class="nb"><span class="tex">\mathbf{u}_k \to \mathbf{0}</span>,</span> and the system is stable. The decay is slow, because <span class="nb"><span class="tex">0.9^k</span></span> loses only a tenth of its size at each step.</p>
+<p><strong>(b)</strong> <em>Grows without bound.</em> The matrix is triangular, with the eigenvalues <span class="nb"><span class="tex">1.1</span></span> and <span class="nb"><span class="tex">0.4</span>.</span> The term with <span class="nb"><span class="tex">1.1^k</span></span> grows by <span class="nb"><span class="tex">10\%</span></span> at every step, so <span class="nb"><span class="tex">\mathbf{u}_k</span></span> grows without bound from almost every starting point. The only exceptions are the starting vectors with <span class="nb"><span class="tex">c_1 = 0</span>.</span> Those are the multiples of the other eigenvector, <span class="nb"><span class="tex">(0, 1)</span>,</span> and they shrink to zero.</p>
+<p><strong>(c)</strong> <em>Approaches a steady state.</em> The trace is <span class="nb"><span class="tex">1.2</span></span> and the determinant is <span class="nb"><span class="tex">0.36 - 0.16 = 0.2</span>,</span> so the characteristic equation is</p>
+<div class="eq"><div class="tex display">\lambda^2 - 1.2\lambda + 0.2 = (\lambda - 1)(\lambda - 0.2) = 0</div></div>
+<p>The eigenvalues are <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">0.2</span>.</span> The term with <span class="nb"><span class="tex">0.2^k</span></span> dies away quickly, and the term with <span class="nb"><span class="tex">1^k</span></span> does not change. So <span class="nb"><span class="tex">\mathbf{u}_k</span></span> approaches a multiple of the eigenvector for <span class="nb"><span class="tex">\lambda = 1</span>,</span> which is <span class="nb"><span class="tex">(1, 1)</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_k \to c_1\begin{bmatrix} 1 \\ 1 \end{bmatrix}</div></div>
+<p>This is a Markov matrix. Its steady state shares the total equally between the two components.</p>
+<p><strong>(d)</strong> <em>None of these.</em> The characteristic equation is <span class="nb"><span class="tex">\lambda^2 - 1 = 0</span>,</span> so the eigenvalues are <span class="nb"><span class="tex">1</span></span> and <span class="nb"><span class="tex">-1</span>.</span> Neither term dies away, and the term with <span class="nb"><span class="tex">(-1)^k</span></span> changes sign at every step. The matrix exchanges the two components of a vector, so the sequence alternates between two states forever:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} a \\ b \end{bmatrix} \to \begin{bmatrix} b \\ a \end{bmatrix} \to \begin{bmatrix} a \\ b \end{bmatrix} \to \cdots</div></div>
+<p>It does not grow and it does not die out. It settles down only if it starts with <span class="nb"><span class="tex">a = b</span>.</span> An eigenvalue of absolute value exactly <span class="nb"><span class="tex">1</span>,</span> other than <span class="nb"><span class="tex">1</span></span> itself, produces an oscillation that never fades.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex17">
+  <div class="prob-head"><span class="pn">Exercise 17</span></div>
+  <div class="prob-body"><p><em>(Bike sharing.)</em> A city has <span class="nb"><span class="tex">200</span></span> shared bikes and two stations, A and B. Each day, <span class="nb"><span class="tex">30\%</span></span> of the bikes that start the day at A end it at B, and <span class="nb"><span class="tex">10\%</span></span> of the bikes that start at B end at A. The rest return to the station where they started.</p>
+<ul class="parts">
+<li>
+<p>(a) Write the Markov matrix <span class="nb"><span class="tex">M</span>.</span> Find its eigenvalues and the long-run number of bikes at each station.</p>
+</li>
+<li>
+<p>(b) On day <span class="nb"><span class="tex">0</span></span> all <span class="nb"><span class="tex">200</span></span> bikes are at A. Find a formula for the numbers of bikes at the two stations after <span class="nb"><span class="tex">k</span></span> days, and check it for <span class="nb"><span class="tex">k = 1</span></span> and <span class="nb"><span class="tex">k = 2</span>.</span></p>
+</li>
+<li>
+<p>(c) After how many days is the number of bikes at A within <span class="nb"><span class="tex">5</span></span> of its long-run value?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The matrix.</em> Let the state be <span class="tex">\mathbf{u} = (\text{bikes at A}, \text{bikes at B}).</span> Each column of <span class="nb"><span class="tex">M</span></span> says where the bikes of one station go. Of the bikes at A, <span class="nb"><span class="tex">70\%</span></span> stay and <span class="nb"><span class="tex">30\%</span></span> move to B. Of the bikes at B, <span class="nb"><span class="tex">10\%</span></span> move to A and <span class="nb"><span class="tex">90\%</span></span> stay.</p>
+<div class="eq"><div class="tex display">M = \begin{bmatrix} 0.7 &amp; 0.1 \\ 0.3 &amp; 0.9 \end{bmatrix}</div></div>
+<p>Each column adds up to <span class="nb"><span class="tex">1</span>,</span> as it must, because no bike is lost.</p>
+<p><em>The eigenvalues.</em> A Markov matrix always has the eigenvalue <span class="nb"><span class="tex">1</span>.</span> The trace is <span class="nb"><span class="tex">0.7 + 0.9 = 1.6</span>,</span> so the other eigenvalue is</p>
+<div class="eq"><div class="tex display">\lambda_2 = 1.6 - 1 = 0.6</div></div>
+<p><em>The steady state</em> solves <span class="nb"><span class="tex">(M - I)\mathbf{q} = \mathbf{0}</span>,</span> and</p>
+<div class="eq"><div class="tex display">M - I = \begin{bmatrix} -0.3 &amp; 0.1 \\ 0.3 &amp; -0.1 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">q_2 = 3q_1</span>.</span> So the steady state is a multiple of <span class="nb"><span class="tex">(1, 3)</span>:</span> one quarter of the bikes at A, and three quarters at B. With <span class="nb"><span class="tex">200</span></span> bikes, the long-run numbers are</p>
+<div class="eq"><div class="tex display">50 \ \text{at A}, \qquad 150 \ \text{at B}</div></div>
+<p><em>Check.</em> In the steady state, as many bikes go from A to B as from B to A: <span class="nb"><span class="tex">30\%</span></span> of <span class="nb"><span class="tex">50</span></span> is <span class="nb"><span class="tex">15</span></span> bikes, and <span class="nb"><span class="tex">10\%</span></span> of <span class="nb"><span class="tex">150</span></span> is <span class="nb"><span class="tex">15</span></span> bikes.</p>
+<p><strong>(b)</strong> <em>The second eigenvector.</em> For <span class="nb"><span class="tex">\lambda_2 = 0.6</span>,</span></p>
+<div class="eq"><div class="tex display">M - 0.6\,I = \begin{bmatrix} 0.1 &amp; 0.1 \\ 0.3 &amp; 0.3 \end{bmatrix}</div></div>
+<p>so <span class="nb"><span class="tex">v_1 + v_2 = 0</span>,</span> and <span class="nb"><span class="tex">\mathbf{v}_2 = (1, -1)</span>.</span></p>
+<p><em>Split the starting vector.</em> The part along the steady state must carry the whole total of <span class="nb"><span class="tex">200</span></span> bikes, so it is <span class="nb"><span class="tex">(50, 150)</span>.</span> The rest is</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 200 \\ 0 \end{bmatrix} - \begin{bmatrix} 50 \\ 150 \end{bmatrix} = \begin{bmatrix} 150 \\ -150 \end{bmatrix} = 150\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><em>The formula.</em> Each day multiplies the first part by <span class="nb"><span class="tex">1</span></span> and the second part by <span class="nb"><span class="tex">0.6</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_k = \begin{bmatrix} 50 \\ 150 \end{bmatrix} + 150\,(0.6)^k\begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><em>Check for <span class="nb"><span class="tex">k = 1</span>.</span></em> Since <span class="nb"><span class="tex">150(0.6) = 90</span>,</span> the formula gives <span class="nb"><span class="tex">\mathbf{u}_1 = (140, 60)</span>.</span> Directly, <span class="nb"><span class="tex">70\%</span></span> of the <span class="nb"><span class="tex">200</span></span> bikes stay at A and <span class="nb"><span class="tex">30\%</span></span> move to B, which is <span class="nb"><span class="tex">(140, 60)</span>.</span></p>
+<p><em>Check for <span class="nb"><span class="tex">k = 2</span>.</span></em> Since <span class="nb"><span class="tex">150(0.36) = 54</span>,</span> the formula gives <span class="nb"><span class="tex">\mathbf{u}_2 = (104, 96)</span>.</span> Directly,</p>
+<div class="eq"><div class="tex display">M\begin{bmatrix} 140 \\ 60 \end{bmatrix} = \begin{bmatrix} 98 + 6 \\ 42 + 54 \end{bmatrix} = \begin{bmatrix} 104 \\ 96 \end{bmatrix}</div></div>
+<p><strong>(c)</strong> <em>The distance to the steady state.</em> After <span class="nb"><span class="tex">k</span></span> days station A has <span class="nb"><span class="tex">50 + 150(0.6)^k</span></span> bikes, which is <span class="nb"><span class="tex">150(0.6)^k</span></span> more than its long-run value. That excess is multiplied by <span class="nb"><span class="tex">0.6</span></span> every day. For <span class="nb"><span class="tex">k = 0, 1, \dots, 7</span></span> it is about</p>
+<div class="eq"><div class="tex display">150,\ \ 90,\ \ 54,\ \ 32.4,\ \ 19.4,\ \ 11.7,\ \ 7.0,\ \ 4.2</div></div>
+<p>It first drops below <span class="nb"><span class="tex">5</span></span> on day <span class="nb"><span class="tex">7</span>.</span></p>
+<p><em>With logarithms.</em> The condition <span class="nb"><span class="tex">150(0.6)^k \lt 5</span></span> says <span class="nb"><span class="tex">(0.6)^k \lt \tfrac{1}{30}</span>,</span> that is,</p>
+<div class="eq"><div class="tex display">k \gt \frac{\ln 30}{\ln(1/0.6)} \approx \frac{3.40}{0.51} \approx 6.7</div></div>
+<p>So the first whole number of days is <span class="nb"><span class="tex">k = 7</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex18">
+  <div class="prob-head"><span class="pn">Exercise 18</span></div>
+  <div class="prob-body"><p><em>(Three states.)</em> A robot vacuum cleaner moves among three rooms. Each minute it stays in the room it is in with probability <span class="nb"><span class="tex">\tfrac{1}{2}</span>,</span> and it moves to each of the other two rooms with probability <span class="nb"><span class="tex">\tfrac{1}{4}</span>.</span></p>
+<ul class="parts">
+<li>
+<p>(a) Write the Markov matrix <span class="nb"><span class="tex">M</span>.</span></p>
+</li>
+<li>
+<p>(b) Show that <span class="nb"><span class="tex">\mathbf{q} = (\tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3})</span></span> is the steady state.</p>
+</li>
+<li>
+<p>(c) Find the other eigenvalues of <span class="nb"><span class="tex">M</span>.</span> (Look at <span class="nb"><span class="tex">M - \tfrac{1}{4}I</span>.)</span> How quickly does the chain approach the steady state?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The matrix.</em> Number the rooms <span class="nb"><span class="tex">1</span>,</span> <span class="nb"><span class="tex">2</span>,</span> <span class="nb"><span class="tex">3</span>.</span> Column <span class="nb"><span class="tex">j</span></span> holds the probabilities of where the cleaner goes from room <span class="nb"><span class="tex">j</span>:</span> <span class="nb"><span class="tex">\tfrac{1}{2}</span></span> on the diagonal, for staying, and <span class="nb"><span class="tex">\tfrac{1}{4}</span></span> for each of the other two rooms.</p>
+<div class="eq"><div class="tex display">M = \begin{bmatrix} 1/2 &amp; 1/4 &amp; 1/4 \\ 1/4 &amp; 1/2 &amp; 1/4 \\ 1/4 &amp; 1/4 &amp; 1/2 \end{bmatrix}</div></div>
+<p>No entry is negative, and each column adds up to <span class="nb"><span class="tex">\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4} = 1</span>.</span> It is a Markov matrix.</p>
+<p><strong>(b)</strong> <em>Multiply.</em> Each <em>row</em> of <span class="nb"><span class="tex">M</span></span> adds up to <span class="nb"><span class="tex">1</span></span> as well. So multiplying <span class="nb"><span class="tex">M</span></span> by a vector whose components are all equal returns the same vector. Each component of <span class="nb"><span class="tex">M\mathbf{q}</span></span> is</p>
+<div class="eq"><div class="tex display">\tfrac{1}{3}\left(\tfrac{1}{2} + \tfrac{1}{4} + \tfrac{1}{4}\right) = \tfrac{1}{3}</div></div>
+<p>So <span class="nb"><span class="tex">M\mathbf{q} = \mathbf{q}</span>.</span> The components of <span class="nb"><span class="tex">\mathbf{q}</span></span> are positive and add up to <span class="nb"><span class="tex">1</span>,</span> so <span class="nb"><span class="tex">\mathbf{q}</span></span> is the steady-state probability vector.</p>
+<p>In the long run the cleaner spends one third of its time in each room, which is what the symmetry of the rules suggests.</p>
+<p><strong>(c)</strong> <em>Look at <span class="nb"><span class="tex">M - \tfrac{1}{4}I</span>.</span></em> Subtracting <span class="nb"><span class="tex">\tfrac{1}{4}</span></span> from each diagonal entry leaves a matrix whose entries are all <span class="nb"><span class="tex">\tfrac{1}{4}</span>:</span></p>
+<div class="eq"><div class="tex display">M - \tfrac{1}{4}I = \frac{1}{4}\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}</div></div>
+<p>Its rows are equal, so it is singular, and <span class="nb"><span class="tex">\lambda = \tfrac{1}{4}</span></span> is an eigenvalue. Its null space is the plane <span class="nb"><span class="tex">v_1 + v_2 + v_3 = 0</span>,</span> which has dimension <span class="nb"><span class="tex">2</span>,</span> so this eigenvalue counts twice. Together with <span class="nb"><span class="tex">\lambda = 1</span></span> that makes three:</p>
+<div class="eq"><div class="tex display">\lambda = 1, \quad \tfrac{1}{4}, \quad \tfrac{1}{4}</div></div>
+<p><em>Check with the trace.</em> The eigenvalues add up to <span class="nb"><span class="tex">1 + \tfrac{1}{4} + \tfrac{1}{4} = \tfrac{3}{2}</span>,</span> and the diagonal entries of <span class="nb"><span class="tex">M</span></span> add up to <span class="nb"><span class="tex">\tfrac{1}{2} + \tfrac{1}{2} + \tfrac{1}{2} = \tfrac{3}{2}</span>.</span></p>
+<p><em>How quickly.</em> Write a starting probability vector as <span class="nb"><span class="tex">\mathbf{u}_0 = \mathbf{q} + (\mathbf{u}_0 - \mathbf{q})</span>.</span> The components of <span class="nb"><span class="tex">\mathbf{u}_0 - \mathbf{q}</span></span> add up to <span class="nb"><span class="tex">1 - 1 = 0</span>,</span> so that vector lies in the plane of eigenvectors for <span class="nb"><span class="tex">\lambda = \tfrac{1}{4}</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">\mathbf{u}_k = \mathbf{q} + \left(\tfrac{1}{4}\right)^k(\mathbf{u}_0 - \mathbf{q})</div></div>
+<p>The distance from the steady state is divided by <span class="nb"><span class="tex">4</span></span> every minute.</p>
+<p><em>An example.</em> If the cleaner starts in room 1, then <span class="nb"><span class="tex">\mathbf{u}_0 = (1, 0, 0)</span>,</span> and after one minute</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{u}_1 &amp;= \begin{bmatrix} 1/3 \\ 1/3 \\ 1/3 \end{bmatrix} + \frac{1}{4}\begin{bmatrix} 2/3 \\ -1/3 \\ -1/3 \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 1/2 \\ 1/4 \\ 1/4 \end{bmatrix}
+\end{aligned}</div></div>
+<p>That is the first column of <span class="nb"><span class="tex">M</span>,</span> as it should be. After five minutes each probability is within <span class="nb"><span class="tex">\tfrac{2}{3} \cdot 4^{-5} \approx 0.0007</span></span> of <span class="nb"><span class="tex">\tfrac{1}{3}</span>.</span></p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex19">
+  <div class="prob-head"><span class="pn">Exercise 19</span></div>
+  <div class="prob-body"><p>Let <span class="nb"><span class="tex">M</span></span> be a Markov matrix. Prove each statement.</p>
+<ul class="parts">
+<li>
+<p>(a) For every vector <span class="nb"><span class="tex">\mathbf{u}</span>,</span> the components of <span class="nb"><span class="tex">M\mathbf{u}</span></span> add up to the same total as the components of <span class="nb"><span class="tex">\mathbf{u}</span>.</span></p>
+</li>
+<li>
+<p>(b) If <span class="nb"><span class="tex">M\mathbf{v} = \lambda\mathbf{v}</span></span> with <span class="nb"><span class="tex">\lambda \neq 1</span>,</span> then the components of <span class="nb"><span class="tex">\mathbf{v}</span></span> add up to zero.</p>
+</li>
+<li>
+<p>(c) Suppose <span class="tex">\mathbf{u}_0 = c_1\mathbf{q} + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n,</span> where <span class="nb"><span class="tex">\mathbf{q}</span></span> is the steady-state vector, whose components add up to <span class="nb"><span class="tex">1</span>,</span> and <span class="nb"><span class="tex">\mathbf{v}_2, \dots, \mathbf{v}_n</span></span> are eigenvectors for eigenvalues different from <span class="nb"><span class="tex">1</span>.</span> Then <span class="nb"><span class="tex">c_1</span></span> is the sum of the components of <span class="nb"><span class="tex">\mathbf{u}_0</span>.</span></p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p>Write <span class="nb"><span class="tex">\mathbf{1}</span></span> for the vector whose components are all <span class="nb"><span class="tex">1</span>.</span> The sum of the components of a vector <span class="nb"><span class="tex">\mathbf{u}</span></span> is then the dot product <span class="nb"><span class="tex">\mathbf{1}^T\mathbf{u}</span>.</span> And the statement “each column of <span class="nb"><span class="tex">M</span></span> adds up to <span class="nb"><span class="tex">1</span>”</span> says that the row <span class="nb"><span class="tex">\mathbf{1}^T</span></span> times <span class="nb"><span class="tex">M</span></span> is the row <span class="nb"><span class="tex">\mathbf{1}^T</span></span> again:</p>
+<div class="eq"><div class="tex display">\mathbf{1}^TM = \mathbf{1}^T</div></div>
+<p><strong>(a)</strong> <em>Proof.</em> The sum of the components of <span class="nb"><span class="tex">M\mathbf{u}</span></span> is</p>
+<div class="eq"><div class="tex display">\mathbf{1}^T(M\mathbf{u}) = (\mathbf{1}^TM)\mathbf{u} = \mathbf{1}^T\mathbf{u}</div></div>
+<p>which is the sum of the components of <span class="nb"><span class="tex">\mathbf{u}</span>.</span></p>
+<p>In words: column <span class="nb"><span class="tex">j</span></span> of <span class="nb"><span class="tex">M</span></span> shares out the amount <span class="nb"><span class="tex">u_j</span></span> among the states, in fractions that add up to <span class="nb"><span class="tex">1</span>.</span> Nothing is created, and nothing is lost.</p>
+<p><strong>(b)</strong> <em>Proof.</em> Apply part (a) to the eigenvector <span class="nb"><span class="tex">\mathbf{v}</span>.</span> The components of <span class="nb"><span class="tex">M\mathbf{v}</span></span> add up to the same total as those of <span class="nb"><span class="tex">\mathbf{v}</span>.</span> But <span class="nb"><span class="tex">M\mathbf{v} = \lambda\mathbf{v}</span>,</span> whose components add up to <span class="nb"><span class="tex">\lambda</span></span> times that total:</p>
+<div class="eq"><div class="tex display">\mathbf{1}^T\mathbf{v} = \mathbf{1}^T(M\mathbf{v}) = \mathbf{1}^T(\lambda\mathbf{v}) = \lambda\,\mathbf{1}^T\mathbf{v}</div></div>
+<p>Bring everything to one side:</p>
+<div class="eq"><div class="tex display">(1 - \lambda)\,\mathbf{1}^T\mathbf{v} = 0</div></div>
+<p>Since <span class="nb"><span class="tex">\lambda \neq 1</span>,</span> the factor <span class="nb"><span class="tex">1 - \lambda</span></span> is not zero. So <span class="nb"><span class="tex">\mathbf{1}^T\mathbf{v} = 0</span>:</span> the components of <span class="nb"><span class="tex">\mathbf{v}</span></span> add up to zero.</p>
+<p><strong>(c)</strong> <em>Proof.</em> Add up the components on both sides of</p>
+<div class="eq"><div class="tex display">\mathbf{u}_0 = c_1\mathbf{q} + c_2\mathbf{v}_2 + \dots + c_n\mathbf{v}_n</div></div>
+<p>The components of <span class="nb"><span class="tex">\mathbf{q}</span></span> add up to <span class="nb"><span class="tex">1</span>.</span> By part (b), the components of each of <span class="nb"><span class="tex">\mathbf{v}_2, \dots, \mathbf{v}_n</span></span> add up to <span class="nb"><span class="tex">0</span>.</span> So</p>
+<div class="eq"><div class="tex display">\mathbf{1}^T\mathbf{u}_0 = c_1(1) + c_2(0) + \dots + c_n(0) = c_1</div></div>
+<p><em>What it means.</em> When the other eigenvalues are smaller than <span class="nb"><span class="tex">1</span></span> in absolute value, <span class="nb"><span class="tex">M^k\mathbf{u}_0</span></span> approaches <span class="nb"><span class="tex">c_1\mathbf{q}</span>.</span> So the limit depends on the starting vector only through its total. Two starting distributions with the same total end at the same steady state, and a probability vector, whose total is <span class="nb"><span class="tex">1</span>,</span> always ends at <span class="nb"><span class="tex">\mathbf{q}</span></span> itself.</p>
+</div>
+  </details>
+</div>
+
+<div class="prob" id="ex20">
+  <div class="prob-head"><span class="pn">Exercise 20</span></div>
+  <div class="prob-body"><p><em>(A growing population.)</em> A population of animals is counted once a year, as a vector <span class="tex">\mathbf{u} = (\text{juveniles}, \text{adults}).</span> Each adult produces <span class="nb"><span class="tex">3</span></span> juveniles a year. Half of the juveniles survive to become adults, and half of the adults survive the year. So <span class="nb"><span class="tex">\mathbf{u}_{k+1} = A\mathbf{u}_k</span></span> with</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 0 &amp; 3 \\ 0.5 &amp; 0.5 \end{bmatrix}</div></div>
+<ul class="parts">
+<li>
+<p>(a) Find the eigenvalues and eigenvectors of <span class="nb"><span class="tex">A</span>.</span></p>
+</li>
+<li>
+<p>(b) Starting from <span class="nb"><span class="tex">100</span></span> adults and no juveniles, <span class="nb"><span class="tex">\mathbf{u}_0 = (0, 100)</span>,</span> find a formula for <span class="nb"><span class="tex">\mathbf{u}_k</span>.</span> Check it for <span class="nb"><span class="tex">k = 1</span></span> and <span class="nb"><span class="tex">k = 2</span>.</span></p>
+</li>
+<li>
+<p>(c) In the long run, by what factor does the population grow each year, and what is the ratio of juveniles to adults?</p>
+</li>
+</ul>
+</div>
+  <details><summary>Show solution</summary>
+    <div class="sol"><p><strong>(a)</strong> <em>The eigenvalues.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det(A - \lambda I) &amp;= (-\lambda)(0.5 - \lambda) - (3)(0.5) \\
+&amp;= \lambda^2 - 0.5\lambda - 1.5 \\
+&amp;= (\lambda - 1.5)(\lambda + 1)
+\end{aligned}</div></div>
+<p>So <span class="nb"><span class="tex">\lambda_1 = 1.5</span></span> and <span class="nb"><span class="tex">\lambda_2 = -1</span>.</span></p>
+<p><em>The eigenvectors.</em> For <span class="nb"><span class="tex">\lambda_1 = 1.5</span>,</span></p>
+<div class="eq"><div class="tex display">A - 1.5\,I = \begin{bmatrix} -1.5 &amp; 3 \\ 0.5 &amp; -1 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">v_1 = 2v_2</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_1 = (2, 1)</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = -1</span>,</span></p>
+<div class="eq"><div class="tex display">A + I = \begin{bmatrix} 1 &amp; 3 \\ 0.5 &amp; 1.5 \end{bmatrix}</div></div>
+<p>Both rows say <span class="nb"><span class="tex">v_1 = -3v_2</span>,</span> so <span class="nb"><span class="tex">\mathbf{v}_2 = (3, -1)</span>.</span></p>
+<p><strong>(b)</strong> <em>Write <span class="nb"><span class="tex">\mathbf{u}_0</span></span> in terms of the eigenvectors.</em> We need <span class="tex">c_1(2, 1) + c_2(3, -1) = (0, 100):</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2c_1 + 3c_2 &amp;= 0 \\
+c_1 - c_2 &amp;= 100
+\end{aligned}</div></div>
+<p>The second equation gives <span class="nb"><span class="tex">c_1 = c_2 + 100</span>.</span> Substituting that into the first gives <span class="nb"><span class="tex">5c_2 + 200 = 0</span>.</span> So</p>
+<div class="eq"><div class="tex display">c_2 = -40, \qquad c_1 = 60</div></div>
+<p><em>The formula.</em></p>
+<div class="eq"><div class="tex display">\mathbf{u}_k = 60\,(1.5)^k\begin{bmatrix} 2 \\ 1 \end{bmatrix} - 40\,(-1)^k\begin{bmatrix} 3 \\ -1 \end{bmatrix}</div></div>
+<p><em>Check for <span class="nb"><span class="tex">k = 1</span>.</span></em> The two coefficients are <span class="nb"><span class="tex">60(1.5) = 90</span></span> and <span class="nb"><span class="tex">-40(-1) = 40</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_1 = 90\begin{bmatrix} 2 \\ 1 \end{bmatrix} + 40\begin{bmatrix} 3 \\ -1 \end{bmatrix} = \begin{bmatrix} 300 \\ 50 \end{bmatrix}</div></div>
+<p>Directly: the <span class="nb"><span class="tex">100</span></span> adults produce <span class="nb"><span class="tex">300</span></span> juveniles, and <span class="nb"><span class="tex">50</span></span> of the adults survive.</p>
+<p><em>Check for <span class="nb"><span class="tex">k = 2</span>.</span></em> The two coefficients are <span class="nb"><span class="tex">60(2.25) = 135</span></span> and <span class="nb"><span class="tex">-40</span>:</span></p>
+<div class="eq"><div class="tex display">\mathbf{u}_2 = 135\begin{bmatrix} 2 \\ 1 \end{bmatrix} - 40\begin{bmatrix} 3 \\ -1 \end{bmatrix} = \begin{bmatrix} 150 \\ 175 \end{bmatrix}</div></div>
+<p>Directly: the <span class="nb"><span class="tex">50</span></span> adults produce <span class="nb"><span class="tex">150</span></span> juveniles, and the new adults are half of the <span class="nb"><span class="tex">300</span></span> juveniles plus half of the <span class="nb"><span class="tex">50</span></span> adults, <span class="nb"><span class="tex">150 + 25 = 175</span>.</span></p>
+<p><strong>(c)</strong> <em>The long run.</em> The term with <span class="nb"><span class="tex">(1.5)^k</span></span> grows by half every year. The term with <span class="nb"><span class="tex">(-1)^k</span></span> only changes sign and stays the same size. So the first term takes over:</p>
+<div class="eq"><div class="tex display">\mathbf{u}_k \approx 60\,(1.5)^k\begin{bmatrix} 2 \\ 1 \end{bmatrix} \qquad\text{for large } k</div></div>
+<p><em>The growth factor</em> is the larger eigenvalue. In the long run the population is multiplied by <span class="nb"><span class="tex">1.5</span></span> each year, a growth of <span class="nb"><span class="tex">50\%</span>.</span></p>
+<p><em>The ratio</em> of juveniles to adults approaches that of the eigenvector <span class="nb"><span class="tex">(2, 1)</span>:</span> two juveniles for every adult.</p>
+<p>For instance, after ten years the formula gives about <span class="nb"><span class="tex">6800</span></span> juveniles and <span class="nb"><span class="tex">3500</span></span> adults, a ratio of about <span class="nb"><span class="tex">1.94</span>.</span></p>
 </div>
   </details>
 </div>
