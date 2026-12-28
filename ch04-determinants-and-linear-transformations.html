@@ -230,7 +230,18 @@
 <p>By what factor does <span class="nb"><span class="tex">T(\mathbf{x}) = A\mathbf{x}</span></span> scale areas in <span class="nb"><span class="tex">\mathbb{R}^2</span>?</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\det(A) = 3(2) - 1(1) = 5</span>;</span> areas scale by a factor of <span class="nb"><span class="tex">5</span>.</span></p>
+    <div class="sol"><p><strong>The determinant.</strong> For a <span class="nb"><span class="tex">2 \times 2</span></span> matrix, multiply the diagonal entries and subtract the product of the other two:</p>
+<div class="eq"><div class="tex display">\det\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} = ad - bc</div></div>
+<p>Here</p>
+<div class="eq"><div class="tex display">\det(A) = (3)(2) - (1)(1) = 6 - 1 = 5</div></div>
+<p><strong>The scaling of areas.</strong> A linear transformation of the plane multiplies every area by the absolute value of its determinant:</p>
+<div class="eq"><div class="tex display">\vert \det(A) \vert = 5</div></div>
+<p>So <span class="nb"><span class="tex">T</span></span> scales areas by a factor of <span class="nb"><span class="tex">5</span>.</span></p>
+<p><strong>A picture of it.</strong> The unit square, of area <span class="nb"><span class="tex">1</span>,</span> has sides <span class="nb"><span class="tex">\mathbf{e}_1</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2</span>.</span> The transformation sends them to the columns of <span class="nb"><span class="tex">A</span>:</span></p>
+<div class="eq"><div class="tex display">T(\mathbf{e}_1) = \begin{bmatrix} 3 \\ 1 \end{bmatrix}
+\qquad\text{and}\qquad
+T(\mathbf{e}_2) = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</div></div>
+<p>The square becomes the parallelogram with those two sides, and the area of that parallelogram is <span class="nb"><span class="tex">5</span>.</span> The determinant is positive, so the transformation does not flip the plane over.</p>
 </div>
   </details>
 </div>
@@ -240,8 +251,25 @@
   <div class="prob-body"><p>Find the standard matrix of a counterclockwise rotation by <span class="nb"><span class="tex">\theta = \frac{\pi}{4}</span></span> in <span class="nb"><span class="tex">\mathbb{R}^2</span></span> and verify its determinant is <span class="nb"><span class="tex">1</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">R_{\pi/4} = \frac{\sqrt{2}}{2}\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}</div></div>
-<p><span class="nb"><span class="tex">\det(R_{\pi/4}) = \frac{1}{2}(1 + 1) = 1</span>.</span></p>
+    <div class="sol"><p><strong>The standard matrix.</strong> The columns of the standard matrix are the images of <span class="nb"><span class="tex">\mathbf{e}_1</span></span> and <span class="nb"><span class="tex">\mathbf{e}_2</span>.</span></p>
+<p>Rotating <span class="nb"><span class="tex">\mathbf{e}_1 = (1, 0)</span></span> counterclockwise by <span class="nb"><span class="tex">\theta</span></span> gives the point at angle <span class="nb"><span class="tex">\theta</span></span> on the unit circle. Rotating <span class="nb"><span class="tex">\mathbf{e}_2 = (0, 1)</span></span> gives the point at angle <span class="nb"><span class="tex">\theta + \dfrac{\pi}{2}</span>:</span></p>
+<div class="eq"><div class="tex display">T(\mathbf{e}_1) = \begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix}
+\qquad\text{and}\qquad
+T(\mathbf{e}_2) = \begin{bmatrix} -\sin\theta \\ \cos\theta \end{bmatrix}</div></div>
+<p>So the rotation matrix is</p>
+<div class="eq"><div class="tex display">R_\theta = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}</div></div>
+<p><strong>At <span class="nb"><span class="tex">\theta = \dfrac{\pi}{4}</span>.</span></strong> Both the sine and the cosine equal <span class="nb"><span class="tex">\dfrac{\sqrt{2}}{2}</span>:</span></p>
+<div class="eq"><div class="tex display">R_{\pi/4} = \begin{bmatrix} \dfrac{\sqrt{2}}{2} &amp; -\dfrac{\sqrt{2}}{2} \\[10pt] \dfrac{\sqrt{2}}{2} &amp; \dfrac{\sqrt{2}}{2} \end{bmatrix}
+= \frac{\sqrt{2}}{2}\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>The determinant.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\det\left(R_{\pi/4}\right) &amp;= \frac{\sqrt{2}}{2}\cdot\frac{\sqrt{2}}{2} - \left(-\frac{\sqrt{2}}{2}\right)\cdot\frac{\sqrt{2}}{2} \\[4pt]
+&amp;= \frac{1}{2} + \frac{1}{2} \\[4pt]
+&amp;= 1
+\end{aligned}</div></div>
+<p><strong>Why it had to be <span class="nb"><span class="tex">1</span>.</span></strong> For any angle the same computation gives</p>
+<div class="eq"><div class="tex display">\det(R_\theta) = \cos^2\theta + \sin^2\theta = 1</div></div>
+<p>A rotation moves shapes without stretching them or flipping them over, so it leaves every area unchanged.</p>
 </div>
   </details>
 </div>

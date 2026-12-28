@@ -495,6 +495,33 @@ def numbered_items(lines: list[str]) -> list[tuple[int, str]]:
     return [(n, '\n'.join(body).strip('\n')) for n, body in items]
 
 
+SOL_RE = re.compile(r'^#{2,4}[ \t]+Exercise[ \t]+(\d+)[ \t]*$')
+
+
+def solution_items(lines: list[str]) -> list[tuple[int, str]]:
+    """Split a solutions file into its solutions.
+
+    Each solution starts at a heading of its own, `### Exercise 7`, and runs to the next heading of any kind (the
+    section headings that group the solutions belong to none of them).  A file with no such headings is in the
+    older form, one numbered item for each solution, and is read as a numbered list.
+    """
+    if not any(SOL_RE.match(line) for line in lines):
+        return numbered_items(lines)
+    items, cur, fenced = [], None, False
+    for line in lines:
+        if line.startswith('```'):
+            fenced = not fenced
+        elif not fenced and line.startswith('#'):
+            m = SOL_RE.match(line)
+            cur = [] if m else None
+            if m:
+                items.append((int(m.group(1)), cur))
+            continue
+        if cur is not None:
+            cur.append(line)
+    return [(n, '\n'.join(body).strip('\n')) for n, body in items]
+
+
 def exercises(ch: dict) -> str:
     base = f'ch{ch["no"]:02d}'
     ex_path = os.path.join(ROOT, 'exercises', base + '_exercises.md')
@@ -502,7 +529,10 @@ def exercises(ch: dict) -> str:
     if not os.path.exists(ex_path):
         return ''
     lines = [ln for ln in open(ex_path, encoding='utf-8').read().split('\n') if not ln.startswith('# ')]
-    solutions = dict(numbered_items(open(so_path, encoding='utf-8').read().split('\n'))) if os.path.exists(so_path) else {}
+    found = solution_items(open(so_path, encoding='utf-8').read().split('\n')) if os.path.exists(so_path) else []
+    solutions = dict(found)
+    for num in sorted({n for n, _ in found if sum(1 for m, _ in found if m == n) > 1}):
+        warn(f'{base}: solution {num} appears more than once')
     items = numbered_items(lines)
     first = next((i for i, ln in enumerate(lines) if NUM_RE.match(ln)), len(lines))
     intro = '\n'.join(lines[:first]).strip()

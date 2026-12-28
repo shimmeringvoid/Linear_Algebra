@@ -301,8 +301,51 @@ plt.title('Least-Squares Projection onto Col(A)'); plt.legend(); plt.grid(True, 
   <div class="prob-body"><p>Find the least-squares line <span class="nb"><span class="tex">y = C + Dt</span></span> fitting <span class="tex">(0, 1), (1, 2), (2, 2), (3, 4)</span> via the normal equations <span class="nb"><span class="tex">A^T A\hat{\mathbf{x}} = A^T\mathbf{b}</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">A^T A = \begin{bmatrix} 4 &amp; 6 \\ 6 &amp; 14 \end{bmatrix},\ A^T\mathbf{b} = \begin{bmatrix} 9 \\ 18 \end{bmatrix} \implies \hat{\mathbf{x}} = \begin{bmatrix} 9/10 \\ 9/10 \end{bmatrix}</div></div>
-<p>so <span class="nb"><span class="tex">y = 0.9 + 0.9t</span>.</span></p>
+    <div class="sol"><p><strong>Set up the system.</strong> If the line <span class="nb"><span class="tex">y = C + Dt</span></span> passed through all four points, it would satisfy four equations, one for each point:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+C + 0\cdot D &amp;= 1 \\
+C + 1\cdot D &amp;= 2 \\
+C + 2\cdot D &amp;= 2 \\
+C + 3\cdot D &amp;= 4
+\end{aligned}</div></div>
+<p>In matrix form this is <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span></span> with</p>
+<div class="eq"><div class="tex display">A = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix},
+\qquad
+\mathbf{x} = \begin{bmatrix} C \\ D \end{bmatrix},
+\qquad
+\mathbf{b} = \begin{bmatrix} 1 \\ 2 \\ 2 \\ 4 \end{bmatrix}</div></div>
+<p>Four equations in two unknowns have no exact solution here, because the points do not lie on one line. The least-squares solution <span class="nb"><span class="tex">\hat{\mathbf{x}}</span></span> solves the normal equations instead.</p>
+<p><strong>Form <span class="nb"><span class="tex">A^T A</span>.</span></strong> Its entries are the dot products of the columns of <span class="nb"><span class="tex">A</span></span> with each other:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(\text{column 1})\cdot(\text{column 1}) &amp;= 1 + 1 + 1 + 1 = 4 \\
+(\text{column 1})\cdot(\text{column 2}) &amp;= 0 + 1 + 2 + 3 = 6 \\
+(\text{column 2})\cdot(\text{column 2}) &amp;= 0 + 1 + 4 + 9 = 14
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">A^T A = \begin{bmatrix} 4 &amp; 6 \\ 6 &amp; 14 \end{bmatrix}</div></div>
+<p><strong>Form <span class="nb"><span class="tex">A^T\mathbf{b}</span>.</span></strong> Its entries are the dot products of the columns of <span class="nb"><span class="tex">A</span></span> with <span class="nb"><span class="tex">\mathbf{b}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(\text{column 1})\cdot\mathbf{b} &amp;= 1 + 2 + 2 + 4 = 9 \\
+(\text{column 2})\cdot\mathbf{b} &amp;= 0 + 2 + 4 + 12 = 18
+\end{aligned}</div></div>
+<div class="eq"><div class="tex display">A^T\mathbf{b} = \begin{bmatrix} 9 \\ 18 \end{bmatrix}</div></div>
+<p><strong>Solve the normal equations.</strong></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+4C + 6D &amp;= 9 \\
+6C + 14D &amp;= 18
+\end{aligned}</div></div>
+<p>Multiply the first equation by <span class="nb"><span class="tex">3</span></span> and the second by <span class="nb"><span class="tex">2</span>,</span> so that both begin with <span class="nb"><span class="tex">12C</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+12C + 18D &amp;= 27 \\
+12C + 28D &amp;= 36
+\end{aligned}</div></div>
+<p>Subtract the first from the second:</p>
+<div class="eq"><div class="tex display">10D = 9 \qquad\Longrightarrow\qquad D = \frac{9}{10}</div></div>
+<p>Substitute into <span class="nb"><span class="tex">4C + 6D = 9</span>:</span></p>
+<div class="eq"><div class="tex display">4C = 9 - \frac{54}{10} = \frac{36}{10} \qquad\Longrightarrow\qquad C = \frac{9}{10}</div></div>
+<p><strong>The line.</strong></p>
+<div class="eq"><div class="tex display">\hat{\mathbf{x}} = \begin{bmatrix} 9/10 \\ 9/10 \end{bmatrix}
+\qquad\text{so}\qquad
+y = 0.9 + 0.9\,t</div></div>
 </div>
   </details>
 </div>
@@ -312,7 +355,24 @@ plt.title('Least-Squares Projection onto Col(A)'); plt.legend(); plt.grid(True, 
   <div class="prob-body"><p>Verify that the residual <span class="nb"><span class="tex">\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}</span></span> is orthogonal to both columns of <span class="nb"><span class="tex">A</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\mathbf{e} = [0.1, 0.2, -0.7, 0.4]^T;</span> <span class="tex">A^T\mathbf{e} = [0.1+0.2-0.7+0.4,\ 0+0.2-1.4+1.2]^T = [0, 0]^T.</span></p>
+    <div class="sol"><p><strong>The fitted values.</strong> The vector <span class="nb"><span class="tex">A\hat{\mathbf{x}}</span></span> holds the heights of the line <span class="nb"><span class="tex">y = 0.9 + 0.9\,t</span></span> at <span class="nb"><span class="tex">t = 0, 1, 2, 3</span>:</span></p>
+<div class="eq"><div class="tex display">A\hat{\mathbf{x}} = \begin{bmatrix} 0.9 \\ 1.8 \\ 2.7 \\ 3.6 \end{bmatrix}</div></div>
+<p><strong>The residual.</strong> Subtract the fitted values from the data:</p>
+<div class="eq"><div class="tex display">\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}
+= \begin{bmatrix} 1 \\ 2 \\ 2 \\ 4 \end{bmatrix} - \begin{bmatrix} 0.9 \\ 1.8 \\ 2.7 \\ 3.6 \end{bmatrix}
+= \begin{bmatrix} 0.1 \\ 0.2 \\ -0.7 \\ 0.4 \end{bmatrix}</div></div>
+<p><strong>Orthogonal to the first column.</strong> The first column of <span class="nb"><span class="tex">A</span></span> is all ones, so the dot product is the sum of the entries of <span class="nb"><span class="tex">\mathbf{e}</span>:</span></p>
+<div class="eq"><div class="tex display">0.1 + 0.2 - 0.7 + 0.4 = 0</div></div>
+<p><strong>Orthogonal to the second column.</strong> The second column is <span class="nb"><span class="tex">(0, 1, 2, 3)</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;0(0.1) + 1(0.2) + 2(-0.7) + 3(0.4) \\
+&amp;\qquad= 0 + 0.2 - 1.4 + 1.2 \\
+&amp;\qquad= 0
+\end{aligned}</div></div>
+<p>Both dot products are zero, so <span class="nb"><span class="tex">A^T\mathbf{e} = \mathbf{0}</span>.</span></p>
+<p><strong>Why this had to happen.</strong> The normal equations say exactly this. Rearranging <span class="nb"><span class="tex">A^T A\hat{\mathbf{x}} = A^T\mathbf{b}</span></span> gives</p>
+<div class="eq"><div class="tex display">A^T\left(\mathbf{b} - A\hat{\mathbf{x}}\right) = \mathbf{0}</div></div>
+<p>The residual is perpendicular to the column space of <span class="nb"><span class="tex">A</span>.</span> That is what makes <span class="nb"><span class="tex">A\hat{\mathbf{x}}</span></span> the closest point to <span class="nb"><span class="tex">\mathbf{b}</span></span> in the column space.</p>
 </div>
   </details>
 </div>

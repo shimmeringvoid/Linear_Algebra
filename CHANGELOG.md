@@ -1,5 +1,15 @@
 # Changelog
 
+## Exercise solutions set out in full
+
+The solutions to the exercises were written the way a printed answer key writes them: a line or two each, with the steps packed together. They are now set out with room to read, like the solutions of the Calculus course. Each solution goes one step at a time. Every computation stands on a line of its own, each row operation is shown with the matrix it produces, and a sentence between the steps says what is being done and why. Most solutions also gained a check of the answer.
+
+This covers all 12 solutions, two in each chapter. No answer has changed. Every step was recomputed by computer algebra, 71 checks in all.
+
+In the solutions files each solution now starts at a heading of its own, `### Exercise 1`, in place of a numbered item. `tools/build_site.py` reads both forms.
+
+On a phone, the panel that holds a solution has a little less padding, which leaves more room for its formulas. None of the 84 displayed formulas in the exercise solutions needs sideways scrolling on a phone.
+
 ## A formula in a table heading
 
 On the chapter 2 web page, the table under "Four possibilities, decided by the rank" had the heading "Solutions of AX = B". The stylesheet sets table headings in capital letters, and it was capitalizing the formula along with the words. The heading now reads "Solutions of A**x** = **b**", as the lecture file has it.

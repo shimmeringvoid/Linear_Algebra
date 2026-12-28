@@ -386,16 +386,40 @@ Fundamental Theorem of Linear Algebra (Dimensions &amp; Orthogonality) verified!
 <p>find the rank <span class="nb"><span class="tex">r</span></span> and bases for <span class="nb"><span class="tex">\text{Col}(A)</span>,</span> <span class="nb"><span class="tex">\text{Null}(A)</span>,</span> <span class="nb"><span class="tex">\text{Row}(A)</span>,</span> and <span class="nb"><span class="tex">\text{Null}(A^T)</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">\text{RREF}(A) = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
-<p>so <span class="nb"><span class="tex">r = 2</span>.</span></p>
-<ul>
-<li>
-<p><span class="nb"><span class="tex">\text{Col}(A)</span>:</span> <span class="tex">\{[1, 2, 3]^T, [2, 6, 8]^T\};</span> <span class="nb"><span class="tex">\text{Row}(A)</span>:</span> <span class="tex">\{[1, 2, 0, -2]^T, [0, 0, 1, 2]^T\}.</span></p>
-</li>
-<li>
-<p><span class="nb"><span class="tex">\text{Null}(A)</span>:</span> <span class="tex">\{[-2, 1, 0, 0]^T, [2, 0, -2, 1]^T\};</span> <span class="nb"><span class="tex">\text{Null}(A^T)</span>:</span> <span class="nb"><span class="tex">\{[-1, -1, 1]^T\}</span>.</span></p>
-</li>
-</ul>
+    <div class="sol"><p><strong>Step 1: reduce <span class="nb"><span class="tex">A</span></span> by elimination.</strong></p>
+<p><em>Clear the first column.</em> Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2, and <span class="nb"><span class="tex">3</span></span> times row 1 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 &amp; 2 &amp; 2 \\ 2 &amp; 4 &amp; 6 &amp; 8 \\ 3 &amp; 6 &amp; 8 &amp; 10 \end{bmatrix}
+\;\longrightarrow\;
+\begin{bmatrix} 1 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; 4 \\ 0 &amp; 0 &amp; 2 &amp; 4 \end{bmatrix}</div></div>
+<p><em>Clear below the second pivot.</em> The second column has no pivot, because its entries below row 1 are zero. The next pivot is the <span class="nb"><span class="tex">2</span></span> in the third column. Subtract row 2 from row 3:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 2 &amp; 2 &amp; 2 \\ 0 &amp; 0 &amp; 2 &amp; 4 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<p><em>Continue to the reduced row echelon form.</em> Divide row 2 by <span class="nb"><span class="tex">2</span>,</span> then subtract <span class="nb"><span class="tex">2</span></span> times the new row 2 from row 1:</p>
+<div class="eq"><div class="tex display">R = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; -2 \\ 0 &amp; 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}</div></div>
+<p><strong>Step 2: the rank.</strong> There are two pivots, in columns 1 and 3. So</p>
+<div class="eq"><div class="tex display">r = 2</div></div>
+<p>Columns 1 and 3 are the pivot columns, and columns 2 and 4 are the free columns.</p>
+<p><strong>Step 3: the column space.</strong> A basis is formed by the pivot columns of the original matrix <span class="nb"><span class="tex">A</span>,</span> not of <span class="nb"><span class="tex">R</span>:</span></p>
+<div class="eq"><div class="tex display">\text{Col}(A):\qquad \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix},\ \begin{bmatrix} 2 \\ 6 \\ 8 \end{bmatrix}</div></div>
+<p><strong>Step 4: the row space.</strong> Row operations do not change the row space, so the nonzero rows of <span class="nb"><span class="tex">R</span></span> are a basis:</p>
+<div class="eq"><div class="tex display">\text{Row}(A):\qquad \begin{bmatrix} 1 \\ 2 \\ 0 \\ -2 \end{bmatrix},\ \begin{bmatrix} 0 \\ 0 \\ 1 \\ 2 \end{bmatrix}</div></div>
+<p><strong>Step 5: the null space.</strong> The equations <span class="nb"><span class="tex">R\mathbf{x} = \mathbf{0}</span></span> give the pivot variables in terms of the free variables <span class="nb"><span class="tex">x_2</span></span> and <span class="nb"><span class="tex">x_4</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 &amp;= -2x_2 + 2x_4 \\
+x_3 &amp;= -2x_4
+\end{aligned}</div></div>
+<p>Each free variable gives one special solution. Set that free variable to <span class="nb"><span class="tex">1</span></span> and the other to <span class="nb"><span class="tex">0</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_2 = 1,\ x_4 = 0: &amp;\qquad \mathbf{s}_1 = \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} \\[6pt]
+x_2 = 0,\ x_4 = 1: &amp;\qquad \mathbf{s}_2 = \begin{bmatrix} 2 \\ 0 \\ -2 \\ 1 \end{bmatrix}
+\end{aligned}</div></div>
+<p>These two vectors are a basis for <span class="nb"><span class="tex">\text{Null}(A)</span>.</span></p>
+<p><strong>Step 6: the left null space.</strong> It consists of the vectors <span class="nb"><span class="tex">\mathbf{y}</span></span> with <span class="nb"><span class="tex">A^T\mathbf{y} = \mathbf{0}</span>,</span> that is, the combinations of the rows of <span class="nb"><span class="tex">A</span></span> that give the zero row. Its dimension is <span class="nb"><span class="tex">m - r = 3 - 2 = 1</span>,</span> so one vector is enough.</p>
+<p>Elimination already found the combination. Row 3 became zero after subtracting <span class="nb"><span class="tex">3</span></span> times row 1 and then the new row 2, which was row 2 minus <span class="nb"><span class="tex">2</span></span> times row 1. Altogether,</p>
+<div class="eq"><div class="tex display">\text{row } 3 - \text{row } 2 - \text{row } 1 = \mathbf{0}</div></div>
+<p>Indeed, row 1 plus row 2 is</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 + 2 &amp; 2 + 4 &amp; 2 + 6 &amp; 2 + 8 \end{bmatrix} = \begin{bmatrix} 3 &amp; 6 &amp; 8 &amp; 10 \end{bmatrix}</div></div>
+<p>which is row 3. The coefficients of the combination are the basis vector:</p>
+<div class="eq"><div class="tex display">\text{Null}(A^T):\qquad \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix}</div></div>
 </div>
   </details>
 </div>
@@ -405,7 +429,16 @@ Fundamental Theorem of Linear Algebra (Dimensions &amp; Orthogonality) verified!
   <div class="prob-body"><p>Verify the Rank-Nullity Theorem for <span class="nb"><span class="tex">A</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\text{rank}(A) + \text{nullity}(A) = 2 + 2 = 4 = n.</span></p>
+    <div class="sol"><p>The Rank-Nullity Theorem says that for a matrix with <span class="nb"><span class="tex">n</span></span> columns,</p>
+<div class="eq"><div class="tex display">\text{rank}(A) + \text{nullity}(A) = n</div></div>
+<p><em>The rank.</em> From Exercise 1, <span class="nb"><span class="tex">A</span></span> has two pivots, so <span class="nb"><span class="tex">\text{rank}(A) = 2</span>.</span></p>
+<p><em>The nullity.</em> This is the dimension of the null space. Exercise 1 found a basis of two special solutions, one for each free column, so <span class="nb"><span class="tex">\text{nullity}(A) = 2</span>.</span></p>
+<p><em>The number of columns.</em> <span class="nb"><span class="tex">A</span></span> is <span class="nb"><span class="tex">3 \times 4</span>,</span> so <span class="nb"><span class="tex">n = 4</span>.</span></p>
+<p><em>Verify.</em></p>
+<div class="eq"><div class="tex display">2 + 2 = 4</div></div>
+<p>The theorem holds. In terms of columns, it says that each of the four columns is either a pivot column or a free column: two of each.</p>
+<p>The same count works for the rows. The left null space has dimension <span class="nb"><span class="tex">1</span>,</span> and</p>
+<div class="eq"><div class="tex display">\text{rank}(A) + \dim \text{Null}(A^T) = 2 + 1 = 3 = m</div></div>
 </div>
   </details>
 </div>

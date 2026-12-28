@@ -319,7 +319,42 @@ plt.legend(); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class="out"
 <div class="eq"><div class="tex display">M = \begin{bmatrix} 0.8 &amp; 0.3 \\ 0.2 &amp; 0.7 \end{bmatrix}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="tex">\operatorname{tr}(M) = 1.5,\ \det(M) = 0.5 \implies \lambda_1 = 1,\ \lambda_2 = 0.5.</span> Solving <span class="nb"><span class="tex">(M - I)\mathbf{q} = \mathbf{0}</span></span> with <span class="nb"><span class="tex">q_1 + q_2 = 1</span></span> gives <span class="nb"><span class="tex">\mathbf{q} = [0.6, 0.4]^T</span>.</span></p>
+    <div class="sol"><p><strong>The eigenvalues.</strong> They are the roots of the characteristic equation <span class="nb"><span class="tex">\det(M - \lambda I) = 0</span>.</span> For a <span class="nb"><span class="tex">2 \times 2</span></span> matrix this equation is</p>
+<div class="eq"><div class="tex display">\lambda^2 - \operatorname{tr}(M)\,\lambda + \det(M) = 0</div></div>
+<p><em>The trace and the determinant.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\operatorname{tr}(M) &amp;= 0.8 + 0.7 = 1.5 \\[4pt]
+\det(M) &amp;= (0.8)(0.7) - (0.3)(0.2) \\
+&amp;= 0.56 - 0.06 = 0.5
+\end{aligned}</div></div>
+<p><em>The characteristic equation.</em></p>
+<div class="eq"><div class="tex display">\lambda^2 - 1.5\,\lambda + 0.5 = 0</div></div>
+<p><em>Factor it.</em></p>
+<div class="eq"><div class="tex display">(\lambda - 1)(\lambda - 0.5) = 0</div></div>
+<p>So the eigenvalues are</p>
+<div class="eq"><div class="tex display">\lambda_1 = 1 \qquad\text{and}\qquad \lambda_2 = 0.5</div></div>
+<p>An eigenvalue of <span class="nb"><span class="tex">1</span></span> was to be expected: every Markov matrix has one, because each of its columns adds up to <span class="nb"><span class="tex">1</span>.</span></p>
+<p><strong>The steady state.</strong> The steady-state vector <span class="nb"><span class="tex">\mathbf{q}</span></span> is the eigenvector for <span class="nb"><span class="tex">\lambda_1 = 1</span>,</span> scaled so that its entries add up to <span class="nb"><span class="tex">1</span>.</span> It satisfies <span class="nb"><span class="tex">(M - I)\,\mathbf{q} = \mathbf{0}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} -0.2 &amp; 0.3 \\ 0.2 &amp; -0.3 \end{bmatrix}
+\begin{bmatrix} q_1 \\ q_2 \end{bmatrix}
+=
+\begin{bmatrix} 0 \\ 0 \end{bmatrix}</div></div>
+<p>The two rows say the same thing. The first one gives</p>
+<div class="eq"><div class="tex display">-0.2\,q_1 + 0.3\,q_2 = 0 \qquad\Longrightarrow\qquad q_1 = 1.5\,q_2</div></div>
+<p><em>Make the entries add up to <span class="nb"><span class="tex">1</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+q_1 + q_2 &amp;= 1 \\
+1.5\,q_2 + q_2 &amp;= 1 \\
+2.5\,q_2 &amp;= 1 \\
+q_2 &amp;= 0.4
+\end{aligned}</div></div>
+<p>Then <span class="nb"><span class="tex">q_1 = 1.5\,(0.4) = 0.6</span>,</span> and</p>
+<div class="eq"><div class="tex display">\mathbf{q} = \begin{bmatrix} 0.6 \\ 0.4 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> Multiplying by <span class="nb"><span class="tex">M</span></span> leaves <span class="nb"><span class="tex">\mathbf{q}</span></span> unchanged:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+M\mathbf{q} &amp;= \begin{bmatrix} (0.8)(0.6) + (0.3)(0.4) \\ (0.2)(0.6) + (0.7)(0.4) \end{bmatrix} \\[6pt]
+&amp;= \begin{bmatrix} 0.48 + 0.12 \\ 0.12 + 0.28 \end{bmatrix} = \begin{bmatrix} 0.6 \\ 0.4 \end{bmatrix}
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -329,7 +364,28 @@ plt.legend(); plt.grid(True, alpha=0.4); plt.show()</code></pre><div class="out"
   <div class="prob-body"><p>Using <span class="nb"><span class="tex">M = PDP^{-1}</span>,</span> explain why <span class="nb"><span class="tex">M^k \mathbf{u}_0 \to \mathbf{q}</span></span> as <span class="nb"><span class="tex">k \to \infty</span>.</span></p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>Since <span class="nb"><span class="tex">\lambda_1^k = 1</span></span> and <span class="nb"><span class="tex">\lambda_2^k = (0.5)^k \to 0</span>,</span> <span class="tex">M^k \mathbf{u}_0 = c_1\mathbf{q} + c_2(0.5)^k\mathbf{v}_2 \to \mathbf{q}</span> (with <span class="nb"><span class="tex">c_1 = 1</span></span> because <span class="nb"><span class="tex">M</span></span> preserves probability sums).</p>
+    <div class="sol"><p><strong>The second eigenvector.</strong> Exercise 1 found <span class="nb"><span class="tex">\lambda_1 = 1</span></span> with eigenvector <span class="nb"><span class="tex">\mathbf{q}</span>.</span> For <span class="nb"><span class="tex">\lambda_2 = 0.5</span>,</span> solve <span class="nb"><span class="tex">(M - 0.5\,I)\,\mathbf{v}_2 = \mathbf{0}</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 0.3 &amp; 0.3 \\ 0.2 &amp; 0.2 \end{bmatrix}
+\begin{bmatrix} v_1 \\ v_2 \end{bmatrix}
+=
+\begin{bmatrix} 0 \\ 0 \end{bmatrix}
+\qquad\Longrightarrow\qquad
+\mathbf{v}_2 = \begin{bmatrix} 1 \\ -1 \end{bmatrix}</div></div>
+<p><strong>Powers of <span class="nb"><span class="tex">M</span>.</span></strong> With the eigenvectors in the columns of <span class="nb"><span class="tex">P</span></span> and the eigenvalues on the diagonal of <span class="nb"><span class="tex">D</span>,</span></p>
+<div class="eq"><div class="tex display">M = PDP^{-1} \qquad\Longrightarrow\qquad M^k = PD^kP^{-1}</div></div>
+<p>All the inner factors <span class="nb"><span class="tex">P^{-1}P</span></span> cancel. A power of a diagonal matrix is found entry by entry:</p>
+<div class="eq"><div class="tex display">D^k = \begin{bmatrix} 1^k &amp; 0 \\ 0 &amp; (0.5)^k \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; (0.5)^k \end{bmatrix}</div></div>
+<p><strong>What happens to a starting vector.</strong> Write the starting vector as a combination of the two eigenvectors:</p>
+<div class="eq"><div class="tex display">\mathbf{u}_0 = c_1\,\mathbf{q} + c_2\,\mathbf{v}_2</div></div>
+<p>Each multiplication by <span class="nb"><span class="tex">M</span></span> multiplies each eigenvector by its eigenvalue. After <span class="nb"><span class="tex">k</span></span> steps,</p>
+<div class="eq"><div class="tex display">M^k\mathbf{u}_0 = c_1\,(1)^k\,\mathbf{q} + c_2\,(0.5)^k\,\mathbf{v}_2</div></div>
+<p><strong>Let <span class="nb"><span class="tex">k \to \infty</span>.</span></strong> The first term never changes. The second is halved at every step and dies away:</p>
+<div class="eq"><div class="tex display">(0.5)^k \to 0 \qquad\Longrightarrow\qquad M^k\mathbf{u}_0 \to c_1\,\mathbf{q}</div></div>
+<p><strong>Why <span class="nb"><span class="tex">c_1 = 1</span>.</span></strong> Add up the entries on both sides of <span class="nb"><span class="tex">\mathbf{u}_0 = c_1\,\mathbf{q} + c_2\,\mathbf{v}_2</span>.</span> The entries of <span class="nb"><span class="tex">\mathbf{u}_0</span></span> add up to <span class="nb"><span class="tex">1</span>,</span> because it is a probability vector. So do the entries of <span class="nb"><span class="tex">\mathbf{q}</span>.</span> The entries of <span class="nb"><span class="tex">\mathbf{v}_2</span></span> add up to <span class="nb"><span class="tex">1 - 1 = 0</span>.</span> Therefore</p>
+<div class="eq"><div class="tex display">1 = c_1\cdot 1 + c_2\cdot 0 \qquad\Longrightarrow\qquad c_1 = 1</div></div>
+<p><strong>Conclusion.</strong> For every starting probability vector,</p>
+<div class="eq"><div class="tex display">M^k\mathbf{u}_0 \to \mathbf{q} = \begin{bmatrix} 0.6 \\ 0.4 \end{bmatrix}</div></div>
+<p>The steady state does not depend on where the chain starts. The eigenvalue <span class="nb"><span class="tex">0.5</span></span> sets the speed: the distance from the steady state is halved at every step.</p>
 </div>
   </details>
 </div>

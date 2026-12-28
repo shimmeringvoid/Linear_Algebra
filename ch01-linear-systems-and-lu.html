@@ -349,8 +349,60 @@ plt.show()</code></pre>
 <div class="eq"><div class="tex display">A\mathbf{x} = \begin{bmatrix} 5 \\ -2 \\ 9 \end{bmatrix}</div></div>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 2 &amp; 1 &amp; 0 \\ -1 &amp; -1 &amp; 1 \end{bmatrix},\ U = \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
-<p>Solving <span class="nb"><span class="tex">L\mathbf{c} = \mathbf{b}</span></span> gives <span class="nb"><span class="tex">\mathbf{c} = [5, -12, 2]^T</span>,</span> and <span class="nb"><span class="tex">U\mathbf{x} = \mathbf{c}</span></span> gives <span class="nb"><span class="tex">\mathbf{x} = [1, 1, 2]^T</span>.</span></p>
+    <div class="sol"><p><strong>Part 1: factor <span class="nb"><span class="tex">A = LU</span>.</span></strong> Elimination subtracts multiples of each pivot row from the rows below it. The matrix that is left at the end is <span class="nb"><span class="tex">U</span>,</span> and the multipliers that were used go into <span class="nb"><span class="tex">L</span>.</span></p>
+<p><em>Clear the first column.</em> The first pivot is <span class="nb"><span class="tex">2</span>.</span> The multipliers are the entries below it, divided by it:</p>
+<div class="eq"><div class="tex display">\ell_{21} = \frac{4}{2} = 2 \qquad\text{and}\qquad \ell_{31} = \frac{-2}{2} = -1</div></div>
+<p>Subtract <span class="nb"><span class="tex">2</span></span> times row 1 from row 2, and subtract <span class="nb"><span class="tex">-1</span></span> times row 1 from row 3, which means adding row 1 to row 3:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 4 &amp; -6 &amp; 0 \\ -2 &amp; 7 &amp; 2 \end{bmatrix}
+\;\longrightarrow\;
+\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 8 &amp; 3 \end{bmatrix}</div></div>
+<p><em>Clear the second column.</em> The second pivot is <span class="nb"><span class="tex">-8</span>,</span> and the multiplier is</p>
+<div class="eq"><div class="tex display">\ell_{32} = \frac{8}{-8} = -1</div></div>
+<p>Subtract <span class="nb"><span class="tex">-1</span></span> times row 2 from row 3, which means adding row 2 to row 3:</p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 8 &amp; 3 \end{bmatrix}
+\;\longrightarrow\;
+\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
+<p><em>Read off the factors.</em> The upper triangular matrix that remains is <span class="nb"><span class="tex">U</span>:</span></p>
+<div class="eq"><div class="tex display">U = \begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}</div></div>
+<p>The matrix <span class="nb"><span class="tex">L</span></span> has ones on its diagonal and the three multipliers below it, each in the position it was used to clear:</p>
+<div class="eq"><div class="tex display">L = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 2 &amp; 1 &amp; 0 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> Multiplying the factors gives back <span class="nb"><span class="tex">A</span>.</span> For example, the last row of <span class="nb"><span class="tex">LU</span></span> is <span class="nb"><span class="tex">-1</span></span> times row 1 of <span class="nb"><span class="tex">U</span>,</span> minus row 2 of <span class="nb"><span class="tex">U</span>,</span> plus row 3 of <span class="nb"><span class="tex">U</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+&amp;-\begin{bmatrix} 2 &amp; 1 &amp; 1 \end{bmatrix} - \begin{bmatrix} 0 &amp; -8 &amp; -2 \end{bmatrix} + \begin{bmatrix} 0 &amp; 0 &amp; 1 \end{bmatrix} \\[4pt]
+&amp;\qquad= \begin{bmatrix} -2 &amp; 7 &amp; 2 \end{bmatrix}
+\end{aligned}</div></div>
+<p>which is the last row of <span class="nb"><span class="tex">A</span>.</span></p>
+<p><strong>Part 2: solve <span class="nb"><span class="tex">A\mathbf{x} = \mathbf{b}</span>.</span></strong> Since <span class="nb"><span class="tex">A = LU</span>,</span> the system is <span class="nb"><span class="tex">L(U\mathbf{x}) = \mathbf{b}</span>.</span> Write <span class="nb"><span class="tex">\mathbf{c} = U\mathbf{x}</span></span> and solve two triangular systems, one after the other.</p>
+<p><em>Forward substitution: solve <span class="nb"><span class="tex">L\mathbf{c} = \mathbf{b}</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 2 &amp; 1 &amp; 0 \\ -1 &amp; -1 &amp; 1 \end{bmatrix}
+\begin{bmatrix} c_1 \\ c_2 \\ c_3 \end{bmatrix}
+=
+\begin{bmatrix} 5 \\ -2 \\ 9 \end{bmatrix}</div></div>
+<p>Work from the top row down, substituting each value as soon as it is known:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+c_1 &amp;= 5 \\[4pt]
+2(5) + c_2 &amp;= -2 \quad\Longrightarrow\quad c_2 = -12 \\[4pt]
+-(5) - (-12) + c_3 &amp;= 9 \quad\Longrightarrow\quad c_3 = 2
+\end{aligned}</div></div>
+<p><em>Back substitution: solve <span class="nb"><span class="tex">U\mathbf{x} = \mathbf{c}</span>.</span></em></p>
+<div class="eq"><div class="tex display">\begin{bmatrix} 2 &amp; 1 &amp; 1 \\ 0 &amp; -8 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+=
+\begin{bmatrix} 5 \\ -12 \\ 2 \end{bmatrix}</div></div>
+<p>Work from the bottom row up, in the same way:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_3 &amp;= 2 \\[4pt]
+-8x_2 - 2(2) &amp;= -12 \quad\Longrightarrow\quad x_2 = 1 \\[4pt]
+2x_1 + 1 + 2 &amp;= 5 \quad\Longrightarrow\quad x_1 = 1
+\end{aligned}</div></div>
+<p><em>The solution.</em></p>
+<div class="eq"><div class="tex display">\mathbf{x} = \begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix}</div></div>
+<p><strong>Check.</strong> Substituting into the original system, row by row:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+2(1) + 1(1) + 1(2) &amp;= 5 \\
+4(1) - 6(1) + 0(2) &amp;= -2 \\
+-2(1) + 7(1) + 2(2) &amp;= 9
+\end{aligned}</div></div>
 </div>
   </details>
 </div>
@@ -362,7 +414,24 @@ plt.show()</code></pre>
 <p>and solve.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><div class="eq"><div class="tex display">x_1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix} \implies x_1 = 1,\ x_2 = 2</div></div>
+    <div class="sol"><p><strong>The column picture.</strong> Multiplying a matrix by a vector produces a combination of the columns of the matrix. So the system asks for the combination of the two columns that produces the right-hand side:</p>
+<div class="eq"><div class="tex display">x_1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + x_2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
+<p><strong>Solve.</strong> Written out by rows, the two equations are</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+x_1 + 2x_2 &amp;= 5 \\
+3x_1 + 4x_2 &amp;= 11
+\end{aligned}</div></div>
+<p>Subtract <span class="nb"><span class="tex">3</span></span> times the first equation from the second, which eliminates <span class="nb"><span class="tex">x_1</span>:</span></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(4 - 6)\,x_2 &amp;= 11 - 15 \\
+-2x_2 &amp;= -4 \\
+x_2 &amp;= 2
+\end{aligned}</div></div>
+<p>Substitute back into the first equation:</p>
+<div class="eq"><div class="tex display">x_1 = 5 - 2(2) = 1</div></div>
+<p>So <span class="nb"><span class="tex">x_1 = 1</span></span> and <span class="nb"><span class="tex">x_2 = 2</span>.</span></p>
+<p><strong>Check in the column picture.</strong> One copy of the first column plus two copies of the second gives the right-hand side:</p>
+<div class="eq"><div class="tex display">1\begin{bmatrix} 1 \\ 3 \end{bmatrix} + 2\begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} 1 + 4 \\ 3 + 8 \end{bmatrix} = \begin{bmatrix} 5 \\ 11 \end{bmatrix}</div></div>
 </div>
   </details>
 </div>

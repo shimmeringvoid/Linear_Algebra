@@ -330,7 +330,26 @@ plt.tight_layout(); plt.show()</code></pre>
 <p>is positive definite by finding its eigenvalues.</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p><span class="nb"><span class="tex">\lambda_1 = 3 \gt 0</span></span> and <span class="nb"><span class="tex">\lambda_2 = 1 \gt 0</span>,</span> so <span class="nb"><span class="tex">S</span></span> is <strong>positive definite</strong>.</p>
+    <div class="sol"><p>A symmetric matrix is positive definite exactly when all of its eigenvalues are positive.</p>
+<p><strong>The characteristic equation.</strong></p>
+<div class="eq"><div class="tex display">\det(S - \lambda I) =
+\begin{vmatrix} 2 - \lambda &amp; -1 \\ -1 &amp; 2 - \lambda \end{vmatrix}
+= (2 - \lambda)^2 - 1</div></div>
+<p><em>Expand and factor.</em></p>
+<div class="eq"><div class="tex display">\begin{aligned}
+(2 - \lambda)^2 - 1 &amp;= \lambda^2 - 4\lambda + 3 \\
+&amp;= (\lambda - 1)(\lambda - 3)
+\end{aligned}</div></div>
+<p><strong>The eigenvalues.</strong></p>
+<div class="eq"><div class="tex display">\lambda_1 = 3 \qquad\text{and}\qquad \lambda_2 = 1</div></div>
+<p><strong>Check.</strong> Their sum is the trace, <span class="nb"><span class="tex">3 + 1 = 4 = 2 + 2</span>,</span> and their product is the determinant, <span class="tex">3 \cdot 1 = 3 = (2)(2) - (-1)(-1).</span></p>
+<p><strong>Conclusion.</strong> Both eigenvalues are positive, so <span class="nb"><span class="tex">S</span></span> is <strong>positive definite</strong>.</p>
+<p><strong>The same conclusion from the energy.</strong> A positive definite matrix has <span class="nb"><span class="tex">\mathbf{x}^T S\,\mathbf{x} \gt 0</span></span> for every nonzero <span class="nb"><span class="tex">\mathbf{x}</span>.</span> Here</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\mathbf{x}^T S\,\mathbf{x} &amp;= 2x_1^2 - 2x_1x_2 + 2x_2^2 \\
+&amp;= x_1^2 + x_2^2 + (x_1 - x_2)^2
+\end{aligned}</div></div>
+<p>A sum of squares is never negative, and it is zero only when <span class="nb"><span class="tex">x_1 = x_2 = 0</span>.</span></p>
 </div>
   </details>
 </div>
@@ -340,7 +359,23 @@ plt.tight_layout(); plt.show()</code></pre>
   <div class="prob-body"><p>For a matrix <span class="nb"><span class="tex">A</span></span> with singular values <span class="nb"><span class="tex">\sigma_1 = 10,\ \sigma_2 = 3,\ \sigma_3 = 1</span>,</span> what is the Frobenius error <span class="nb"><span class="tex">\|A - A_1\|_F</span></span> of its best rank-<span class="nb"><span class="tex">1</span></span> approximation?</p>
 </div>
   <details><summary>Show solution</summary>
-    <div class="sol"><p>By the Eckart-Young-Mirsky Theorem, <span class="tex">\|A - A_1\|_F = \sqrt{\sigma_2^2 + \sigma_3^2} = \sqrt{9 + 1} = \sqrt{10}.</span></p>
+    <div class="sol"><p><strong>The best rank-<span class="nb"><span class="tex">1</span></span> approximation.</strong> The singular value decomposition writes <span class="nb"><span class="tex">A</span></span> as a sum of rank-<span class="nb"><span class="tex">1</span></span> pieces, one for each singular value, in order of importance:</p>
+<div class="eq"><div class="tex display">A = \sigma_1\,\mathbf{u}_1\mathbf{v}_1^T + \sigma_2\,\mathbf{u}_2\mathbf{v}_2^T + \sigma_3\,\mathbf{u}_3\mathbf{v}_3^T</div></div>
+<p>By the Eckart-Young-Mirsky Theorem, the best rank-<span class="nb"><span class="tex">1</span></span> approximation keeps only the first piece:</p>
+<div class="eq"><div class="tex display">A_1 = \sigma_1\,\mathbf{u}_1\mathbf{v}_1^T</div></div>
+<p><strong>The error.</strong> What is left out is the rest of the sum:</p>
+<div class="eq"><div class="tex display">A - A_1 = \sigma_2\,\mathbf{u}_2\mathbf{v}_2^T + \sigma_3\,\mathbf{u}_3\mathbf{v}_3^T</div></div>
+<p>The singular values of this matrix are <span class="nb"><span class="tex">\sigma_2</span></span> and <span class="nb"><span class="tex">\sigma_3</span>.</span></p>
+<p><strong>Its Frobenius norm.</strong> The Frobenius norm of a matrix is the square root of the sum of the squares of its singular values:</p>
+<div class="eq"><div class="tex display">\begin{aligned}
+\Vert A - A_1 \Vert_F &amp;= \sqrt{\sigma_2^2 + \sigma_3^2} \\
+&amp;= \sqrt{3^2 + 1^2} \\
+&amp;= \sqrt{10}
+\end{aligned}</div></div>
+<p>The error is <span class="nb"><span class="tex">\sqrt{10} \approx 3.16</span>.</span></p>
+<p><strong>How good is the approximation?</strong> Compare the error with the size of <span class="nb"><span class="tex">A</span></span> itself:</p>
+<div class="eq"><div class="tex display">\Vert A \Vert_F = \sqrt{10^2 + 3^2 + 1^2} = \sqrt{110} \approx 10.49</div></div>
+<p>The single piece <span class="nb"><span class="tex">A_1</span></span> leaves out about <span class="nb"><span class="tex">30\%</span></span> of the norm of <span class="nb"><span class="tex">A</span>,</span> since <span class="nb"><span class="tex">\sqrt{10/110} \approx 0.30</span>.</span> In terms of squares, it captures <span class="nb"><span class="tex">\dfrac{100}{110} \approx 91\%</span></span> of the sum <span class="nb"><span class="tex">\sigma_1^2 + \sigma_2^2 + \sigma_3^2</span>.</span></p>
 </div>
   </details>
 </div>

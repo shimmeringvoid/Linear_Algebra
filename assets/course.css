@@ -595,6 +595,7 @@ details.pylab > .pybody li{margin:.4em 0}
   .home .hero{padding:52px 0 34px}
   .board.plot{padding:8px 4px 6px}
   .zoo td,.zoo th{padding:9px 8px}
+  .prob .sol{padding:18px 16px}   /* a solution's formulas need the width */
   .section ul,.section ol{padding-left:1.2em}
 }
 @media print{
